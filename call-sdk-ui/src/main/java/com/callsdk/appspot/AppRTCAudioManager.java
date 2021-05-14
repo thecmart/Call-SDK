@@ -22,9 +22,9 @@ import android.os.Build;
 import android.preference.PreferenceManager;
 import android.util.Log;
 
+import com.callsdk.appspot.util.AppRTCUtils;
 import com.webrtc.call_sdk_ui.R;
 
-import org.appspot.apprtc.util.AppRTCUtils;
 import org.webrtc.ThreadUtils;
 
 import java.util.Collections;
