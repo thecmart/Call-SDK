@@ -1,0 +1,7 @@
+include ':call-sdk-xmpp'
+include ':call-sdk-sip'
+include ':call-sdk-webrtc'
+include ':call-sdk-ui'
+include ':call-sdk-core'
+include ':app'
+rootProject.name = "WebRTC-New"

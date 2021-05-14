@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">WebRTC-New</string>
+    <string name="main_screen_enter_room_number_text">Enter the room number:</string>
+    <string name="room_number">Room Number</string>
+    <string name="video_call">Video Call</string>
+    <string name="audio_call">Audio Call</string>
+    <string name="audio_call_username_text">User Name</string>
+    <string name="call_duration">Call Duration</string>
+    <string name="call_type">call_type</string>
+    <string name="outgoing_request_video">Requesting the other party to start video call...</string>
+    <string name="incoming_request_video">The other party is requesting to switch to a video call.</string>
+    <string name="cancel_request">Cancel Request</string>
+    <string name="accept_request">Accept Request</string>
+    <string name="decline_request">Decline Request</string>
+    <string name="request_declined_message">Your request for a video call was declined.</string>
+    <string name="request_cancelled_message">The request for a video call was cancelled.</string>
+    <string name="internal_error">There was an internal error. The call could not be started.</string>
+</resources>
