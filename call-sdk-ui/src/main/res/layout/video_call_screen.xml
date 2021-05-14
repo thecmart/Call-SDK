@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="@drawable/ic_launcher_background">
 
-    <ImageView
+    <org.webrtc.SurfaceViewRenderer
         android:id="@+id/selfImage"
         android:layout_width="100dp"
         android:layout_height="140dp"
@@ -52,6 +52,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:background="@drawable/baseline_videocam_black_36dp" />
+
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

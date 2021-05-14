@@ -17,6 +17,43 @@ import androidx.fragment.app.Fragment;
 
 import com.webrtc.call_sdk_ui.R;
 
+//import org.appspot.apprtc.AppRTCAudioManager.AudioDevice;
+//import org.appspot.apprtc.AppRTCAudioManager.AudioManagerEvents;
+
+import com.callsdk.appspot.AppRTCAudioManager.AudioDevice;
+import com.callsdk.appspot.AppRTCAudioManager.AudioManagerEvents;
+
+//import org.appspot.apprtc.AppRTCClient.RoomConnectionParameters;
+//import org.appspot.apprtc.AppRTCClient.SignalingParameters;
+
+import com.callsdk.appspot.AppRTCClient.RoomConnectionParameters;
+import com.callsdk.appspot.AppRTCClient.SignalingParameters;
+
+//import org.appspot.apprtc.PeerConnectionClient.DataChannelParameters;
+//import org.appspot.apprtc.PeerConnectionClient.PeerConnectionParameters;
+
+import com.callsdk.appspot.PeerConnectionClient.DataChannelParameters;
+import com.callsdk.appspot.PeerConnectionClient.PeerConnectionParameters;
+
+import org.webrtc.Camera1Enumerator;
+import org.webrtc.Camera2Enumerator;
+import org.webrtc.CameraEnumerator;
+import org.webrtc.FileVideoCapturer;
+import org.webrtc.IceCandidate;
+import org.webrtc.Logging;
+import org.webrtc.PeerConnectionFactory;
+import org.webrtc.RendererCommon.ScalingType;
+import org.webrtc.ScreenCapturerAndroid;
+import org.webrtc.SessionDescription;
+import org.webrtc.StatsReport;
+import org.webrtc.SurfaceViewRenderer;
+import org.webrtc.VideoCapturer;
+import org.webrtc.VideoFileRenderer;
+import org.webrtc.VideoFrame;
+// import org.webrtc.VideoRenderer; Do not know what happened to the VideoRenderer. Was replaced by VideoSink? Then why are they both in there?
+import org.webrtc.VideoSink;
+import org.webrtc.EglRenderer;
+
 public class VideoCallFragment extends Fragment implements View.OnTouchListener {
 
     float dX, dY;
@@ -26,6 +63,7 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener 
     Integer windowHeight;
     Integer actionBarHeight = 0;
     View selfImage;
+
     LinearLayout buttonLayout;
     Boolean screenHeightDiscovered = false;
 
