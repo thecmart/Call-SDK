@@ -32,7 +32,9 @@ dependencies {
     testImplementation 'junit:junit:4.+'
     androidTestImplementation 'androidx.test.ext:junit:1.1.2'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.3.0'
+    // need to use this dependency instead of the new one because I don't know what happened to the VideoRenderer.
     implementation 'org.webrtc:google-webrtc:1.0.30039'
+    //implementation 'org.webrtc:google-webrtc:1.0.22672'
 
     implementation 'androidx.appcompat:appcompat:1.2.0'
     // implementation 'androidx.constraintlayout:constraintlayout:1.1.3'
@@ -40,20 +42,23 @@ dependencies {
     implementation 'io.reactivex.rxjava2:rxjava:2.2.17'
     implementation 'com.android.support:multidex:2.0.1'
 
-    implementation 'com.google.firebase:firebase-database'
+/*    implementation 'com.google.firebase:firebase-database'
     implementation 'com.google.firebase:firebase-analytics'
-    implementation 'com.google.firebase:firebase-auth'
     implementation 'com.google.firebase:firebase-firestore'
 
     implementation 'com.firebaseui:firebase-ui-auth:7.2.0'
-    implementation platform('com.google.firebase:firebase-bom:28.4.1')
+    implementation platform('com.google.firebase:firebase-bom:28.4.1')*/
+
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.firebaseui:firebase-ui-auth:7.2.0'
 
 
     // This is the ChatSDK firestream dependency section.
     // The version is hardcoded because the link that updates the version is broken.
-    implementation 'sdk.chat:firestream:5.3.11'
+    api 'sdk.chat:firestream:5.3.11'
     // And
-    implementation 'sdk.chat:firestream-realtime:5.3.11'
+    api 'sdk.chat:firestream-realtime:5.3.11'
     // Or
     // implementation "sdk.chat:firestream-firestore:[version]"
+    // IMPLEMENTATION VS. API
 }

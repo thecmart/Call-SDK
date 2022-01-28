@@ -20,4 +20,18 @@
     <string name="pref_speakerphone_title">Speakerphone.</string>
     <string name="pref_speakerphone_dlg">Speakerphone.</string>
     <string name="pref_speakerphone_default">auto</string>
+
+    <string name="channel_error_title">Connection error</string>
+    <string name="ok">OK</string>
+
+    <string name="room_description">
+        Please enter a room name. Room names are shared with everyone, so think
+        of something unique and send it to a friend.
+    </string>
+    <string name="connect_description">Connect to the room</string>
+    <string name="add_favorite_description">Add favorite</string>
+    <string name="format_description">%1$dx%2$d @ %3$d fps</string>
+    <string name="favorites">Favorites</string>
+    <string name="no_favorites">No favorites</string>
+
 </resources>
