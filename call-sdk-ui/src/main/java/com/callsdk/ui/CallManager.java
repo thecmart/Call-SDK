@@ -1,5 +1,7 @@
 package com.callsdk.ui;
 
+import static com.callsdk.ui.VideoCallFragment.TAG;
+
 import android.content.Context;
 import android.util.Log;
 
@@ -26,6 +28,7 @@ import org.webrtc.VideoCapturer;
 import org.webrtc.VideoSource;
 import org.webrtc.VideoTrack;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -33,25 +36,29 @@ import java.util.Map;
 import io.reactivex.Observable;
 import io.reactivex.subjects.PublishSubject;
 
-public class CallManager implements SignalingInterface {
+public class CallManager implements SignalingInterface, SIPMessageReceiverGatewayInterface, WebRTCMessageReceiverGatewayInterface {
 
     public CallDelegate callDelegate;
     public static CallObject currentCall;
     private static CallManager instance;
     private static String myUserId;
+    private static String otherUserId;
     private FirebaseSignaling firebaseSignaling;
-    private String otherUserId;
     public EglBase rootEglBase;
     private SurfaceViewRenderer localVideoView;
     private SurfaceViewRenderer remoteVideoView;
     private PeerConnectionFactory factory;
     private Context context;
-    private HashMap<String, Object> iceList;
     public PeerConnection peerConnection;
     private Boolean initiator;
     private Integer callType;
     protected PublishSubject<String> publishSubject = PublishSubject.create();
     protected PublishSubject<String> publishSubjectDisconnectWithErrorMessage = PublishSubject.create();
+    private SIPMessageSenderGateway sipMessageSenderGateway;
+    private WebRTCMessageSenderGateway webRTCMessageSenderGateway;
+    private SIPMessageReceiverGateway sipMessageReceiverGateway;
+    private WebRTCMessageReceiverGateway webRTCMessageReceiverGateway;
+    private WeakReference<ConnectActivity> connectActivityWeakReference;
 
     public static CallManager getInstance() {
         if (instance == null) {
@@ -61,7 +68,27 @@ public class CallManager implements SignalingInterface {
     }
 
     public CallManager() {
-        setFirebaseSignaling();
+        // setFirebaseSignaling();
+        setFirebaseSignaling2();
+    }
+
+    public void setConnectActivityWeakReferece(ConnectActivity connectActivity) {
+        this.connectActivityWeakReference = new WeakReference<> (connectActivity);
+    }
+
+    private void setFirebaseSignaling2() {
+        this.sipMessageSenderGateway = new SIPMessageSenderGateway();
+        this.webRTCMessageSenderGateway = new WebRTCMessageSenderGateway();
+        this.sipMessageReceiverGateway = new SIPMessageReceiverGateway(this);
+        this.webRTCMessageReceiverGateway = new WebRTCMessageReceiverGateway(this);
+    }
+
+    public static void setOtherUserId(String otherUserId) {
+        CallManager.otherUserId = otherUserId;
+    }
+
+    public String getOtherUserId () {
+        return otherUserId;
     }
 
     public static void setMyUserId(String myUserId) {
@@ -71,6 +98,53 @@ public class CallManager implements SignalingInterface {
     public void createRootEglBase() {
         rootEglBase = EglBase.create();
     }
+
+    public void sendMessageToStartCall() {
+        sipMessageSenderGateway.sendMessageToStartCall();
+    }
+
+    // SIP Message Receiver Gateway Interface Methods:
+
+    @Override
+    public void onStartCallMessageReceived(String otherUserId) {
+        connectActivityWeakReference.get().startCallAsReceiver(otherUserId);
+    }
+
+    @Override
+    public void onOtherUserReadyMessageReceived() {
+        if (connectActivityWeakReference != null) {
+            connectActivityWeakReference.get().onOtherUserReadyMessageReceived();
+        }
+    }
+
+    @Override
+    public void onHangupMessageReceived() {
+        Log.d(TAG, "Remote hangup triggered");
+        remoteHangup();
+    }
+
+    // END OF SIP Message Receiver Gateway Interface Methods
+
+    // WebRTC Message Receiver Gateway Interface Methods
+
+    @Override
+    public void onIceCandidateReceived(HashMap<String, Object> currentIceCandidate) {
+        Log.d("WEBRTCD", "Ice added");
+        peerConnection.addIceCandidate(new IceCandidate((String) currentIceCandidate.get("id"), Integer.parseInt(currentIceCandidate.get("label") + ""), (String) currentIceCandidate.get("sdp")));
+
+    }
+
+    @Override
+    public void onOfferSDPReceived(String sdp) {
+        offerReceived(sdp);
+    }
+
+    @Override
+    public void onAnswerSDPReceived(String sdp) {
+        answerReceived(sdp);
+    }
+
+    // END of WebRTC Message Receiver Gateway Interface Methods
 
     private static class SimpleSdpObserver implements SdpObserver {
 
@@ -168,8 +242,13 @@ public class CallManager implements SignalingInterface {
         this.callDelegate = callDelegate;
         this.initiator = initiator;
         this.callType = callType;
-        firebaseSignaling.setOtherUserId(otherUserId);
+        // firebaseSignaling.setOtherUserId(otherUserId);
+        setFirestreamSenders(otherUserId);
         createConnection();
+    }
+
+    public void setFirestreamSenders(String otherUserId) {
+
     }
 
     private void createConnection() {
@@ -220,14 +299,9 @@ public class CallManager implements SignalingInterface {
                 ice.put("label", iceCandidate.sdpMLineIndex);
                 ice.put("id", iceCandidate.sdpMid);
                 ice.put("sdp", iceCandidate.sdp);
-                firebaseSignaling.sendIceCandidates(ice);
+                // firebaseSignaling.sendIceCandidates(ice);
+                webRTCMessageSenderGateway.sendIceCandidates(ice);
             }
-
-/*            public void onIceGatheringChange(PeerConnection.IceGatheringState iceGatheringState) {
-                if(iceGatheringState.equals(PeerConnection.IceGatheringState.COMPLETE)) {
-                    firebaseSignaling.sendIceCandidates(iceList);
-                }
-            }*/
 
             @Override
             public void onAddStream(MediaStream mediaStream) {
@@ -265,7 +339,8 @@ public class CallManager implements SignalingInterface {
 
     private void doCall() {
 
-        firebaseSignaling.notifyOtherUserReady();
+        // firebaseSignaling.notifyOtherUserReady();
+        // sipMessageSenderGateway.notifyOtherUserReady();
 
         MediaConstraints mediaConstraints = new MediaConstraints();
         mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveAudio", "true"));
@@ -274,7 +349,8 @@ public class CallManager implements SignalingInterface {
             @Override
             public void onCreateSuccess(SessionDescription sessionDescription) {
                 peerConnection.setLocalDescription(new SimpleSdpObserver(), sessionDescription);
-                firebaseSignaling.sendOfferSdp(sessionDescription);
+                // firebaseSignaling.sendOfferSdp(sessionDescription);
+                webRTCMessageSenderGateway.sendOffer(sessionDescription);
             }
 
             @Override
@@ -285,7 +361,8 @@ public class CallManager implements SignalingInterface {
     }
 
     private void doAnswer() {
-        firebaseSignaling.notifyOtherUserReady();
+        // firebaseSignaling.notifyOtherUserReady();
+        sipMessageSenderGateway.notifyOtherUserReady();
     }
 
     private void setFirebaseSignaling () {
@@ -303,7 +380,8 @@ public class CallManager implements SignalingInterface {
             @Override
             public void onCreateSuccess(SessionDescription sessionDescription) {
                 peerConnection.setLocalDescription(new SimpleSdpObserver(), sessionDescription);
-                firebaseSignaling.sendAnswerSdp(sessionDescription);
+                // firebaseSignaling.sendAnswerSdp(sessionDescription);
+                webRTCMessageSenderGateway.sendAnswer(sessionDescription);
             }
         }, mediaConstraints);
     }
@@ -323,8 +401,20 @@ public class CallManager implements SignalingInterface {
 
     @Override
     public void remoteHangup() {
-        firebaseSignaling.hangup();
-        finish();
+        // firebaseSignaling.hangup();
+
+        peerConnection.close();
+        callDelegate.endCall(Keys.REMOTE_HANGUP);
+
+        // Must remove the active call here.
+    }
+
+    public void localHangup() {
+        sipMessageSenderGateway.hangup();
+        peerConnection.close();
+        callDelegate.endCall(Keys.LOCAL_HANGUP);
+
+        // Must remove the active call here.
     }
 
     private VideoCapturer createVideoCapturer() {
@@ -369,6 +459,6 @@ public class CallManager implements SignalingInterface {
 
     private void finish() {
         peerConnection.close();
-        callDelegate.end();
+        callDelegate.endCall(Keys.LOCAL_HANGUP);
     }
 }

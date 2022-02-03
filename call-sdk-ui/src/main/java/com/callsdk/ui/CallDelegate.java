@@ -5,5 +5,5 @@ import org.webrtc.SurfaceViewRenderer;
 public interface CallDelegate {
     SurfaceViewRenderer getLocalVideoView();
     SurfaceViewRenderer getRemoteVideoView();
-    void end();
+    void endCall(String remoteOrLocal);
 }

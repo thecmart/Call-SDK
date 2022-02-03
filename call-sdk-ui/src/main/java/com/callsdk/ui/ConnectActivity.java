@@ -57,7 +57,8 @@ public class ConnectActivity extends AppCompatActivity {
     private TextView textViewModel;
     private String otherUser;
     private String myUserId;
-    public Disposable d;
+    // public Disposable d;
+    public Disposable otherUserReadyDisposable;
 
     //request codes
     private int CAMERA_PERMISSION_CODE = 0;
@@ -130,7 +131,20 @@ public class ConnectActivity extends AppCompatActivity {
 
         mAuth = FirebaseAuth.getInstance();
 
-        d = Fire.stream().getSendableEvents().getMessages().pastAndNewEvents().observeOn(RX.main()).subscribe(messageEvent -> {
+        String hangup = getIntent().getStringExtra(Keys.HANGUP);
+        if (hangup != null) {
+            if (hangup.equals(Keys.REMOTE_HANGUP))
+                Toast.makeText(this, "Call was ended by other user.", Toast.LENGTH_LONG).show();
+            else if (hangup.equals(Keys.LOCAL_HANGUP)) {
+                Toast.makeText(this, "You have ended the call.", Toast.LENGTH_LONG).show();
+            }
+            else {
+                return;
+            }
+        }
+
+
+/*        d = Fire.stream().getSendableEvents().getMessages().pastAndNewEvents().observeOn(RX.main()).subscribe(messageEvent -> {
             if (messageEvent.isAdded()) {
                 Object a = messageEvent.get().getBody().get();
                 if (a instanceof HashMap) {
@@ -138,7 +152,7 @@ public class ConnectActivity extends AppCompatActivity {
                     if (textObject instanceof String) {
                         String text = textObject.toString();
                         Toast.makeText(ConnectActivity.this, text, Toast.LENGTH_LONG).show();
-                        if (text.equals("startCall")) {
+                        if (text.equals("startCall") || text.equals(Keys.START_CALL)) {
                             Log.d(TAG, "Start call message received");
                             Object textObject2 = ((HashMap<?, ?>) a).get("myUserId");
                             if (textObject2 instanceof String) {
@@ -148,7 +162,7 @@ public class ConnectActivity extends AppCompatActivity {
                             }
                         }
                         if (text.equals("thisUserReady")) {
-                            Log.d(TAG, "Other use ready message received");
+                            Log.d(TAG, "Other user ready message received");
                             initiator = true;
                             Intent intent = new Intent(ConnectActivity.this, CallActivity2.class);
                             intent.putExtra(Keys.CALL_TYPE, 1);
@@ -161,10 +175,10 @@ public class ConnectActivity extends AppCompatActivity {
                     }
                 }
             }
-        });
+        });*/
 
 
-        Fire.stream().manage(d);
+        // Fire.stream().manage(d);
 
         textViewModel.setText(Build.MODEL);
         if (Build.MODEL.equals("SM-A405FN")) {
@@ -181,7 +195,9 @@ public class ConnectActivity extends AppCompatActivity {
 
         CallManager.getInstance();
         CallManager.setMyUserId(myUserId);
+        CallManager.setOtherUserId(otherUser);
         CallManager.getInstance().createRootEglBase();
+        CallManager.getInstance().setConnectActivityWeakReferece(this);
 
         connectButton2.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -236,6 +252,18 @@ public class ConnectActivity extends AppCompatActivity {
 
         connectButton.setOnClickListener(connectListener);
         checkPermissions();
+    }
+
+    public void onOtherUserReadyMessageReceived() {
+        Log.d(TAG, "Other user ready message received");
+        initiator = true;
+        Intent intent = new Intent(ConnectActivity.this, CallActivity2.class);
+        intent.putExtra(Keys.CALL_TYPE, 1);
+        intent.putExtra(Keys.INITIATOR, initiator);
+        intent.putExtra(Keys.MY_USER_ID, myUserId);
+        intent.putExtra(Keys.OTHER_USER, otherUser);
+        // d.dispose();
+        startActivity(intent);
     }
 
     public void signOut() {
@@ -304,12 +332,14 @@ public class ConnectActivity extends AppCompatActivity {
 
     public void startCallAsReceiver(String otherUser) {
 
+        initiator = false;
+
         Intent intent = new Intent(ConnectActivity.this, CallActivity2.class);
         intent.putExtra(Keys.CALL_TYPE, 1);
         intent.putExtra(Keys.INITIATOR, initiator);
         intent.putExtra(Keys.MY_USER_ID, myUserId);
         intent.putExtra(Keys.OTHER_USER, otherUser);
-        d.dispose();
+        // d.dispose();
         Log.d(TAG, "start call as receiver triggered" );
         startActivity(intent);
     }
@@ -322,13 +352,13 @@ public class ConnectActivity extends AppCompatActivity {
     };
 
     private void sendMessageToStartCall() {
-        Map<String, Object> data = new HashMap<>();
-        data.put("type", "startCall");
+
+        CallManager.getInstance().sendMessageToStartCall();
+
+ /*       Map<String, Object> data = new HashMap<>();
+        data.put("type", "message");
         data.put("myUserId", myUserId);
-        data.put("alpha", "beta");
-        data.put("gamma", "delta");
-        data.put("epsilon", "chi");
-        data.put("signaling-type", "signaling type");
+        data.put("signaling-type", Keys.START_CALL);
 
         Fire.stream().sendMessageWithBody(otherUser, new Body(data)).observeOn(RX.main()).doOnComplete(() -> {
             Toast.makeText(ConnectActivity.this, "Start call message sent", Toast.LENGTH_LONG).show();
@@ -351,7 +381,7 @@ public class ConnectActivity extends AppCompatActivity {
                 }
                 Log.d(TAG, "Failed to send start call message to other user. Error: NULL" );
             }
-        });
+        });*/
     }
 
     private void checkPermissions() {

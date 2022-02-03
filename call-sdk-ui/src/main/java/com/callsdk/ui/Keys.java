@@ -4,7 +4,18 @@ public class Keys {
 
     public static final String CALL_TYPE = "CALL_TYPE";
     public static final String TAG = "CallRTCClient";
+    public static final String MESSAGE_RECEIVED_TAG = "MESSAGE RECEIVED:";
     public static final String OTHER_USER = "OTHER_USER";
     public static final String MY_USER_ID = "MY_USER_ID";
     public static final String INITIATOR = "INITIATOR";
+    public static final String SEND_ICE_CANDIDATE = "send ice candidate";
+
+    public static final String START_CALL = "start call";
+    public static final String NOTIFY_OTHER_USER_READY = "notify other user ready";
+    public static final String HANGUP = "hangup";
+    public static final String REMOTE_HANGUP = "Remote Hangup";
+    public static final String LOCAL_HANGUP = "Local Hangup";
+    public static final String OFFER_SDP = "offer SDP";
+    public static final String ANSWER_SDP = "answer SDP";
+    public static final String ICE = "ice";
 }

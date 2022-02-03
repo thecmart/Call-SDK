@@ -1,0 +1,12 @@
+package com.callsdk.ui;
+
+import java.util.HashMap;
+
+public interface SIPMessageReceiverInterface {
+
+    void startCallFromOtherUserMessageReceived(HashMap<String, Object> startCallMessage);
+
+    void otherUserReadyMessageReceived(HashMap<String, Object> otherUserReadyMessage);
+
+    void hangupMessageReceived(HashMap<String, Object> hangupMessageReceived);
+}

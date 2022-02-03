@@ -166,8 +166,8 @@ public class FirebaseSignaling {
         Fire.stream().sendMessageWithBody(otherUserId, new Body(sdp)).observeOn(RX.main()).doOnComplete(() -> {
             Log.d(TAG, "Sent answer");
         }).doOnError(throwable -> {
-            String throawbleMessage = throwable.getMessage();
-            Log.d(TAG, "Failed to send offer: " + throawbleMessage);
+            String throwableMessage = throwable.getMessage();
+            Log.d(TAG, "Failed to send offer: " + throwableMessage);
         }).subscribe(new Action() {
             @Override
             public void run() throws Exception {
@@ -216,26 +216,3 @@ public class FirebaseSignaling {
         signalingInterface.logErrorMessage(errorMessage);
     }
 }
-
-/*    public void setIceCandidatesToZero() {
-        Map<String, Object> data = new HashMap<>();
-        data.put("signaling-type", "ice");
-        data.put("ice", null);
-        data.put("type", "message");
-
-        // Set ice candidates to null in other user firebase.
-        Fire.stream().sendMessageWithBody(otherUserId, new Body(data)).observeOn(RX.main()).doOnComplete(() -> {
-            Log.d(TAG, "Set Ice candidates to null on other user message sent");
-        }).doOnError(throwable -> {
-            String throawbleMessage = throwable.getMessage();
-            Log.d(TAG, "Failed to set Ice candidates to null on other user: " + throawbleMessage);
-        }).subscribe();
-
-        // Set ice candidates to null in my firebase.
-        Fire.stream().sendMessageWithBody(myUserId, new Body(data)).observeOn(RX.main()).doOnComplete(() -> {
-            Log.d(TAG, "Set Ice candidates in my firebase to null message sent");
-        }).doOnError(throwable -> {
-            String throawbleMessage = throwable.getMessage();
-            Log.d(TAG, "Failed to set Ice candidates to null in my firebase: " + throawbleMessage);
-        }).subscribe();
-    }*/

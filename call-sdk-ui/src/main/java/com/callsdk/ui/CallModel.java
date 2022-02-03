@@ -2,13 +2,11 @@ package com.callsdk.ui;
 
 import android.app.Activity;
 
-import org.webrtc.SurfaceViewRenderer;
-
 import java.lang.ref.WeakReference;
 
 import io.reactivex.disposables.Disposable;
 
-public class CallModel implements CallDelegate {
+public class CallModel {
 
     public CallManager callManager;
     private WeakReference<Activity> callActivity2;
@@ -16,7 +14,6 @@ public class CallModel implements CallDelegate {
     public Disposable disconnectWithErrorMessageDisposable;
     Integer callType;
     String otherUserId;
-    String myUserId;
     Boolean initiator;
 
     public CallModel(Integer callType, String otherUserId, Boolean initiator, CallActivity2 callActivity2) {
@@ -50,19 +47,4 @@ public class CallModel implements CallDelegate {
 /*    public void onRecordActivated (String filename, int videoOutWidth, int videoOutHeight) {
         callManager.onRecordActivated(filename, videoOutWidth, videoOutHeight);
     }*/
-
-    @Override
-    public SurfaceViewRenderer getLocalVideoView() {
-        return null;
-    }
-
-    @Override
-    public SurfaceViewRenderer getRemoteVideoView() {
-        return null;
-    }
-
-    @Override
-    public void end() {
-        // end the call.
-    }
 }

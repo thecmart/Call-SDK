@@ -3,6 +3,7 @@ package com.callsdk.ui;
 import static com.callsdk.ui.VideoCallFragment.TAG;
 
 import android.Manifest;
+import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -24,6 +25,8 @@ import com.webrtc.call_sdk_ui.R;
 
 import org.webrtc.SurfaceViewRenderer;
 
+import java.lang.ref.WeakReference;
+
 public class CallActivity2 extends FragmentActivity {
 
     FragmentManager fm;
@@ -38,6 +41,7 @@ public class CallActivity2 extends FragmentActivity {
     public Fragment callFragment;
     public String otherUserId;
     public Boolean initiator;
+    private WeakReference<Activity> connectActivityWearReference;
 
     //request codes
     private int CAMERA_PERMISSION_CODE = 0;
@@ -116,19 +120,13 @@ public class CallActivity2 extends FragmentActivity {
     }*/
 
     public void onCallHangUp() {
-        callModel.callManager.remoteHangup();
+        CallManager.getInstance().remoteHangup();
     }
 
-    public void endCall() {
-        if (callType == 1) {
-            videoCallFragment.disconnect();
-        }
-        else if (callType == 2) {
-            audioCallFragment.disconnect();
-        }
-        else {
-            return;
-        }
+    public void endCall(String remoteOrLocal) {
+        Intent intent = new Intent(CallActivity2.this, ConnectActivity.class);
+        intent.putExtra(Keys.HANGUP, remoteOrLocal);
+        startActivity(intent);
     }
 
     public void disconnectWithErrorMessage(String string) {

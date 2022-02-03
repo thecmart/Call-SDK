@@ -55,8 +55,8 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         return fullscreenRenderer;
     }
 
-    public void end() {
-        // end the call
+    public void endCall(String remoteOrLocal) {
+        ((CallActivity2) getActivity()).endCall(remoteOrLocal);
     }
 
     @Override
@@ -105,7 +105,7 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         endCallButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                ((CallActivity2) getActivity()).onCallHangUp();
+                CallManager.getInstance().localHangup();
             }
         });
 
