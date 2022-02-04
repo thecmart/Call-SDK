@@ -32,6 +32,9 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
     public SurfaceViewRenderer fullscreenRenderer;
     public GestureDetector gestureDetector;
 
+    public final SurfaceViewWrapper largeSurfaceViewWrapper = new SurfaceViewWrapper();
+    public final SurfaceViewWrapper smallSurfaceViewWrapper = new SurfaceViewWrapper();
+
     // Will need this one later.
     private RendererCommon.ScalingType scalingType;
 
@@ -48,12 +51,12 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
     LinearLayout buttonLayout;
     Boolean screenHeightDiscovered = false;
 
-    public SurfaceViewRenderer getLocalVideoView() {
-        return pipRenderer;
+    public SurfaceViewWrapper getLocalVideoView() {
+        return smallSurfaceViewWrapper;
     }
 
-    public SurfaceViewRenderer getRemoteVideoView() {
-        return fullscreenRenderer;
+    public SurfaceViewWrapper getRemoteVideoView() {
+        return largeSurfaceViewWrapper;
     }
 
     public void endCall(String remoteOrLocal) {
@@ -263,6 +266,8 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
     private void setSwappedFeeds(boolean isSwappedFeeds) {
         Logging.d(TAG, "setSwappedFeeds: " + isSwappedFeeds);
         this.isSwappedFeeds = isSwappedFeeds;
+        largeSurfaceViewWrapper.setTarget(isSwappedFeeds ? pipRenderer : fullscreenRenderer);
+        smallSurfaceViewWrapper.setTarget(isSwappedFeeds ? fullscreenRenderer : pipRenderer);
         fullscreenRenderer.setMirror(isSwappedFeeds);
         pipRenderer.setMirror(!isSwappedFeeds);
     }

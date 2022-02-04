@@ -23,7 +23,6 @@ import org.webrtc.RtpReceiver;
 import org.webrtc.SdpObserver;
 import org.webrtc.SessionDescription;
 import org.webrtc.SurfaceTextureHelper;
-import org.webrtc.SurfaceViewRenderer;
 import org.webrtc.VideoCapturer;
 import org.webrtc.VideoSource;
 import org.webrtc.VideoTrack;
@@ -45,8 +44,8 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
     private static String otherUserId;
     private FirebaseSignaling firebaseSignaling;
     public EglBase rootEglBase;
-    private SurfaceViewRenderer localVideoView;
-    private SurfaceViewRenderer remoteVideoView;
+    private SurfaceViewWrapper localVideoView;
+    private SurfaceViewWrapper remoteVideoView;
     private PeerConnectionFactory factory;
     private Context context;
     public PeerConnection peerConnection;
