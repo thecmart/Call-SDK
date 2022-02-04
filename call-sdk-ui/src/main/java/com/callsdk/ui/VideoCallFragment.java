@@ -35,6 +35,7 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
     // Will need this one later.
     private RendererCommon.ScalingType scalingType;
 
+    private boolean audioEnabled = true;
     private boolean isSwappedFeeds = true;
     private VideoFileRenderer videoFileRenderer;
 
@@ -85,12 +86,14 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         audioButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-/*                boolean micEnabled = ((CallActivity2) getActivity()).onToggleMic();
-                if (micEnabled) {
+                if (!audioEnabled) {
+                    audioEnabled = true;
                     audioButton.setBackgroundResource(R.drawable.baseline_mic_black_36dp);
                 } else {
+                    audioEnabled = false;
                     audioButton.setBackgroundResource(R.drawable.baseline_mic_off_black_36dp);
-                }*/
+                }
+                CallManager.getInstance().toggleAudioMute(audioEnabled);
             }
         });
 

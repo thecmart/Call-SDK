@@ -59,6 +59,7 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
     private SIPMessageReceiverGateway sipMessageReceiverGateway;
     private WebRTCMessageReceiverGateway webRTCMessageReceiverGateway;
     private WeakReference<ConnectActivity> connectActivityWeakReference;
+    private AudioTrack localAudioTrack;
 
     public static CallManager getInstance() {
         if (instance == null) {
@@ -320,6 +321,7 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
         MediaConstraints audioConstraints = new MediaConstraints();
         AudioSource audioSource = factory.createAudioSource(audioConstraints);
         AudioTrack localAudioTrack = factory.createAudioTrack(myUserId + "audio", audioSource);
+        this.localAudioTrack = localAudioTrack;
         //peerConnection.addTrack(localAudioTrack);
         peerConnection.setAudioRecording(true);
         peerConnection.setAudioPlayout(true);
@@ -396,16 +398,13 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
 
         Log.d("WEBRTCD", "Ice added");
         peerConnection.addIceCandidate(new IceCandidate((String) currentIceCandidate.get("id"), Integer.parseInt(currentIceCandidate.get("label") + ""), (String) currentIceCandidate.get("sdp")));
-
     }
 
     @Override
     public void remoteHangup() {
         // firebaseSignaling.hangup();
-
         peerConnection.close();
         callDelegate.endCall(Keys.REMOTE_HANGUP);
-
         // Must remove the active call here.
     }
 
@@ -413,8 +412,11 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
         sipMessageSenderGateway.hangup();
         peerConnection.close();
         callDelegate.endCall(Keys.LOCAL_HANGUP);
-
         // Must remove the active call here.
+    }
+
+    public void toggleAudioMute(Boolean enabled) {
+        localAudioTrack.setEnabled(enabled);
     }
 
     private VideoCapturer createVideoCapturer() {
