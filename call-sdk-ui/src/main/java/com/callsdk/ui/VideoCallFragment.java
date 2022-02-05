@@ -1,6 +1,5 @@
 package com.callsdk.ui;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.util.DisplayMetrics;
 import android.view.GestureDetector;
@@ -80,7 +79,6 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         pipRenderer = view.findViewById(R.id.pip_video_view);
         fullscreenRenderer = view.findViewById(R.id.fullscreen_video_view);
 
-        Intent intent = ((CallActivity2) getActivity()).getIntent();
         // Must add avatar, name, and ringing / time of call
         // Must add rotate camera button
 
@@ -100,13 +98,12 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
             }
         });
 
-        // There is no option to cut th video feed. Will do this later.
-/*        videoButton.setOnClickListener(new View.OnClickListener() {
+        videoButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                ((CallActivity2) getActivity()).onCameraSwitch();
+                CallManager.getInstance().switchCamera();
             }
-        });*/
+        });
 
         endCallButton.setOnClickListener(new View.OnClickListener() {
             @Override

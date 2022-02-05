@@ -51,6 +51,7 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
     public PeerConnection peerConnection;
     private Boolean initiator;
     private Integer callType;
+    public VideoCapturer videoCapturer;
     protected PublishSubject<String> publishSubject = PublishSubject.create();
     protected PublishSubject<String> publishSubjectDisconnectWithErrorMessage = PublishSubject.create();
     private SIPMessageSenderGateway sipMessageSenderGateway;
@@ -243,12 +244,7 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
         this.initiator = initiator;
         this.callType = callType;
         // firebaseSignaling.setOtherUserId(otherUserId);
-        setFirestreamSenders(otherUserId);
         createConnection();
-    }
-
-    public void setFirestreamSenders(String otherUserId) {
-
     }
 
     private void createConnection() {
@@ -282,6 +278,8 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
         SurfaceTextureHelper surfaceTextureHelper = SurfaceTextureHelper.create(Thread.currentThread().getName(), rootEglBase.getEglBaseContext());
         videoCapturer.initialize(surfaceTextureHelper, context, videoSource.getCapturerObserver());
         videoCapturer.startCapture(1240, 720, 30);
+        this.videoCapturer = videoCapturer;
+
         VideoTrack localVideoTrack = factory.createVideoTrack(myUserId + "video", videoSource);
         localVideoTrack.addSink(localVideoView);
 
@@ -412,6 +410,10 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
         peerConnection.close();
         callDelegate.endCall(Keys.LOCAL_HANGUP);
         // Must remove the active call here.
+    }
+
+    public void switchCamera() {
+        CameraSwitcher cameraSwitcher = new CameraSwitcher(videoCapturer);
     }
 
     public void toggleAudioMute(Boolean enabled) {
