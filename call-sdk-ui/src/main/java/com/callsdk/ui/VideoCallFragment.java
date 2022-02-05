@@ -38,7 +38,7 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
     private RendererCommon.ScalingType scalingType;
 
     private boolean audioEnabled = true;
-    private boolean isSwappedFeeds = true;
+    private boolean isSwappedFeeds = false;
     private VideoFileRenderer videoFileRenderer;
 
     private long LONG_HOLD_TIMEOUT = ViewConfiguration.getLongPressTimeout();
@@ -246,20 +246,7 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         }
         return true;
     }
-
-    public void disconnect() {
-
-        if (fullscreenRenderer != null) {
-            fullscreenRenderer.release();
-            fullscreenRenderer = null;
-        }
-
-        if (pipRenderer != null) {
-            pipRenderer.release();
-            pipRenderer = null;
-        }
-    }
-
+    
     private void setSwappedFeeds(boolean isSwappedFeeds) {
         Logging.d(TAG, "setSwappedFeeds: " + isSwappedFeeds);
         this.isSwappedFeeds = isSwappedFeeds;
