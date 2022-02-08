@@ -152,7 +152,8 @@ public class ConnectActivity extends AppCompatActivity {
         callUserEditText.setText(otherUser);
 
         CallManager.getInstance();
-        CallManager.setMyUserId(myUserId);
+        // My user ID is set in the call manager below when the UI is updated.
+        // CallManager.setMyUserId(myUserId);
         CallManager.setOtherUserId(otherUser);
         CallManager.getInstance().createRootEglBase();
         CallManager.getInstance().setConnectActivityWeakReferece(this);
@@ -223,6 +224,7 @@ public class ConnectActivity extends AppCompatActivity {
             textViewId.setText(user.getUid());
             textViewId2.setText(user.getUid());
             myUserId = user.getUid();
+            CallManager.setMyUserId(myUserId);
         }
         else {
             textViewId.setText("No User");
