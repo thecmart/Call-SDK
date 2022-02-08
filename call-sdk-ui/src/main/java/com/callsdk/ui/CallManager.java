@@ -42,7 +42,6 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
     private static CallManager instance;
     private static String myUserId;
     private static String otherUserId;
-    private FirebaseSignaling firebaseSignaling;
     public EglBase rootEglBase;
     private SurfaceViewWrapper localVideoView;
     private SurfaceViewWrapper remoteVideoView;
@@ -50,12 +49,14 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
     private Context context;
     public PeerConnection peerConnection;
     private Boolean initiator;
+    // Only the video call works right now, so the call type variable is not accessed.
     private Integer callType;
     public VideoCapturer videoCapturer;
     protected PublishSubject<String> publishSubject = PublishSubject.create();
     protected PublishSubject<String> publishSubjectDisconnectWithErrorMessage = PublishSubject.create();
     private SIPMessageSenderGateway sipMessageSenderGateway;
     private WebRTCMessageSenderGateway webRTCMessageSenderGateway;
+    // I don't know if I need to hold these two variables in the Call Manager or not. See line 83.
     private SIPMessageReceiverGateway sipMessageReceiverGateway;
     private WebRTCMessageReceiverGateway webRTCMessageReceiverGateway;
     private WeakReference<ConnectActivity> connectActivityWeakReference;
@@ -69,17 +70,17 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
     }
 
     public CallManager() {
-        // setFirebaseSignaling();
-        setFirebaseSignaling2();
+        setFirebaseSignaling();
     }
 
     public void setConnectActivityWeakReferece(ConnectActivity connectActivity) {
         this.connectActivityWeakReference = new WeakReference<> (connectActivity);
     }
 
-    private void setFirebaseSignaling2() {
+    private void setFirebaseSignaling() {
         this.sipMessageSenderGateway = new SIPMessageSenderGateway();
         this.webRTCMessageSenderGateway = new WebRTCMessageSenderGateway();
+        // I don't know if I need to hold these two variables in the Call Manager or not.
         this.sipMessageReceiverGateway = new SIPMessageReceiverGateway(this);
         this.webRTCMessageReceiverGateway = new WebRTCMessageReceiverGateway(this);
     }
@@ -132,7 +133,6 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
     public void onIceCandidateReceived(HashMap<String, Object> currentIceCandidate) {
         Log.d("WEBRTCD", "Ice added");
         peerConnection.addIceCandidate(new IceCandidate((String) currentIceCandidate.get("id"), Integer.parseInt(currentIceCandidate.get("label") + ""), (String) currentIceCandidate.get("sdp")));
-
     }
 
     @Override
@@ -234,16 +234,13 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
     }
 
     public void initiateCall(String otherUserId, CallDelegate callDelegate, Context context, Boolean initiator, Integer callType) {
-        // Check Permissions --Maybe should do this on Startup--
-        // Set up streams
-        // Set up firebase listeners
 
         this.context = context;
+        currentCall = new CallObject(callType, initiator, otherUserId);
         this.otherUserId = otherUserId;
         this.callDelegate = callDelegate;
         this.initiator = initiator;
         this.callType = callType;
-        // firebaseSignaling.setOtherUserId(otherUserId);
         createConnection();
     }
 
@@ -283,9 +280,6 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
         VideoTrack localVideoTrack = factory.createVideoTrack(myUserId + "video", videoSource);
         localVideoTrack.addSink(localVideoView);
 
-        // I may not need to do this in this current firebase setup.
-        // firebaseSignaling.setIceCandidatesToZero();
-
         //create peer connection
         ArrayList<PeerConnection.IceServer> iceServers = new ArrayList<>();
         iceServers.add(PeerConnection.IceServer.builder("stun:stun.l.google.com:19302").createIceServer());
@@ -297,7 +291,6 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
                 ice.put("label", iceCandidate.sdpMLineIndex);
                 ice.put("id", iceCandidate.sdpMid);
                 ice.put("sdp", iceCandidate.sdp);
-                // firebaseSignaling.sendIceCandidates(ice);
                 webRTCMessageSenderGateway.sendIceCandidates(ice);
             }
 
@@ -319,7 +312,6 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
         AudioSource audioSource = factory.createAudioSource(audioConstraints);
         AudioTrack localAudioTrack = factory.createAudioTrack(myUserId + "audio", audioSource);
         this.localAudioTrack = localAudioTrack;
-        //peerConnection.addTrack(localAudioTrack);
         peerConnection.setAudioRecording(true);
         peerConnection.setAudioPlayout(true);
         //add stream to peer connection
@@ -338,9 +330,6 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
 
     private void doCall() {
 
-        // firebaseSignaling.notifyOtherUserReady();
-        // sipMessageSenderGateway.notifyOtherUserReady();
-
         MediaConstraints mediaConstraints = new MediaConstraints();
         mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveAudio", "true"));
         mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveVideo", "true"));
@@ -348,7 +337,6 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
             @Override
             public void onCreateSuccess(SessionDescription sessionDescription) {
                 peerConnection.setLocalDescription(new SimpleSdpObserver(), sessionDescription);
-                // firebaseSignaling.sendOfferSdp(sessionDescription);
                 webRTCMessageSenderGateway.sendOffer(sessionDescription);
             }
 
@@ -360,12 +348,7 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
     }
 
     private void doAnswer() {
-        // firebaseSignaling.notifyOtherUserReady();
         sipMessageSenderGateway.notifyOtherUserReady();
-    }
-
-    private void setFirebaseSignaling () {
-        firebaseSignaling = new FirebaseSignaling(this);
     }
 
     @Override
@@ -379,7 +362,6 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
             @Override
             public void onCreateSuccess(SessionDescription sessionDescription) {
                 peerConnection.setLocalDescription(new SimpleSdpObserver(), sessionDescription);
-                // firebaseSignaling.sendAnswerSdp(sessionDescription);
                 webRTCMessageSenderGateway.sendAnswer(sessionDescription);
             }
         }, mediaConstraints);
@@ -399,7 +381,6 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
 
     @Override
     public void remoteHangup() {
-        // firebaseSignaling.hangup();
         peerConnection.close();
         callDelegate.endCall(Keys.REMOTE_HANGUP);
         // Must remove the active call here.
@@ -413,7 +394,7 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
     }
 
     public void switchCamera() {
-        CameraSwitcher cameraSwitcher = new CameraSwitcher(videoCapturer);
+        new CameraSwitcher(videoCapturer);
     }
 
     public void toggleAudioMute(Boolean enabled) {

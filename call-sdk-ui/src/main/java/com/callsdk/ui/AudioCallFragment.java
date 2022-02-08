@@ -93,7 +93,7 @@ public class AudioCallFragment extends Fragment {
         endCallButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                ((CallActivity2) getActivity()).onCallHangUp();
+                ((CallActivity) getActivity()).onCallHangUp();
             }
         });
 

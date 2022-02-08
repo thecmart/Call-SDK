@@ -32,19 +32,10 @@ import com.google.firebase.auth.FirebaseUser;
 import com.webrtc.call_sdk_ui.R;
 
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
-import firestream.chat.chat.User;
-import firestream.chat.message.Body;
 import firestream.chat.message.Message;
-import firestream.chat.namespace.Fire;
-import io.reactivex.disposables.Disposable;
-import io.reactivex.functions.Action;
-import io.reactivex.functions.Consumer;
 import sdk.guru.common.Event;
-import sdk.guru.common.RX;
 
 
 
@@ -54,17 +45,14 @@ public class ConnectActivity extends AppCompatActivity {
     private Boolean initiator;
     private FirebaseAuth mAuth;
     private TextView textViewId;
+    private TextView textViewId2;
     private TextView textViewModel;
     private String otherUser;
     private String myUserId;
-    // public Disposable d;
-    public Disposable otherUserReadyDisposable;
 
     //request codes
     private int CAMERA_PERMISSION_CODE = 0;
 
-    // [START auth_fui_create_launcher]
-    // See: https://developer.android.com/training/basics/intents/result
     private final ActivityResultLauncher<Intent> signInLauncher = registerForActivityResult(
             new FirebaseAuthUIActivityResultContract(),
             new ActivityResultCallback<FirebaseAuthUIAuthenticationResult>() {
@@ -121,16 +109,18 @@ public class ConnectActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_connect);
 
-        EditText editTextId = findViewById(R.id.editTextId);
+        EditText callUserEditText = findViewById(R.id.room_edittext);
         textViewId = findViewById(R.id.textViewId);
+        textViewId2 = findViewById(R.id.this_user_text_view);
         textViewModel = findViewById(R.id.model);
         Button setIdButton = findViewById(R.id.button2);
         Button logoutButton = findViewById(R.id.button3);
-        Button connectButton2 = findViewById(R.id.connectButton);
-        ImageButton connectButton = findViewById(R.id.connect_button);
+        Button newConnectButton = findViewById(R.id.new_connect_button);
+        ImageButton oldConnectButton = findViewById(R.id.old_connect_button);
 
         mAuth = FirebaseAuth.getInstance();
 
+        // This code is run if you are in a call and you or the other user hangs up.
         String hangup = getIntent().getStringExtra(Keys.HANGUP);
         if (hangup != null) {
             if (hangup.equals(Keys.REMOTE_HANGUP))
@@ -143,55 +133,23 @@ public class ConnectActivity extends AppCompatActivity {
             }
         }
 
-
-/*        d = Fire.stream().getSendableEvents().getMessages().pastAndNewEvents().observeOn(RX.main()).subscribe(messageEvent -> {
-            if (messageEvent.isAdded()) {
-                Object a = messageEvent.get().getBody().get();
-                if (a instanceof HashMap) {
-                    Object textObject = ((HashMap<?, ?>) a).get("type");
-                    if (textObject instanceof String) {
-                        String text = textObject.toString();
-                        Toast.makeText(ConnectActivity.this, text, Toast.LENGTH_LONG).show();
-                        if (text.equals("startCall") || text.equals(Keys.START_CALL)) {
-                            Log.d(TAG, "Start call message received");
-                            Object textObject2 = ((HashMap<?, ?>) a).get("myUserId");
-                            if (textObject2 instanceof String) {
-                                String otherUserId = textObject2.toString();
-                                initiator = false;
-                                startCallAsReceiver(otherUserId);
-                            }
-                        }
-                        if (text.equals("thisUserReady")) {
-                            Log.d(TAG, "Other user ready message received");
-                            initiator = true;
-                            Intent intent = new Intent(ConnectActivity.this, CallActivity2.class);
-                            intent.putExtra(Keys.CALL_TYPE, 1);
-                            intent.putExtra(Keys.INITIATOR, initiator);
-                            intent.putExtra(Keys.MY_USER_ID, myUserId);
-                            intent.putExtra(Keys.OTHER_USER, otherUser);
-                            d.dispose();
-                            startActivity(intent);
-                        }
-                    }
-                }
-            }
-        });*/
-
-
-        // Fire.stream().manage(d);
+        // Determine what your user ID is based on what phone you have. These are hardcoded for now.
+        // I need to set up the account login system to re-work this.
 
         textViewModel.setText(Build.MODEL);
         if (Build.MODEL.equals("SM-A405FN")) {
             otherUser = "qsXTzHJuu5duWFlsmvapTpTHJty1";
-            myUserId = "QUHk4Xh9NYafSddpbRRhgkR34ve2";
-            initiator = true;
+            // myUserId = "QUHk4Xh9NYafSddpbRRhgkR34ve2";
+            // initiator = true;
         } else if (Build.MODEL.equals("Nokia G10")) {
             otherUser = "QUHk4Xh9NYafSddpbRRhgkR34ve2";
-            myUserId = "qsXTzHJuu5duWFlsmvapTpTHJty1";
-            initiator = false;
+            // myUserId = "qsXTzHJuu5duWFlsmvapTpTHJty1";
+            // initiator = false;
         } else {
             Log.d(TAG, "onCreate: Model was not in list");
         }
+
+        callUserEditText.setText(otherUser);
 
         CallManager.getInstance();
         CallManager.setMyUserId(myUserId);
@@ -199,70 +157,41 @@ public class ConnectActivity extends AppCompatActivity {
         CallManager.getInstance().createRootEglBase();
         CallManager.getInstance().setConnectActivityWeakReferece(this);
 
-        connectButton2.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
+        // I need to pick one of these.
+        oldConnectButton.setOnClickListener(connectListener);
+        newConnectButton.setOnClickListener(connectListener);
 
-                Map<String, Object> data = new HashMap<>();
-                data.put("type", "message");
-                data.put("alpha", "beta");
-                data.put("gamma", "delta");
-                data.put("epsilon", "chi");
-                data.put("signaling-type", "signaling type");
-
-                Fire.stream().sendMessageWithBody(otherUser, new Body(data)).observeOn(RX.main()).doOnComplete(() -> {
-                    Toast.makeText(ConnectActivity.this, "Start call message sent", Toast.LENGTH_LONG).show();
-                    Log.d(TAG, "Sent test message to other user in Firebase.");
-                }).doOnError(throwable -> {
-                    Throwable a = throwable;
-                    Toast.makeText(ConnectActivity.this, throwable.getMessage(), Toast.LENGTH_LONG).show();
-                    Log.d(TAG, "Failed to send test message to other user in Firebase.");
-                }).subscribe(new Action() {
-                    @Override
-                    public void run() throws Exception {
-
-                    }
-                }, new Consumer<Throwable>() {
-                    @Override
-                    public void accept(Throwable throwable) throws Exception {
-                        Throwable a = throwable;
-                        if (a.getMessage() != null) {
-                            Log.d(TAG, "Failed to send test message to other user in Firebase. Error: " + a.getMessage().toString());
-                        }
-                        Log.d(TAG, "Failed to send test message to other user in Firebase. Error: NULL" );
-                    }
-                });
-            }
-        });
         setIdButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
                 createSignInIntent();
             }
         });
-
         logoutButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
                 signOut();
             }
         });
 
-        connectButton.setOnClickListener(connectListener);
         checkPermissions();
     }
+
+    private final OnClickListener connectListener = new OnClickListener() {
+        @Override
+        public void onClick(View view) {
+            CallManager.getInstance().sendMessageToStartCall();
+        }
+    };
 
     public void onOtherUserReadyMessageReceived() {
         Log.d(TAG, "Other user ready message received");
         initiator = true;
-        Intent intent = new Intent(ConnectActivity.this, CallActivity2.class);
+        Intent intent = new Intent(ConnectActivity.this, CallActivity.class);
         intent.putExtra(Keys.CALL_TYPE, 1);
         intent.putExtra(Keys.INITIATOR, initiator);
         intent.putExtra(Keys.MY_USER_ID, myUserId);
         intent.putExtra(Keys.OTHER_USER, otherUser);
-        // d.dispose();
         startActivity(intent);
     }
 
@@ -281,29 +210,23 @@ public class ConnectActivity extends AppCompatActivity {
         // [END auth_fui_signout]
     }
 
-    public void setMyId (String string) {
-        User.currentUser().setId(string);
-    }
-
-    public String getMyId () {
-        return User.currentUser().getId();
-    }
-
     @Override
     public void onStart() {
         super.onStart();
         FirebaseUser currentUser = mAuth.getCurrentUser();
         updateUI(currentUser);
-
         // signInAnonymously();
     }
 
     private void updateUI(FirebaseUser user) {
         if (user != null) {
             textViewId.setText(user.getUid());
+            textViewId2.setText(user.getUid());
+            myUserId = user.getUid();
         }
         else {
             textViewId.setText("No User");
+            Toast.makeText(this, "Warning, your user ID is null!", Toast.LENGTH_LONG).show();
         }
     }
 
@@ -333,8 +256,8 @@ public class ConnectActivity extends AppCompatActivity {
     public void startCallAsReceiver(String otherUser) {
 
         initiator = false;
-
-        Intent intent = new Intent(ConnectActivity.this, CallActivity2.class);
+        Intent intent = new Intent(ConnectActivity.this, CallActivity.class);
+        // Call Type 1 means it is a video call, 2 would mean an audio call. I hardcoded this as a 1 just to make the call work for now.
         intent.putExtra(Keys.CALL_TYPE, 1);
         intent.putExtra(Keys.INITIATOR, initiator);
         intent.putExtra(Keys.MY_USER_ID, myUserId);
@@ -342,46 +265,6 @@ public class ConnectActivity extends AppCompatActivity {
         // d.dispose();
         Log.d(TAG, "start call as receiver triggered" );
         startActivity(intent);
-    }
-
-    private final OnClickListener connectListener = new OnClickListener() {
-        @Override
-        public void onClick(View view) {
-            sendMessageToStartCall();
-        }
-    };
-
-    private void sendMessageToStartCall() {
-
-        CallManager.getInstance().sendMessageToStartCall();
-
- /*       Map<String, Object> data = new HashMap<>();
-        data.put("type", "message");
-        data.put("myUserId", myUserId);
-        data.put("signaling-type", Keys.START_CALL);
-
-        Fire.stream().sendMessageWithBody(otherUser, new Body(data)).observeOn(RX.main()).doOnComplete(() -> {
-            Toast.makeText(ConnectActivity.this, "Start call message sent", Toast.LENGTH_LONG).show();
-            Log.d(TAG, "Sent start call message other user via Firebase.");
-        }).doOnError(throwable -> {
-            Throwable a = throwable;
-            Toast.makeText(ConnectActivity.this, throwable.getMessage(), Toast.LENGTH_LONG).show();
-            Log.d(TAG, "Failed to send start call message to other user");
-        }).subscribe(new Action() {
-            @Override
-            public void run() throws Exception {
-
-            }
-        }, new Consumer<Throwable>() {
-            @Override
-            public void accept(Throwable throwable) throws Exception {
-                Throwable a = throwable;
-                if (a.getMessage() != null) {
-                    Log.d(TAG, "Failed to send start call message to other user. Error: " + a.getMessage().toString());
-                }
-                Log.d(TAG, "Failed to send start call message to other user. Error: NULL" );
-            }
-        });*/
     }
 
     private void checkPermissions() {

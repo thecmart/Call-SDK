@@ -2,7 +2,6 @@ package com.callsdk.ui;
 
 import android.os.Bundle;
 import android.util.DisplayMetrics;
-import android.view.GestureDetector;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
@@ -18,28 +17,21 @@ import com.webrtc.call_sdk_ui.R;
 import org.webrtc.Logging;
 import org.webrtc.RendererCommon;
 import org.webrtc.SurfaceViewRenderer;
-import org.webrtc.VideoFileRenderer;
 
 public class VideoCallFragment extends Fragment implements View.OnTouchListener, CallDelegate {
 
     float dX, dY;
-    Boolean blockVideo = false;
     Integer windowWidth;
     Integer windowHeight;
     Integer actionBarHeight = 0;
     public SurfaceViewRenderer pipRenderer;
     public SurfaceViewRenderer fullscreenRenderer;
-    public GestureDetector gestureDetector;
 
     public final SurfaceViewWrapper largeSurfaceViewWrapper = new SurfaceViewWrapper();
     public final SurfaceViewWrapper smallSurfaceViewWrapper = new SurfaceViewWrapper();
 
-    // Will need this one later.
-    private RendererCommon.ScalingType scalingType;
-
     private boolean audioEnabled = true;
     private boolean isSwappedFeeds = false;
-    private VideoFileRenderer videoFileRenderer;
 
     private long LONG_HOLD_TIMEOUT = ViewConfiguration.getLongPressTimeout();
     private long thisTouchTime;
@@ -59,7 +51,7 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
     }
 
     public void endCall(String remoteOrLocal) {
-        ((CallActivity2) getActivity()).endCall(remoteOrLocal);
+        ((CallActivity) getActivity()).endCall(remoteOrLocal);
     }
 
     @Override
@@ -79,11 +71,6 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         pipRenderer = view.findViewById(R.id.pip_video_view);
         fullscreenRenderer = view.findViewById(R.id.fullscreen_video_view);
 
-        // Must add avatar, name, and ringing / time of call
-        // Must add rotate camera button
-
-        // Add buttons
-        // Note to self, the mute status is tracked in the main call activity as well.
         audioButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -120,21 +107,11 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         fullscreenRenderer.setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FILL);
         fullscreenRenderer.setEnableHardwareScaler(true /* enabled */);
 
-        // Start with local feed in fullscreen and swap it to the pip when the call is connected.
-        setSwappedFeeds(isSwappedFeeds /* isSwappedFeeds */);
+        setSwappedFeeds(isSwappedFeeds);
 
         pipRenderer.setOnTouchListener(this);
 
-        // String saveRemoteVideoToFile = intent.getStringExtra(Keys.EXTRA_SAVE_REMOTE_VIDEO_TO_FILE);
-
-        // When saveRemoteVideoToFile is set we save the video from the remote to a file.
-/*        if (saveRemoteVideoToFile != null) {
-            int videoOutWidth = intent.getIntExtra(Keys.EXTRA_SAVE_REMOTE_VIDEO_TO_FILE_WIDTH, 0);
-            int videoOutHeight = intent.getIntExtra(Keys.EXTRA_SAVE_REMOTE_VIDEO_TO_FILE_HEIGHT, 0);
-            ((CallActivity2) getActivity()).onRecordActivated(saveRemoteVideoToFile, videoOutWidth, videoOutHeight);
-        }*/
-
-        ((CallActivity2) getActivity()).executeCreateCallModel();
+        ((CallActivity) getActivity()).executeCreateCallModel();
         // Now we actually return the view as this method has to do.
         return view;
     }
@@ -246,7 +223,7 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         }
         return true;
     }
-    
+
     private void setSwappedFeeds(boolean isSwappedFeeds) {
         Logging.d(TAG, "setSwappedFeeds: " + isSwappedFeeds);
         this.isSwappedFeeds = isSwappedFeeds;

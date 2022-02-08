@@ -27,7 +27,7 @@ import org.webrtc.SurfaceViewRenderer;
 
 import java.lang.ref.WeakReference;
 
-public class CallActivity2 extends FragmentActivity {
+public class CallActivity extends FragmentActivity {
 
     FragmentManager fm;
     FragmentTransaction transaction;
@@ -124,7 +124,7 @@ public class CallActivity2 extends FragmentActivity {
     }
 
     public void endCall(String remoteOrLocal) {
-        Intent intent = new Intent(CallActivity2.this, ConnectActivity.class);
+        Intent intent = new Intent(CallActivity.this, ConnectActivity.class);
         intent.putExtra(Keys.HANGUP, remoteOrLocal);
         startActivity(intent);
     }

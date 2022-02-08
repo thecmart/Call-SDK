@@ -31,6 +31,7 @@
     <string name="connect_description">Connect to the room</string>
     <string name="add_favorite_description">Add favorite</string>
     <string name="format_description">%1$dx%2$d @ %3$d fps</string>
+    <string name="this_user_id">This User Id</string>
     <string name="favorites">Favorites</string>
     <string name="no_favorites">No favorites</string>
 
