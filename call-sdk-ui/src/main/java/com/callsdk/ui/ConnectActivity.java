@@ -49,6 +49,7 @@ public class ConnectActivity extends AppCompatActivity {
     private TextView textViewModel;
     private String otherUser;
     private String myUserId;
+    private EditText callUserEditText;
 
     //request codes
     private int CAMERA_PERMISSION_CODE = 0;
@@ -118,6 +119,8 @@ public class ConnectActivity extends AppCompatActivity {
         Button newConnectButton = findViewById(R.id.new_connect_button);
         ImageButton oldConnectButton = findViewById(R.id.old_connect_button);
 
+        this.callUserEditText = callUserEditText;
+
         mAuth = FirebaseAuth.getInstance();
 
         // This code is run if you are in a call and you or the other user hangs up.
@@ -181,6 +184,7 @@ public class ConnectActivity extends AppCompatActivity {
     private final OnClickListener connectListener = new OnClickListener() {
         @Override
         public void onClick(View view) {
+            CallManager.setOtherUserId(callUserEditText.getText().toString());
             CallManager.getInstance().sendMessageToStartCall();
         }
     };

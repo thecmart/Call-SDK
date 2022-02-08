@@ -3,7 +3,6 @@ package com.callsdk.ui;
 import static com.callsdk.ui.VideoCallFragment.TAG;
 
 import android.Manifest;
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -25,8 +24,6 @@ import com.webrtc.call_sdk_ui.R;
 
 import org.webrtc.SurfaceViewRenderer;
 
-import java.lang.ref.WeakReference;
-
 public class CallActivity extends FragmentActivity {
 
     FragmentManager fm;
@@ -41,7 +38,6 @@ public class CallActivity extends FragmentActivity {
     public Fragment callFragment;
     public String otherUserId;
     public Boolean initiator;
-    private WeakReference<Activity> connectActivityWearReference;
 
     //request codes
     private int CAMERA_PERMISSION_CODE = 0;
@@ -91,11 +87,6 @@ public class CallActivity extends FragmentActivity {
             this.fullscreenRenderer = videoCallFragment.fullscreenRenderer;
             this.pipRenderer = videoCallFragment.pipRenderer;
         }
-
-        // Create the call object.
-        // We add the intent for this activity into the callModel because we need the data from it.
-        // We also give it a weak reference so that it can communicate with this activity.
-        // I put this after the code above to make sure the VideoCallFragment is instantiated before the callModel is created.
     }
 
     protected void executeCreateCallModel() {
@@ -114,10 +105,6 @@ public class CallActivity extends FragmentActivity {
     public void makeToast2 (String string) {
         Toast.makeText(this, string, Toast.LENGTH_LONG).show();
     }
-
-/*    public boolean onToggleMic() {
-        return callModel.toggleMic();
-    }*/
 
     public void onCallHangUp() {
         CallManager.getInstance().remoteHangup();
@@ -145,14 +132,6 @@ public class CallActivity extends FragmentActivity {
                 .create()
                 .show();
     }
-
-/*    public boolean onToggleMic() {
-        return callModel.toggleMic();
-    }
-
-    public void onCameraSwitch() {
-        callModel.onCameraSwitch();
-    }*/
 
     private void checkPermissions() {
         if(Build.VERSION.SDK_INT >= 23)
