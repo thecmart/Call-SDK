@@ -35,7 +35,7 @@ import java.util.Map;
 import io.reactivex.Observable;
 import io.reactivex.subjects.PublishSubject;
 
-public class CallManager implements SignalingInterface, SIPMessageReceiverGatewayInterface, WebRTCMessageReceiverGatewayInterface {
+public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMessageReceiverGatewayInterface {
 
     public CallDelegate callDelegate;
     public static CallObject currentCall;
@@ -260,7 +260,7 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
         localVideoView = callDelegate.getLocalVideoView();
         remoteVideoView = callDelegate.getRemoteVideoView();
 
-        //initialize peer connection factory
+        // Initialize peer connection factory.
         PeerConnectionFactory.InitializationOptions initializationOptions = PeerConnectionFactory.InitializationOptions.builder(context)
                 .setEnableInternalTracer(true)
                 .setFieldTrials("WebRTC-H264HighProfile/Enabled/")
@@ -277,7 +277,7 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
                 .setVideoEncoderFactory(new DefaultVideoEncoderFactory(rootEglBase.getEglBaseContext(), true, true))
                 .createPeerConnectionFactory();
 
-        //create video track form camera and show it
+        // Create video track form camera and show it.
         VideoCapturer videoCapturer = createVideoCapturer();
         if(videoCapturer == null) {
             finish();
@@ -292,10 +292,12 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
         VideoTrack localVideoTrack = factory.createVideoTrack(myUserId + "video", videoSource);
         localVideoTrack.addSink(localVideoView);
 
-        //create peer connection
+        // Create peer connection.
         ArrayList<PeerConnection.IceServer> iceServers = new ArrayList<>();
         iceServers.add(PeerConnection.IceServer.builder("stun:stun.l.google.com:19302").createIceServer());
         PeerConnection.Observer pcObserver = new SimplePeerConnectionObserver() {
+
+            // When the ICE servers are found by the system, they are then sent to the other user.
             @Override
             public void onIceCandidate(IceCandidate iceCandidate) {
 
@@ -306,6 +308,7 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
                 webRTCMessageSenderGateway.sendIceCandidates(ice);
             }
 
+            // Add the incoming media streams to the local WebRTC system
             @Override
             public void onAddStream(MediaStream mediaStream) {
                 VideoTrack remoteVideoTrack = mediaStream.videoTracks.get(0);
@@ -319,14 +322,15 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
         };
         peerConnection = factory.createPeerConnection(iceServers, pcObserver);
 
-        //create audio track
+        // Create audio track.
         MediaConstraints audioConstraints = new MediaConstraints();
         AudioSource audioSource = factory.createAudioSource(audioConstraints);
         AudioTrack localAudioTrack = factory.createAudioTrack(myUserId + "audio", audioSource);
         this.localAudioTrack = localAudioTrack;
         peerConnection.setAudioRecording(true);
         peerConnection.setAudioPlayout(true);
-        //add stream to peer connection
+
+        // Add stream to peer connection.
         MediaStream mediaStream = factory.createLocalMediaStream(myUserId);
         mediaStream.addTrack(localAudioTrack);
         mediaStream.addTrack(localVideoTrack);
@@ -346,6 +350,8 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
         mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveAudio", "true"));
         mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveVideo", "true"));
         peerConnection.createOffer(new SimpleSdpObserver() {
+
+            // Once the peerConnection object is set up locally, the SDP offer can be sent to the other user.
             @Override
             public void onCreateSuccess(SessionDescription sessionDescription) {
                 peerConnection.setLocalDescription(new SimpleSdpObserver(), sessionDescription);
@@ -359,13 +365,13 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
         }, mediaConstraints);
     }
 
+    // This notifies the other user that you are now ready to accept their call.
     private void doAnswer() {
         sipMessageSenderGateway.notifyOtherUserReady();
     }
 
-    @Override
     public void offerReceived(String sdp) {
-
+        // In response to receiving an offer, the answer SDP is created and sent to the caller.
         MediaConstraints mediaConstraints = new MediaConstraints();
         mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveAudio", "true"));
         mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveVideo", "true"));
@@ -379,30 +385,23 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
         }, mediaConstraints);
     }
 
-    @Override
     public void answerReceived(String sdp) {
         peerConnection.setRemoteDescription(new SimpleSdpObserver(), new SessionDescription(SessionDescription.Type.ANSWER, sdp));
     }
 
-    @Override
-    public void iceCandidatesReceived(HashMap<String, Object> currentIceCandidate) {
-
-        Log.d("WEBRTCD", "Ice added");
-        peerConnection.addIceCandidate(new IceCandidate((String) currentIceCandidate.get("id"), Integer.parseInt(currentIceCandidate.get("label") + ""), (String) currentIceCandidate.get("sdp")));
-    }
-
-    @Override
+    // Triggered if the other caller ends the call.
     public void remoteHangup() {
         peerConnection.close();
         callDelegate.endCall(Keys.REMOTE_HANGUP);
-        // Must remove the active call here.
+        // Must remove the active call here once that is set up.
     }
 
+    // Triggered if you end the call.
     public void localHangup() {
         sipMessageSenderGateway.hangup();
         peerConnection.close();
         callDelegate.endCall(Keys.LOCAL_HANGUP);
-        // Must remove the active call here.
+        // Must remove the active call here once that is set up.
     }
 
     public void switchCamera() {
@@ -446,13 +445,16 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
         publishSubject.onNext("ERROR: " + message);
     }
 
+    // This sends messages to the CallActivity
     public Observable<String> getPublishSubject() { return publishSubject.hide();
     }
 
+    // This sends error messages that cause a disconnect to the CallActivity
     public Observable<String> getPublishSubjectDisconnectWithErrorMessage() {
         return publishSubjectDisconnectWithErrorMessage.hide();
     }
 
+    // This is triggered if there is an error in the startup process and the call has to be aborted.
     private void finish() {
         peerConnection.close();
         callDelegate.endCall(Keys.LOCAL_HANGUP);

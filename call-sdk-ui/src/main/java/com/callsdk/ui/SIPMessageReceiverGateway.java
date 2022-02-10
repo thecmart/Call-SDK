@@ -9,11 +9,13 @@ public class SIPMessageReceiverGateway implements SIPMessageReceiverInterface {
 
     public SIPMessageReceiverGateway(SIPMessageReceiverGatewayInterface sipMessageReceiverGatewayInterface) {
 
+        // Connect to the Firebase message receiver to get the data it receives if they are SIP messages.
         this.firebaseMessageReceiver = FirebaseMessageReceiver.getInstance();
         this.sipMessageReceiverGatewayInterface = sipMessageReceiverGatewayInterface;
         firebaseMessageReceiver.connectSIPInterfaceEvents(this);
     }
 
+    // Here the messages are passed on to the CallManager via the sipMessageReceiverGatewayInterface.
     @Override
     public void startCallFromOtherUserMessageReceived(HashMap<String, Object> startCallMessage) {
         String otherUserId = (String) startCallMessage.get("myUserId");

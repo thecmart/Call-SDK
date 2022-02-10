@@ -13,6 +13,8 @@ public class SIPMessageSenderGateway {
         return CallManager.getInstance().getOtherUserId();
     }
 
+    // Here the data that is to be sent to the other user is packaged for the firebase methods.
+
     public void sendMessageToStartCall() {
         Map<String, Object> data = new HashMap<>();
         data.put("type", "message");

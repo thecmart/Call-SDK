@@ -9,6 +9,8 @@ public class CameraSwitcher {
 
     public CameraSwitcher(VideoCapturer videoCapturer) {
 
+        // This turns the videoCapturer into a CameraVideoCapturer so that you can have access to
+        // the function that allows you to switch the camera.
         if (videoCapturer instanceof CameraVideoCapturer) {
             CameraVideoCapturer cameraVideoCapturer = (CameraVideoCapturer) videoCapturer;
             cameraVideoCapturer.switchCamera(null);

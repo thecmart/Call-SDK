@@ -17,6 +17,7 @@ public class FirebaseMessageReceiver {
     private SIPMessageReceiverInterface sipMessageReceiverInterface;
     private static FirebaseMessageReceiver instance;
 
+    // We only need one instace of the listener.
     public static FirebaseMessageReceiver getInstance() {
         if (instance == null) {
             instance = new FirebaseMessageReceiver();
@@ -24,6 +25,7 @@ public class FirebaseMessageReceiver {
         return instance;
     }
 
+    // The listener is created immediately upon the user logging in to firebase.
     public FirebaseMessageReceiver() {
         senderDisposable = Fire.stream().getSendableEvents().getMessages().pastAndNewEvents().observeOn(RX.main()).subscribe(messageEvent -> {
             if (messageEvent.isAdded()) {
@@ -44,6 +46,7 @@ public class FirebaseMessageReceiver {
         Fire.stream().manage(senderDisposable);
     }
 
+    // Connect the interfaces to the gateways. There is the WebRTC gateway and the SIP message gateway.
     public void connectWebRTCInterfaceEvents(WebRTCMessageReceiverInterface webRTCMessageReceiverInterface) {
         this.webRTCMessageReceiverInterface = webRTCMessageReceiverInterface;
     }
@@ -53,6 +56,7 @@ public class FirebaseMessageReceiver {
     }
 
 
+    // Here the message is processed. It is sent to the appropriate gateway.
     public void onMessageReceived (HashMap<String, Object> message, String signalingType) {
 
         if (signalingType.equals(Keys.ICE) && webRTCMessageReceiverInterface != null) {

@@ -9,6 +9,7 @@ public class CallObject {
 
     public CallObject (Integer callType, Boolean initiator, String otherUserId) {
 
+        // We are not using this yet.
         this.callType = callType;
         this.initiator = initiator;
         this.otherUserId = otherUserId;

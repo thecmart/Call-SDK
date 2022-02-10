@@ -8,11 +8,14 @@ public class WebRTCMessageReceiverGateway implements WebRTCMessageReceiverInterf
     private WebRTCMessageReceiverGatewayInterface webRTCMessageReceiverGatewayInterface;
 
     public WebRTCMessageReceiverGateway (WebRTCMessageReceiverGatewayInterface webRTCMessageReceiverGatewayInterface) {
+
+        // Connect to the Firebase message receiver to get the data it receives if they are WebRTC messages.
         this.webRTCMessageReceiverGatewayInterface = webRTCMessageReceiverGatewayInterface;
         this.firebaseMessageReceiver = FirebaseMessageReceiver.getInstance();
         firebaseMessageReceiver.connectWebRTCInterfaceEvents(this);
     }
 
+    // Here the messages are passed on to the CallManager via the webRTCMessageReceiverGatewayInterface.
     @Override
     public void iceCandidateReceived(HashMap<String, Object> ice) {
         HashMap<String, Object> currentIceCandidate = (HashMap<String, Object>) ice.get("ice");

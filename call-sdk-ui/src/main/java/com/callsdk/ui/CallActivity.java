@@ -136,7 +136,8 @@ public class CallActivity extends FragmentActivity {
                             @Override
                             public void onClick(DialogInterface dialog, int id) {
                                 dialog.cancel();
-                                callModel.callManager.remoteHangup();
+                                // Note to self, I need to send a message to the other user here saying that the other user had an error and that is why the call ended.
+                                CallManager.getInstance().localHangup();
                             }
                         })
                 .create()

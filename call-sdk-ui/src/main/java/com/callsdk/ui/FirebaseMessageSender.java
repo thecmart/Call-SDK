@@ -14,6 +14,9 @@ import sdk.guru.common.RX;
 
 public class FirebaseMessageSender {
 
+    // These methods are mostly identical but I keep them seaprate because of the different error keys.
+    // Maybe I should make one method out of it?
+
     public void sendOfferSdp(String otherUserId, Map<String, Object> sdp) {
         Fire.stream().sendMessageWithBody(otherUserId, new Body(sdp)).subscribe(new Action() {
             @Override
@@ -96,6 +99,7 @@ public class FirebaseMessageSender {
         });
     }
 
+    // Sometimes there is no error message, so there are two options here. One for when there is and one for when there is not.
     private void handleErrorFromSending (String messageType, Throwable throwable) {
         if (throwable.getMessage() != null) {
             Log.d(TAG, "Failed to send " + messageType + " message to other user. Error: " + throwable.getMessage());

@@ -162,6 +162,7 @@ public class ConnectActivity extends AppCompatActivity {
         CallManager.getInstance().setConnectActivityWeakReferece(this);
 
         // I need to pick one of these.
+        // Is there any advantage to using a new View.OnclickListener() or doing it this way?
         oldConnectButton.setOnClickListener(connectListener);
         newConnectButton.setOnClickListener(connectListener);
 
@@ -181,6 +182,8 @@ public class ConnectActivity extends AppCompatActivity {
         checkPermissions();
     }
 
+    // The otherUserId is derived from the actual edit text, so that you can manually enter who you
+    // would like to call if you know their ID.
     private final OnClickListener connectListener = new OnClickListener() {
         @Override
         public void onClick(View view) {
@@ -189,6 +192,7 @@ public class ConnectActivity extends AppCompatActivity {
         }
     };
 
+    // When the other user is ready, their CallManager sends a message to start the call here.
     public void onOtherUserReadyMessageReceived() {
         Log.d(TAG, "Other user ready message received");
         initiator = true;
@@ -223,6 +227,7 @@ public class ConnectActivity extends AppCompatActivity {
         // signInAnonymously();
     }
 
+    // This is triggered when the user has logged in.
     private void updateUI(FirebaseUser user) {
         if (user != null) {
             textViewId.setText(user.getUid());
@@ -259,6 +264,7 @@ public class ConnectActivity extends AppCompatActivity {
         // [END signin_anonymously]
     }
 
+    // When the other user initiates the call, this is triggered.
     public void startCallAsReceiver(String otherUser) {
 
         initiator = false;
@@ -273,6 +279,8 @@ public class ConnectActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
+    // These permissions are needed for the app to run. Should I tell the user that the app cannot function
+    // If these are not granted? What about the record function?
     private void checkPermissions() {
         if(Build.VERSION.SDK_INT >= 23)
         {

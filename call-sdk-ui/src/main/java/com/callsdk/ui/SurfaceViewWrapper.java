@@ -10,6 +10,8 @@ public class SurfaceViewWrapper implements VideoSink {
 
     private VideoSink target;
 
+    // The purpose of this class is to allow for the view to be switched between the small window
+    // and the full screen window.
     @Override
     public void onFrame(VideoFrame videoFrame) {
 

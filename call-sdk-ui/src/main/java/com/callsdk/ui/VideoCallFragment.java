@@ -20,28 +20,32 @@ import org.webrtc.SurfaceViewRenderer;
 
 public class VideoCallFragment extends Fragment implements View.OnTouchListener, CallDelegate {
 
+    // These variables are for the small window to be moved around.
     float dX, dY;
     Integer windowWidth;
     Integer windowHeight;
     Integer actionBarHeight = 0;
+    private long LONG_HOLD_TIMEOUT = ViewConfiguration.getLongPressTimeout();
+    private long thisTouchTime;
+    private long buttonHeldTime;
+    Boolean screenHeightDiscovered = false;
+
+    // These are the small and large video views, respectively.
     public SurfaceViewRenderer pipRenderer;
     public SurfaceViewRenderer fullscreenRenderer;
 
+    // These are the wrappers of the SurfaceViewRenderers
     public final SurfaceViewWrapper largeSurfaceViewWrapper = new SurfaceViewWrapper();
     public final SurfaceViewWrapper smallSurfaceViewWrapper = new SurfaceViewWrapper();
 
     private boolean audioEnabled = true;
     private boolean isSwappedFeeds = false;
 
-    private long LONG_HOLD_TIMEOUT = ViewConfiguration.getLongPressTimeout();
-    private long thisTouchTime;
-    private long buttonHeldTime;
-
     public static final String TAG = "CallRTCClient_VIDEO";
 
     LinearLayout buttonLayout;
-    Boolean screenHeightDiscovered = false;
 
+    // These methods are from the interface.
     public SurfaceViewWrapper getLocalVideoView() {
         return smallSurfaceViewWrapper;
     }
@@ -62,7 +66,7 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
-        // Designate all the views
+        // Designate all the views.
         View view = inflater.inflate(R.layout.video_call_screen, container, false);
         ImageButton endCallButton = view.findViewById(R.id.endVideoCallButton);
         ImageButton audioButton = view.findViewById(R.id.audioButton);
@@ -71,6 +75,7 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         pipRenderer = view.findViewById(R.id.pip_video_view);
         fullscreenRenderer = view.findViewById(R.id.fullscreen_video_view);
 
+        // Designate all the buttons.
         audioButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -116,6 +121,7 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         return view;
     }
 
+    // This controls how the small window is moved around the screen
     @Override
     public boolean onTouch(View view, MotionEvent event) {
 
@@ -219,11 +225,12 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
                             .setDuration(400)
                             .start();
                 }
-
         }
         return true;
     }
 
+    // If the user wants to put the video of the other caller into the small window and have his/her
+    // video in the large window, or reverse that setup.
     private void setSwappedFeeds(boolean isSwappedFeeds) {
         Logging.d(TAG, "setSwappedFeeds: " + isSwappedFeeds);
         this.isSwappedFeeds = isSwappedFeeds;

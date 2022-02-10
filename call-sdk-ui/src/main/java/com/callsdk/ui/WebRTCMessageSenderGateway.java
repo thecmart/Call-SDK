@@ -13,6 +13,8 @@ public class WebRTCMessageSenderGateway {
         return CallManager.getInstance().getOtherUserId();
     }
 
+    // Here the data that is to be sent to the other user is packaged for the firebase methods.
+
     public void sendOffer(SessionDescription sessionDescription) {
         Map<String, Object> sdp = new HashMap<>();
         sdp.put("signaling-type", Keys.OFFER_SDP);
