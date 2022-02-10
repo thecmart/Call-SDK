@@ -26,6 +26,7 @@ import org.webrtc.SurfaceViewRenderer;
 
 public class CallActivity extends FragmentActivity {
 
+    // Does it matter if these are called "public" or not?
     FragmentManager fm;
     FragmentTransaction transaction;
     public VideoCallFragment videoCallFragment;
@@ -39,21 +40,26 @@ public class CallActivity extends FragmentActivity {
     public String otherUserId;
     public Boolean initiator;
 
-    //request codes
+    // request codes
+    // used to check for permission below.
     private int CAMERA_PERMISSION_CODE = 0;
 
+    // This class holds the fragments of either the Audio or Video call
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getApplicationContext();
 
+        // I should really move this to the login screen. Will do that later.
         checkPermissions();
 
+        // Organise the appropriate fragement here.
         fm = getSupportFragmentManager();
         transaction = fm.beginTransaction();
         context = getApplicationContext();
 
-        // Extract data from intent.
+        // Extract data from intent. What kind of call is it, who is the other user and did you or
+        // the other user initiate this call. We make these class variables because we ill need them
+        // later.
         Intent intent = getIntent();
         setContentView(R.layout.new_activity_call);
         Integer callType = intent.getIntExtra(com.callsdk.ui.Keys.CALL_TYPE, 3);
@@ -63,6 +69,7 @@ public class CallActivity extends FragmentActivity {
         Boolean initiator = intent.getBooleanExtra(com.callsdk.ui.Keys.INITIATOR, false);
         this.initiator = initiator;
 
+        // Switch between call type 1 video call, or 2 audio call.
         switch (callType) {
             case 1:
                 VideoCallFragment videoCallFragment = new com.callsdk.ui.VideoCallFragment();
@@ -82,17 +89,15 @@ public class CallActivity extends FragmentActivity {
                 Toast.makeText(this, getString(R.string.internal_error), Toast.LENGTH_LONG).show();
                 break;
         }
-
-        if (videoCallFragment != null) {
-            this.fullscreenRenderer = videoCallFragment.fullscreenRenderer;
-            this.pipRenderer = videoCallFragment.pipRenderer;
-        }
     }
 
+    // This is triggered when you start a call.
     protected void executeCreateCallModel() {
         callModel = new CallModel(callType, otherUserId, initiator, this);
     }
 
+    // This is where all the toasts are shown. The method makeToast2 is used as the makeText method
+    // is not recognised when you try to run it on the main thread. Need to check this.
     public void makeToast(String string) {
         this.runOnUiThread(new Runnable() {
             @Override
@@ -106,16 +111,21 @@ public class CallActivity extends FragmentActivity {
         Toast.makeText(this, string, Toast.LENGTH_LONG).show();
     }
 
+    // This is called from the video and audio call fragments, and triggers the hangup in the Call Manager.
     public void onCallHangUp() {
         CallManager.getInstance().remoteHangup();
     }
 
+    // This method is triggered after the Call Manager has finished ending the call. The Call Manager
+    // triggers the end call method in the active fragment via the delegate, which then triggers this.
+    // Remote or local means who ended the call, this user or the other user.
     public void endCall(String remoteOrLocal) {
         Intent intent = new Intent(CallActivity.this, ConnectActivity.class);
         intent.putExtra(Keys.HANGUP, remoteOrLocal);
         startActivity(intent);
     }
 
+    // This is triggered when there is an error in the Call manager.
     public void disconnectWithErrorMessage(String string) {
         new AlertDialog.Builder(this)
                 .setTitle(getText(R.string.channel_error_title))
@@ -133,6 +143,7 @@ public class CallActivity extends FragmentActivity {
                 .show();
     }
 
+    // The build version should not be less than 23 anyway.
     private void checkPermissions() {
         if(Build.VERSION.SDK_INT >= 23)
         {
@@ -143,6 +154,7 @@ public class CallActivity extends FragmentActivity {
         }
     }
 
+    // This is the result of the check permission above. Permission request code is 0, at the top of the class.
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -155,6 +167,7 @@ public class CallActivity extends FragmentActivity {
         }
     }
 
+    // I am not sure if we need these anymore.
     @Override
     protected void onStart() {
         super.onStart();

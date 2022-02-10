@@ -34,6 +34,8 @@ public class AudioCallFragment extends Fragment {
         super.onCreate(savedInstanceState);
     }
 
+    // DO NOT LOOK AT THIS CLASS YET! I AM STILL CLEANING IT UP!!!
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 

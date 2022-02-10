@@ -62,6 +62,7 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
     private WeakReference<ConnectActivity> connectActivityWeakReference;
     private AudioTrack localAudioTrack;
 
+    // This Call Manager is a singleton.
     public static CallManager getInstance() {
         if (instance == null) {
             instance = new CallManager();
@@ -69,14 +70,18 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
         return instance;
     }
 
+    // The Call Manager is started when the Connect Activity starts. The firebase signalling has to
+    // be start immediately so the app can listen for messages.
     public CallManager() {
         setFirebaseSignaling();
     }
 
+    // The Connect Activiy has to talk to the Call Manager in order to start calls.
     public void setConnectActivityWeakReferece(ConnectActivity connectActivity) {
         this.connectActivityWeakReference = new WeakReference<> (connectActivity);
     }
 
+    // See my description on the firebase signaling.
     private void setFirebaseSignaling() {
         this.sipMessageSenderGateway = new SIPMessageSenderGateway();
         this.webRTCMessageSenderGateway = new WebRTCMessageSenderGateway();
@@ -85,6 +90,7 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
         this.webRTCMessageReceiverGateway = new WebRTCMessageReceiverGateway(this);
     }
 
+    // Presently there is only one other user and the ID of him is stored here.
     public static void setOtherUserId(String otherUserId) {
         CallManager.otherUserId = otherUserId;
     }
@@ -93,14 +99,17 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
         return otherUserId;
     }
 
+    // This is called from where the user signs in, in the Connect Activity
     public static void setMyUserId(String myUserId) {
         CallManager.myUserId = myUserId;
     }
 
+    // IDKWTF this is but the WebRTC needs it to function.
     public void createRootEglBase() {
         rootEglBase = EglBase.create();
     }
 
+    // This is triggered from the Connect Activity when the user wants to start a call.
     public void sendMessageToStartCall() {
         sipMessageSenderGateway.sendMessageToStartCall();
     }
@@ -147,6 +156,7 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
 
     // END of WebRTC Message Receiver Gateway Interface Methods
 
+    // Do we need this here or can we make it our own separate class?
     private static class SimpleSdpObserver implements SdpObserver {
 
         @Override
@@ -170,6 +180,7 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
         }
     }
 
+    // Do we need this here or can we make it our own separate class?
     private static class SimplePeerConnectionObserver implements PeerConnection.Observer {
 
         @Override
@@ -233,6 +244,7 @@ public class CallManager implements SignalingInterface, SIPMessageReceiverGatewa
         }
     }
 
+    // This is triggered from the ConnectActivity.
     public void initiateCall(String otherUserId, CallDelegate callDelegate, Context context, Boolean initiator, Integer callType) {
 
         this.context = context;
