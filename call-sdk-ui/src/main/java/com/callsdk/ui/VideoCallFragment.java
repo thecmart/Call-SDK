@@ -104,11 +104,11 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
             }
         });
 
-        pipRenderer.init(CallManager.getInstance().rootEglBase.getEglBaseContext(), null);
+        pipRenderer.init(CallManager.getInstance().getRootEglBase().getEglBaseContext(), null);
         pipRenderer.setZOrderMediaOverlay(true);
         pipRenderer.setEnableHardwareScaler(true /* enabled */);
 
-        fullscreenRenderer.init(CallManager.getInstance().rootEglBase.getEglBaseContext(), null);
+        fullscreenRenderer.init(CallManager.getInstance().getRootEglBase().getEglBaseContext(), null);
         fullscreenRenderer.setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FILL);
         fullscreenRenderer.setEnableHardwareScaler(true /* enabled */);
 

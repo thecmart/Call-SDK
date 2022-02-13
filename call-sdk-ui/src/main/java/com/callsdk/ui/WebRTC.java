@@ -1,0 +1,239 @@
+package com.callsdk.ui;
+
+import android.content.Context;
+import android.util.Log;
+
+import org.webrtc.AudioSource;
+import org.webrtc.AudioTrack;
+import org.webrtc.Camera1Enumerator;
+import org.webrtc.Camera2Enumerator;
+import org.webrtc.CameraEnumerator;
+import org.webrtc.DefaultVideoDecoderFactory;
+import org.webrtc.DefaultVideoEncoderFactory;
+import org.webrtc.EglBase;
+import org.webrtc.IceCandidate;
+import org.webrtc.MediaConstraints;
+import org.webrtc.MediaStream;
+import org.webrtc.PeerConnection;
+import org.webrtc.PeerConnectionFactory;
+import org.webrtc.SessionDescription;
+import org.webrtc.SurfaceTextureHelper;
+import org.webrtc.VideoCapturer;
+import org.webrtc.VideoSource;
+import org.webrtc.VideoTrack;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+
+import firestream.chat.namespace.Fire;
+
+public class WebRTC {
+
+    private PeerConnectionFactory factory;
+    public EglBase rootEglBase;
+    private Context context;
+    public PeerConnection peerConnection;
+    private VideoCapturer videoCapturer;
+    public AudioTrack localAudioTrack;
+
+    public WebRTC () {
+        rootEglBase = EglBase.create();
+    }
+
+    public void createConnection(SurfaceViewWrapper localVideoView, SurfaceViewWrapper remoteVideoView, Context context, Boolean initiator) {
+
+        this.context = context;
+
+        // Initialize peer connection factory.
+        PeerConnectionFactory.InitializationOptions initializationOptions = PeerConnectionFactory.InitializationOptions.builder(context)
+                .setEnableInternalTracer(true)
+                .setFieldTrials("WebRTC-H264HighProfile/Enabled/")
+                .createInitializationOptions();
+        PeerConnectionFactory.initialize(initializationOptions);
+
+        PeerConnectionFactory.Options options = new PeerConnectionFactory.Options();
+        options.disableEncryption = true;
+        options.disableNetworkMonitor = true;
+
+        factory = PeerConnectionFactory.builder()
+                .setOptions(options)
+                .setVideoDecoderFactory(new DefaultVideoDecoderFactory(rootEglBase.getEglBaseContext()))
+                .setVideoEncoderFactory(new DefaultVideoEncoderFactory(rootEglBase.getEglBaseContext(), true, true))
+                .createPeerConnectionFactory();
+
+        // Create video track form camera and show it.
+        videoCapturer = createVideoCapturer();
+
+        if(videoCapturer == null) {
+            finish();
+            return;
+        }
+        VideoSource videoSource = factory.createVideoSource(false);
+        SurfaceTextureHelper surfaceTextureHelper = SurfaceTextureHelper.create(Thread.currentThread().getName(), rootEglBase.getEglBaseContext());
+        videoCapturer.initialize(surfaceTextureHelper, context, videoSource.getCapturerObserver());
+        videoCapturer.startCapture(1240, 720, 30);
+
+        VideoTrack localVideoTrack = factory.createVideoTrack(Fire.stream().currentUserId() + "video", videoSource);
+        localVideoTrack.addSink(localVideoView);
+
+        // Create peer connection.
+        ArrayList<PeerConnection.IceServer> iceServers = new ArrayList<>();
+        iceServers.add(PeerConnection.IceServer.builder("stun:stun.l.google.com:19302").createIceServer());
+        PeerConnection.Observer pcObserver = new SimplePeerConnectionObserver() {
+
+            // When the ICE servers are found by the system, they are then sent to the other user.
+            @Override
+            public void onIceCandidate(IceCandidate iceCandidate) {
+
+                Map<String, Object> ice = new HashMap<>();
+                ice.put("label", iceCandidate.sdpMLineIndex);
+                ice.put("id", iceCandidate.sdpMid);
+                ice.put("sdp", iceCandidate.sdp);
+                CallManager.getInstance().sendIceCandidates(ice);
+            }
+
+            // Add the incoming media streams to the local WebRTC system
+            @Override
+            public void onAddStream(MediaStream mediaStream) {
+                VideoTrack remoteVideoTrack = mediaStream.videoTracks.get(0);
+                if(mediaStream.audioTracks.size() > 0) {
+                    AudioTrack remoteAudioTrack = mediaStream.audioTracks.get(0);
+                    remoteAudioTrack.setEnabled(true);
+                }
+                remoteVideoTrack.setEnabled(true);
+                remoteVideoTrack.addSink(remoteVideoView);
+            }
+        };
+        peerConnection = factory.createPeerConnection(iceServers, pcObserver);
+
+        // Create audio track.
+        MediaConstraints audioConstraints = new MediaConstraints();
+        AudioSource audioSource = factory.createAudioSource(audioConstraints);
+        localAudioTrack = factory.createAudioTrack(Fire.stream().currentUserId() + "audio", audioSource);
+        peerConnection.setAudioRecording(true);
+        peerConnection.setAudioPlayout(true);
+
+        // Add stream to peer connection.
+        MediaStream mediaStream = factory.createLocalMediaStream(Fire.stream().currentUserId());
+        mediaStream.addTrack(localAudioTrack);
+        mediaStream.addTrack(localVideoTrack);
+        peerConnection.addStream(mediaStream);
+
+        if (initiator) {
+            doCall();
+        }
+        else {
+            doAnswer();
+        }
+    }
+
+    private void doCall() {
+
+        MediaConstraints mediaConstraints = new MediaConstraints();
+        mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveAudio", "true"));
+        mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveVideo", "true"));
+        peerConnection.createOffer(new SimpleSdpObserver() {
+
+            // Once the peerConnection object is set up locally, the SDP offer can be sent to the other user.
+            @Override
+            public void onCreateSuccess(SessionDescription sessionDescription) {
+                peerConnection.setLocalDescription(new SimpleSdpObserver(), sessionDescription);
+                CallManager.getInstance().sendOfferSDP(sessionDescription);
+            }
+
+            @Override
+            public void onCreateFailure(String s) {
+                Log.d("OFFER", s);
+            }
+        }, mediaConstraints);
+    }
+
+    // This notifies the other user that you are now ready to accept their call.
+    private void doAnswer() {
+        CallManager.getInstance().notifyOtherUserReady();
+    }
+
+    private VideoCapturer createVideoCapturer() {
+        VideoCapturer videoCapturer;
+
+        CameraEnumerator enumerator;
+        if(Camera2Enumerator.isSupported(context))
+
+            enumerator = new Camera2Enumerator(context);
+        else
+            enumerator = new Camera1Enumerator(true);
+
+        for (String device : enumerator.getDeviceNames()) {
+            if(enumerator.isFrontFacing(device)) {
+                videoCapturer = enumerator.createCapturer(device, null);
+                if(videoCapturer != null)
+                    return videoCapturer;
+            }
+        }
+
+        for (String device : enumerator.getDeviceNames()) {
+            if(!enumerator.isFrontFacing(device)) {
+                videoCapturer = enumerator.createCapturer(device, null);
+                if(videoCapturer != null)
+                    return videoCapturer;
+            }
+        }
+        return null;
+    }
+
+    public EglBase getRootEglBase() {
+        return rootEglBase;
+    }
+
+    public void offerReceived(String sdp) {
+        // In response to receiving an offer, the answer SDP is created and sent to the caller.
+        MediaConstraints mediaConstraints = new MediaConstraints();
+        mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveAudio", "true"));
+        mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveVideo", "true"));
+        peerConnection.setRemoteDescription(new SimpleSdpObserver(), new SessionDescription(SessionDescription.Type.OFFER, sdp));
+        peerConnection.createAnswer(new SimpleSdpObserver() {
+            @Override
+            public void onCreateSuccess(SessionDescription sessionDescription) {
+                peerConnection.setLocalDescription(new SimpleSdpObserver(), sessionDescription);
+                CallManager.getInstance().sendAnswerSDP(sessionDescription);
+            }
+        }, mediaConstraints);
+    }
+
+    public void answerReceived(String sdp) {
+        peerConnection.setRemoteDescription(new SimpleSdpObserver(), new SessionDescription(SessionDescription.Type.ANSWER, sdp));
+    }
+
+    public void iceCandidateReceived(HashMap<String, Object> currentIceCandidate) {
+        Log.d("WEBRTCD", "Ice added");
+        peerConnection.addIceCandidate(new IceCandidate((String) currentIceCandidate.get("id"), Integer.parseInt(currentIceCandidate.get("label") + ""), (String) currentIceCandidate.get("sdp")));
+    }
+
+    // Triggered if the other caller ends the call.
+    public void remoteHangup() {
+        peerConnection.close();
+        // Must remove the active call here once that is set up.
+    }
+
+    // Triggered if you end the call.
+    public void localHangup() {
+        CallManager.getInstance().hangup();
+        peerConnection.close();
+        // Must remove the active call here once that is set up.
+    }
+
+    public void switchCamera() {
+        new CameraSwitcher(videoCapturer);
+    }
+
+    public void toggleAudioMute(Boolean enabled) {
+        localAudioTrack.setEnabled(enabled);
+    }
+
+    // This is triggered if there is an error in the startup process and the call has to be aborted.
+    public void finish() {
+        CallManager.getInstance().finish();
+        peerConnection.close();
+    }
+}

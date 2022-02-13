@@ -158,7 +158,6 @@ public class ConnectActivity extends AppCompatActivity {
         // My user ID is set in the call manager below when the UI is updated.
         // CallManager.setMyUserId(myUserId);
         CallManager.setOtherUserId(otherUser);
-        CallManager.getInstance().createRootEglBase();
         CallManager.getInstance().setConnectActivityWeakReferece(this);
 
         // I need to pick one of these.
@@ -213,7 +212,7 @@ public class ConnectActivity extends AppCompatActivity {
                         if (task.isSuccessful()) {
                             updateUI(null);
                         }
-                        // ...
+                        // Do whatever else needs to be done on completion here.
                     }
                 });
         // [END auth_fui_signout]
@@ -233,7 +232,6 @@ public class ConnectActivity extends AppCompatActivity {
             textViewId.setText(user.getUid());
             textViewId2.setText(user.getUid());
             myUserId = user.getUid();
-            CallManager.setMyUserId(myUserId);
         }
         else {
             textViewId.setText("No User");
