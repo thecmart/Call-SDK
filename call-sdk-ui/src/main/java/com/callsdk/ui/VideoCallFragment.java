@@ -100,7 +100,7 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         endCallButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                CallManager.getInstance().localHangup();
+                CallManager.getInstance().localHangupTriggered();
             }
         });
 

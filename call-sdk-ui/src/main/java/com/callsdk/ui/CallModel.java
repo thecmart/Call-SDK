@@ -22,10 +22,5 @@ public class CallModel {
         CallManager callManager = CallManager.getInstance();
         CallDelegate callDelegate = (CallDelegate) callActivity2.callFragment;
         callManager.initiateCall(otherUserId, callDelegate, callActivity2, initiator, callType);
-
-        // Must find a better way of getting these publish subject messages to the CallActivity.
-        toastMessageDisposable = callManager.getPublishSubject().subscribe(callActivity2::makeToast);
-        disconnectWithErrorMessageDisposable = callManager.getPublishSubjectDisconnectWithErrorMessage().subscribe(callActivity2::disconnectWithErrorMessage);
-
     }
 }

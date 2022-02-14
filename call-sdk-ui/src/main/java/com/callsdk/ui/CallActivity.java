@@ -24,7 +24,7 @@ import com.webrtc.call_sdk_ui.R;
 
 import org.webrtc.SurfaceViewRenderer;
 
-public class CallActivity extends FragmentActivity {
+public class CallActivity extends FragmentActivity implements ActivityMessageInterface {
 
     // Does it matter if these are called "public" or not?
     FragmentManager fm;
@@ -51,6 +51,8 @@ public class CallActivity extends FragmentActivity {
 
         // I should really move this to the login screen. Will do that later.
         checkPermissions();
+
+        CallManager.getInstance().setCurrentActivity(this);
 
         // Organise the appropriate fragement here.
         fm = getSupportFragmentManager();
@@ -96,24 +98,9 @@ public class CallActivity extends FragmentActivity {
         callModel = new CallModel(callType, otherUserId, initiator, this);
     }
 
-    // This is where all the toasts are shown. The method makeToast2 is used as the makeText method
-    // is not recognised when you try to run it on the main thread. Need to check this.
-    public void makeToast(String string) {
-        this.runOnUiThread(new Runnable() {
-            @Override
-            public void run() {
-                makeToast2(string);
-            }
-        });
-    }
-
-    public void makeToast2 (String string) {
-        Toast.makeText(this, string, Toast.LENGTH_LONG).show();
-    }
-
     // This is called from the video and audio call fragments, and triggers the hangup in the Call Manager.
     public void onCallHangUp() {
-        CallManager.getInstance().remoteHangup();
+        CallManager.getInstance().remoteHangupTriggered();
     }
 
     // This method is triggered after the Call Manager has finished ending the call. The Call Manager
@@ -123,6 +110,12 @@ public class CallActivity extends FragmentActivity {
         Intent intent = new Intent(CallActivity.this, ConnectActivity.class);
         intent.putExtra(Keys.HANGUP, remoteOrLocal);
         startActivity(intent);
+    }
+
+    //
+    @Override
+    public void messageFromCallManager(String message) {
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show();
     }
 
     // This is triggered when there is an error in the Call manager.
@@ -137,7 +130,7 @@ public class CallActivity extends FragmentActivity {
                             public void onClick(DialogInterface dialog, int id) {
                                 dialog.cancel();
                                 // Note to self, I need to send a message to the other user here saying that the other user had an error and that is why the call ended.
-                                CallManager.getInstance().localHangup();
+                                CallManager.getInstance().localHangupTriggered();
                             }
                         })
                 .create()

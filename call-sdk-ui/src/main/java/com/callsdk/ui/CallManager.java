@@ -12,21 +12,15 @@ import java.lang.ref.WeakReference;
 import java.util.HashMap;
 import java.util.Map;
 
-import io.reactivex.Observable;
-import io.reactivex.subjects.PublishSubject;
-
 public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMessageReceiverGatewayInterface {
 
     public CallDelegate callDelegate;
     private static CallManager instance;
     private static String otherUserId;
-    public EglBase rootEglBase;
     private SurfaceViewWrapper localVideoView;
     private SurfaceViewWrapper remoteVideoView;
     // Only the video call works right now, so the call type variable is not accessed.
     private Integer callType;
-    protected PublishSubject<String> publishSubject = PublishSubject.create();
-    protected PublishSubject<String> publishSubjectDisconnectWithErrorMessage = PublishSubject.create();
     // I don't know if I need to hold these two variables in the Call Manager or not. See line 83.
     private SIPMessageReceiverGateway sipMessageReceiverGateway;
     private WebRTCMessageReceiverGateway webRTCMessageReceiverGateway;
@@ -34,6 +28,7 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
     private WebRTCMessageSenderGateway webRTCMessageSenderGateway;
     private WeakReference<ConnectActivity> connectActivityWeakReference;
     private WebRTC webRTC;
+    private ActivityMessageInterface activityMessageInterface;
 
     // This Call Manager is a singleton.
     public static CallManager getInstance() {
@@ -48,6 +43,10 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
     public CallManager() {
         webRTC = new WebRTC();
         setFirebaseSignaling();
+    }
+
+    public void setCurrentActivity(ActivityMessageInterface activityMessageInterface) {
+        this.activityMessageInterface = activityMessageInterface;
     }
 
     // This is triggered from the ConnectActivity.
@@ -112,7 +111,7 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
     @Override
     public void onHangupMessageReceived() {
         Log.d(TAG, "Remote hangup triggered");
-        remoteHangup();
+        remoteHangupTriggered();
     }
 
     // END OF SIP Message Receiver Gateway Interface Methods
@@ -157,14 +156,14 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
     // END of WebRTC Message Receiver Gateway Interface Methods
 
     // Triggered if the other caller ends the call.
-    public void remoteHangup() {
+    public void remoteHangupTriggered() {
         webRTC.remoteHangup();
         callDelegate.endCall(Keys.REMOTE_HANGUP);
         // Must remove the active call here once that is set up.
     }
 
     // Triggered if you end the call.
-    public void localHangup() {
+    public void localHangupTriggered() {
         webRTC.localHangup();
         callDelegate.endCall(Keys.LOCAL_HANGUP);
         // Must remove the active call here once that is set up.
@@ -178,18 +177,9 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
         webRTC.toggleAudioMute(enabled);
     }
 
-    public void logErrorMessage(String message) {
+    public void disconnectWithErrorMessage(String message) {
         Log.d("ERROR", message);
-        publishSubject.onNext("ERROR: " + message);
-    }
-
-    // This sends messages to the CallActivity
-    public Observable<String> getPublishSubject() { return publishSubject.hide();
-    }
-
-    // This sends error messages that cause a disconnect to the CallActivity
-    public Observable<String> getPublishSubjectDisconnectWithErrorMessage() {
-        return publishSubjectDisconnectWithErrorMessage.hide();
+        activityMessageInterface.disconnectWithErrorMessage(message);
     }
 
     // This is triggered if there is an error in the startup process and the call has to be aborted.
