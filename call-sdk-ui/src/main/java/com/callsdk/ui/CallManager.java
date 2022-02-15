@@ -53,13 +53,18 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
     public void initiateCall(String otherUserId, CallDelegate callDelegate, Context context, Boolean initiator, Integer callType) {
         this.otherUserId = otherUserId;
         this.callDelegate = callDelegate;
-        localVideoView = callDelegate.getLocalVideoView();
-        remoteVideoView = callDelegate.getRemoteVideoView();
-        createConnection(localVideoView, remoteVideoView, context, initiator);
+        if (callType == 1) {
+            localVideoView = callDelegate.getLocalVideoView();
+            remoteVideoView = callDelegate.getRemoteVideoView();
+            createConnection(localVideoView, remoteVideoView, context, initiator, callType);
+        }
+        else {
+            createConnection(null, null, context, initiator, callType);
+        }
     }
 
-    public void createConnection(SurfaceViewWrapper localVideoView, SurfaceViewWrapper remoteVideoView, Context context, Boolean initiator) {
-        webRTC.createConnection(localVideoView, remoteVideoView, context, initiator);
+    public void createConnection(SurfaceViewWrapper localVideoView, SurfaceViewWrapper remoteVideoView, Context context, Boolean initiator, Integer callType) {
+        webRTC.createConnection(localVideoView, remoteVideoView, context, initiator, callType);
     }
 
     // The Connect Activiy has to talk to the Call Manager in order to start calls.
@@ -90,15 +95,15 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
     }
 
     // This is triggered from the Connect Activity when the user wants to start a call.
-    public void sendMessageToStartCall() {
-        sipMessageSenderGateway.sendMessageToStartCall();
+    public void sendMessageToStartCall(Integer callType) {
+        sipMessageSenderGateway.sendMessageToStartCall(callType);
     }
 
     // SIP Message Receiver Gateway Interface Methods:
 
     @Override
-    public void onStartCallMessageReceived(String otherUserId) {
-        connectActivityWeakReference.get().startCallAsReceiver(otherUserId);
+    public void onStartCallMessageReceived(String otherUserId, Integer callType) {
+        connectActivityWeakReference.get().startCallAsReceiver(otherUserId, callType);
     }
 
     @Override

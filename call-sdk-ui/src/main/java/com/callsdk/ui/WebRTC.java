@@ -36,14 +36,19 @@ public class WebRTC {
     public PeerConnection peerConnection;
     private VideoCapturer videoCapturer;
     public AudioTrack localAudioTrack;
+    private Integer callType;
 
     public WebRTC () {
         rootEglBase = EglBase.create();
     }
 
-    public void createConnection(SurfaceViewWrapper localVideoView, SurfaceViewWrapper remoteVideoView, Context context, Boolean initiator) {
+    public void createConnection(SurfaceViewWrapper localVideoView, SurfaceViewWrapper remoteVideoView, Context context, Boolean initiator, Integer callType) {
 
         this.context = context;
+        this.callType = callType;
+        // The local video track only gets added if the callType = 1, I.E. If this is a video call.
+        // That is why this variable is created here.
+        VideoTrack localVideoTrack = null;
 
         // Initialize peer connection factory.
         PeerConnectionFactory.InitializationOptions initializationOptions = PeerConnectionFactory.InitializationOptions.builder(context)
@@ -62,20 +67,16 @@ public class WebRTC {
                 .setVideoEncoderFactory(new DefaultVideoEncoderFactory(rootEglBase.getEglBaseContext(), true, true))
                 .createPeerConnectionFactory();
 
-        // Create video track form camera and show it.
-        videoCapturer = createVideoCapturer();
+        // Create video track form camera and show it if it is a video call.
+        if (callType == 1) {
+            VideoSource videoSource = factory.createVideoSource(false);
+            SurfaceTextureHelper surfaceTextureHelper = SurfaceTextureHelper.create(Thread.currentThread().getName(), rootEglBase.getEglBaseContext());
+            videoCapturer.initialize(surfaceTextureHelper, context, videoSource.getCapturerObserver());
+            videoCapturer.startCapture(1240, 720, 30);
 
-        if(videoCapturer == null) {
-            finish();
-            return;
+            localVideoTrack = factory.createVideoTrack(Fire.stream().currentUserId() + "video", videoSource);
+            localVideoTrack.addSink(localVideoView);
         }
-        VideoSource videoSource = factory.createVideoSource(false);
-        SurfaceTextureHelper surfaceTextureHelper = SurfaceTextureHelper.create(Thread.currentThread().getName(), rootEglBase.getEglBaseContext());
-        videoCapturer.initialize(surfaceTextureHelper, context, videoSource.getCapturerObserver());
-        videoCapturer.startCapture(1240, 720, 30);
-
-        VideoTrack localVideoTrack = factory.createVideoTrack(Fire.stream().currentUserId() + "video", videoSource);
-        localVideoTrack.addSink(localVideoView);
 
         // Create peer connection.
         ArrayList<PeerConnection.IceServer> iceServers = new ArrayList<>();
@@ -96,13 +97,15 @@ public class WebRTC {
             // Add the incoming media streams to the local WebRTC system
             @Override
             public void onAddStream(MediaStream mediaStream) {
-                VideoTrack remoteVideoTrack = mediaStream.videoTracks.get(0);
                 if(mediaStream.audioTracks.size() > 0) {
                     AudioTrack remoteAudioTrack = mediaStream.audioTracks.get(0);
                     remoteAudioTrack.setEnabled(true);
                 }
-                remoteVideoTrack.setEnabled(true);
-                remoteVideoTrack.addSink(remoteVideoView);
+                if (callType == 1) {
+                    VideoTrack remoteVideoTrack = mediaStream.videoTracks.get(0);
+                    remoteVideoTrack.setEnabled(true);
+                    remoteVideoTrack.addSink(remoteVideoView);
+                }
             }
         };
         peerConnection = factory.createPeerConnection(iceServers, pcObserver);
@@ -117,7 +120,9 @@ public class WebRTC {
         // Add stream to peer connection.
         MediaStream mediaStream = factory.createLocalMediaStream(Fire.stream().currentUserId());
         mediaStream.addTrack(localAudioTrack);
-        mediaStream.addTrack(localVideoTrack);
+        if (callType == 1) {
+            mediaStream.addTrack(localVideoTrack);
+        }
         peerConnection.addStream(mediaStream);
 
         if (initiator) {
@@ -132,7 +137,12 @@ public class WebRTC {
 
         MediaConstraints mediaConstraints = new MediaConstraints();
         mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveAudio", "true"));
-        mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveVideo", "true"));
+        if (callType == 1) {
+            mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveVideo", "true"));
+        }
+        else {
+            mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveVideo", "false"));
+        }
         peerConnection.createOffer(new SimpleSdpObserver() {
 
             // Once the peerConnection object is set up locally, the SDP offer can be sent to the other user.

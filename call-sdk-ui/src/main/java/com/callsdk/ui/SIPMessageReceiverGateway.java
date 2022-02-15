@@ -19,7 +19,8 @@ public class SIPMessageReceiverGateway implements SIPMessageReceiverInterface {
     @Override
     public void startCallFromOtherUserMessageReceived(HashMap<String, Object> startCallMessage) {
         String otherUserId = (String) startCallMessage.get("myUserId");
-        sipMessageReceiverGatewayInterface.onStartCallMessageReceived(otherUserId);
+        Integer callType = (Integer) startCallMessage.get("call-type");
+        sipMessageReceiverGatewayInterface.onStartCallMessageReceived(otherUserId, callType);
     }
 
     @Override

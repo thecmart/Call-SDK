@@ -9,61 +9,21 @@
     android:weightSum="1"
     android:layout_centerHorizontal="true">
 
-    <TextView
-        android:id="@+id/room_edittext_description"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/room_description"/>
-
-    <LinearLayout
-        android:orientation="horizontal"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:layout_marginBottom="8dp">
-
-        <EditText
-            android:id="@+id/room_edittext"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:imeOptions="actionDone"
-            android:inputType="text"
-            android:maxLines="1"
-            android:minHeight="48dp"
-            tools:ignore="SpeakableTextPresentCheck" />
-
-        <ImageButton
-            android:id="@+id/old_connect_button"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:contentDescription="@string/connect_description"
-            android:background="@android:drawable/sym_action_call" />
-
-        <ImageButton
-            android:id="@+id/add_favorite_button"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:contentDescription="@string/add_favorite_description"
-            android:background="@android:drawable/ic_input_add" />
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/room_listview_description"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginTop="8dp"
-        android:gravity="center_vertical"
-        android:lines="1"
-        android:maxLines="1"
-        android:text="@string/this_user_id"
-        android:textAppearance="?android:attr/textAppearanceMedium" />
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="#FFFFFF"
         android:orientation="vertical">
+
+        <EditText
+            android:id="@+id/room_edittext"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:imeOptions="actionDone"
+            android:inputType="text"
+            android:maxLines="1"
+            android:minHeight="48dp"
+            tools:ignore="SpeakableTextPresentCheck" />
 
         <TextView
             android:id="@+id/this_user_text_view"
@@ -75,20 +35,13 @@
             android:text="This User ID" />
 
         <Button
-            android:id="@+id/button2"
+            android:id="@+id/loginButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Log In" />
 
-        <TextView
-            android:id="@+id/textViewId"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:text="This User ID" />
-
         <Button
-            android:id="@+id/button3"
+            android:id="@+id/logoutButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Log Out" />
@@ -101,10 +54,16 @@
             android:text="Model" />
 
         <Button
-            android:id="@+id/new_connect_button"
+            android:id="@+id/start_video_call"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Connect" />
+            android:text="Video Call" />
+
+        <Button
+            android:id="@+id/start_audio_call"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Audio Call" />
     </LinearLayout>
 
     <FrameLayout

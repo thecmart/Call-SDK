@@ -160,26 +160,4 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
                 finish();
         }
     }
-
-    // I am not sure if we need these anymore.
-    @Override
-    protected void onStart() {
-        super.onStart();
-    }
-
-    @Override
-    protected void onStop() {
-        super.onStop();
-    }
-
-    @Override
-    protected void onPause() {
-        super.onPause();
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-    }
-
 }

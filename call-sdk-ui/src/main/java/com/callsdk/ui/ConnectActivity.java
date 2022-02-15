@@ -10,7 +10,6 @@ import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -44,12 +43,12 @@ public class ConnectActivity extends AppCompatActivity {
     private static final String TAG = "ConnectActivity";
     private Boolean initiator;
     private FirebaseAuth mAuth;
-    private TextView textViewId;
     private TextView textViewId2;
     private TextView textViewModel;
     private String otherUser;
     private String myUserId;
     private EditText callUserEditText;
+    private Integer callType = 1;
 
     //request codes
     private int CAMERA_PERMISSION_CODE = 0;
@@ -111,13 +110,12 @@ public class ConnectActivity extends AppCompatActivity {
         setContentView(R.layout.activity_connect);
 
         EditText callUserEditText = findViewById(R.id.room_edittext);
-        textViewId = findViewById(R.id.textViewId);
         textViewId2 = findViewById(R.id.this_user_text_view);
         textViewModel = findViewById(R.id.model);
-        Button setIdButton = findViewById(R.id.button2);
-        Button logoutButton = findViewById(R.id.button3);
-        Button newConnectButton = findViewById(R.id.new_connect_button);
-        ImageButton oldConnectButton = findViewById(R.id.old_connect_button);
+        Button setIdButton = findViewById(R.id.loginButton);
+        Button logoutButton = findViewById(R.id.logoutButton);
+        Button startVideoCallButton = findViewById(R.id.start_video_call);
+        Button startAudioCallButton = findViewById(R.id.start_audio_call);
 
         this.callUserEditText = callUserEditText;
 
@@ -162,8 +160,8 @@ public class ConnectActivity extends AppCompatActivity {
 
         // I need to pick one of these.
         // Is there any advantage to using a new View.OnclickListener() or doing it this way?
-        oldConnectButton.setOnClickListener(connectListener);
-        newConnectButton.setOnClickListener(connectListener);
+        startAudioCallButton.setOnClickListener(connectListenerAudioCall);
+        startVideoCallButton.setOnClickListener(connectListenerVideoCall);
 
         setIdButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -183,11 +181,21 @@ public class ConnectActivity extends AppCompatActivity {
 
     // The otherUserId is derived from the actual edit text, so that you can manually enter who you
     // would like to call if you know their ID.
-    private final OnClickListener connectListener = new OnClickListener() {
+    private final OnClickListener connectListenerVideoCall = new OnClickListener() {
         @Override
         public void onClick(View view) {
+            callType = 1;
             CallManager.setOtherUserId(callUserEditText.getText().toString());
-            CallManager.getInstance().sendMessageToStartCall();
+            CallManager.getInstance().sendMessageToStartCall(callType);
+        }
+    };
+
+    private final OnClickListener connectListenerAudioCall = new OnClickListener() {
+        @Override
+        public void onClick(View view) {
+            callType = 2;
+            CallManager.setOtherUserId(callUserEditText.getText().toString());
+            CallManager.getInstance().sendMessageToStartCall(callType);
         }
     };
 
@@ -229,12 +237,11 @@ public class ConnectActivity extends AppCompatActivity {
     // This is triggered when the user has logged in.
     private void updateUI(FirebaseUser user) {
         if (user != null) {
-            textViewId.setText(user.getUid());
             textViewId2.setText(user.getUid());
             myUserId = user.getUid();
         }
         else {
-            textViewId.setText("No User");
+            textViewId2.setText("No User");
             Toast.makeText(this, "Warning, your user ID is null!", Toast.LENGTH_LONG).show();
         }
     }
@@ -263,16 +270,15 @@ public class ConnectActivity extends AppCompatActivity {
     }
 
     // When the other user initiates the call, this is triggered.
-    public void startCallAsReceiver(String otherUser) {
+    public void startCallAsReceiver(String otherUser, Integer callType) {
 
         initiator = false;
         Intent intent = new Intent(ConnectActivity.this, CallActivity.class);
         // Call Type 1 means it is a video call, 2 would mean an audio call. I hardcoded this as a 1 just to make the call work for now.
-        intent.putExtra(Keys.CALL_TYPE, 1);
+        intent.putExtra(Keys.CALL_TYPE, callType);
         intent.putExtra(Keys.INITIATOR, initiator);
         intent.putExtra(Keys.MY_USER_ID, myUserId);
         intent.putExtra(Keys.OTHER_USER, otherUser);
-        // d.dispose();
         Log.d(TAG, "start call as receiver triggered" );
         startActivity(intent);
     }

@@ -2,7 +2,7 @@ package com.callsdk.ui;
 
 public interface SIPMessageReceiverGatewayInterface {
 
-    void onStartCallMessageReceived(String otherUserId);
+    void onStartCallMessageReceived(String otherUserId, Integer callType);
 
     void onOtherUserReadyMessageReceived();
 
