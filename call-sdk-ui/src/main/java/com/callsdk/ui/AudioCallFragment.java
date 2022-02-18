@@ -18,7 +18,6 @@ import com.webrtc.call_sdk_ui.R;
 
 public class AudioCallFragment extends Fragment implements CallDelegate {
 
-    Boolean mute = false;
     LinearLayout buttonLayout;
     LinearLayout requestVideoCall;
     TextView requestVideoCallText;
@@ -28,6 +27,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
     ImageButton declineRequestButton;
     ImageButton acceptRequestButton;
     Button button;
+    private boolean audioEnabled = true;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -63,6 +63,14 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
         audioButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                if (!audioEnabled) {
+                    audioEnabled = true;
+                    audioButton.setBackgroundResource(R.drawable.baseline_mic_black_36dp);
+                } else {
+                    audioEnabled = false;
+                    audioButton.setBackgroundResource(R.drawable.baseline_mic_off_black_36dp);
+                }
+                CallManager.getInstance().toggleAudioMute(audioEnabled);
             }
         });
 
