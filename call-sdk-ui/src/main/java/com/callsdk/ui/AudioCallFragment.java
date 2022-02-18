@@ -16,7 +16,7 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.webrtc.call_sdk_ui.R;
 
-public class AudioCallFragment extends Fragment {
+public class AudioCallFragment extends Fragment implements CallDelegate {
 
     Boolean mute = false;
     LinearLayout buttonLayout;
@@ -63,12 +63,6 @@ public class AudioCallFragment extends Fragment {
         audioButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-/*                boolean micEnabled = ((CallActivity2) getActivity()).onToggleMic();
-                if (micEnabled) {
-                    audioButton.setBackgroundResource(R.drawable.baseline_mic_black_36dp);
-                } else {
-                    audioButton.setBackgroundResource(R.drawable.baseline_mic_off_black_36dp);
-                }*/
             }
         });
 
@@ -95,7 +89,7 @@ public class AudioCallFragment extends Fragment {
         endCallButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                ((CallActivity) getActivity()).onCallHangUp();
+                CallManager.getInstance().localHangupTriggered();
             }
         });
 
@@ -106,6 +100,7 @@ public class AudioCallFragment extends Fragment {
             }
         });
 
+        ((CallActivity) getActivity()).executeCreateCallModel();
         // Now we actually return the view as this method has to do.
         return view;
     }
@@ -160,6 +155,18 @@ public class AudioCallFragment extends Fragment {
         transaction.commit();
     }
 
-    public void disconnect() {
+    @Override
+    public SurfaceViewWrapper getLocalVideoView() {
+        return null;
+    }
+
+    @Override
+    public SurfaceViewWrapper getRemoteVideoView() {
+        return null;
+    }
+
+    @Override
+    public void endCall(String remoteOrLocal) {
+        ((CallActivity) getActivity()).endCall(remoteOrLocal);
     }
 }

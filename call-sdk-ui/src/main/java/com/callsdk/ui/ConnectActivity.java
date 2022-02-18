@@ -204,7 +204,7 @@ public class ConnectActivity extends AppCompatActivity {
         Log.d(TAG, "Other user ready message received");
         initiator = true;
         Intent intent = new Intent(ConnectActivity.this, CallActivity.class);
-        intent.putExtra(Keys.CALL_TYPE, 1);
+        intent.putExtra(Keys.CALL_TYPE, callType);
         intent.putExtra(Keys.INITIATOR, initiator);
         intent.putExtra(Keys.MY_USER_ID, myUserId);
         intent.putExtra(Keys.OTHER_USER, otherUser);
