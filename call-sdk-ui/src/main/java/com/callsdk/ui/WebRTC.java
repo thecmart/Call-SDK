@@ -34,7 +34,7 @@ public class WebRTC {
     public EglBase rootEglBase;
     private Context context;
     public PeerConnection peerConnection;
-    private VideoCapturer videoCapturer;
+    public VideoCapturer videoCapturer;
     public AudioTrack localAudioTrack;
     private Integer callType;
 
@@ -69,6 +69,14 @@ public class WebRTC {
 
         // Create video track form camera and show it if it is a video call.
         if (callType == 1) {
+
+            //create video track form camera and show it
+            VideoCapturer videoCapturer = createVideoCapturer();
+            if(videoCapturer == null){
+                finish();
+                return;
+            }
+
             VideoSource videoSource = factory.createVideoSource(false);
             SurfaceTextureHelper surfaceTextureHelper = SurfaceTextureHelper.create(Thread.currentThread().getName(), rootEglBase.getEglBaseContext());
             videoCapturer.initialize(surfaceTextureHelper, context, videoSource.getCapturerObserver());
