@@ -83,6 +83,7 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
             case 2:
                 AudioCallFragment audioCallFragment = new com.callsdk.ui.AudioCallFragment();
                 transaction.replace(R.id.call_variant_fragment, audioCallFragment);
+                audioCallFragment.setOtherUserName(otherUserId);
                 this.audioCallFragment = audioCallFragment;
                 transaction.commit();
                 callFragment = audioCallFragment;

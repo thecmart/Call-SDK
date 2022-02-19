@@ -28,6 +28,8 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
     ImageButton acceptRequestButton;
     Button button;
     private boolean audioEnabled = true;
+    public String otherUserName;
+    private TextView usernameTextView;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -45,6 +47,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
         ImageButton audioButton = view.findViewById(R.id.audioButton);
         ImageButton videoButton = view.findViewById(R.id.videoButton);
         LinearLayout buttonLayout = view.findViewById(R.id.buttonLayout);
+        usernameTextView = view.findViewById(R.id.usernameTextView);
         outgoingRequestVideoCallView = view.findViewById(R.id.outgoingRequestVideoCallView);
         incomingRequestVideoCallView = view.findViewById(R.id.incomingRequestVideoCallView);
         requestVideoCallText = view.findViewById(R.id.requestVideoCallText);
@@ -176,5 +179,10 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
     @Override
     public void endCall(String remoteOrLocal) {
         ((CallActivity) getActivity()).endCall(remoteOrLocal);
+    }
+
+    public void setOtherUserName(String otherUserName) {
+        this.otherUserName = otherUserName;
+        usernameTextView.setText(otherUserName);
     }
 }

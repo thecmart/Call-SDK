@@ -20,7 +20,7 @@ public class WebRTCMessageSenderGateway {
         sdp.put("signaling-type", Keys.OFFER_SDP);
         sdp.put("desc", sessionDescription.description);
         sdp.put("type", "message");
-        firebaseMessageSender.sendOfferSdp(otherUserId(), sdp);
+        firebaseMessageSender.sendMessageToFirebase(otherUserId(), sdp);
     }
 
     public void sendAnswer(SessionDescription sessionDescription) {
@@ -28,7 +28,7 @@ public class WebRTCMessageSenderGateway {
         sdp.put("signaling-type", Keys.ANSWER_SDP);
         sdp.put("desc", sessionDescription.description);
         sdp.put("type", "message");
-        firebaseMessageSender.sendAnswerSdp(otherUserId(), sdp);
+        firebaseMessageSender.sendMessageToFirebase(otherUserId(), sdp);
     }
 
     public void sendIceCandidates(Map<String, Object> ice) {
@@ -36,6 +36,6 @@ public class WebRTCMessageSenderGateway {
         currentIceCandidate.put("signaling-type", Keys.ICE);
         currentIceCandidate.put("ice", ice);
         currentIceCandidate.put("type", "message");
-        firebaseMessageSender.sendIceCandidates(otherUserId(), currentIceCandidate);
+        firebaseMessageSender.sendMessageToFirebase(otherUserId(), currentIceCandidate);
     }
 }

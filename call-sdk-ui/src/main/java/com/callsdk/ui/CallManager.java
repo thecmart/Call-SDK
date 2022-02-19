@@ -99,6 +99,14 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
         sipMessageSenderGateway.sendMessageToStartCall(callType);
     }
 
+    public void acceptCall() {
+        sipMessageSenderGateway.acceptCall();
+    }
+
+    public void declineCall() {
+        sipMessageSenderGateway.declineCall();
+    }
+
     // SIP Message Receiver Gateway Interface Methods:
 
     @Override

@@ -14,78 +14,14 @@ import sdk.guru.common.RX;
 
 public class FirebaseMessageSender {
 
-    // These methods are mostly identical but I keep them seaprate because of the different error keys.
-    // Maybe I should make one method out of it?
-
-    public void sendOfferSdp(String otherUserId, Map<String, Object> sdp) {
-        Fire.stream().sendMessageWithBody(otherUserId, new Body(sdp)).subscribe(new Action() {
-            @Override
-            public void run() throws Exception {
-
-            }
-        }, new Consumer<Throwable>() {
-            @Override
-            public void accept(Throwable throwable) throws Exception {
-                handleErrorFromSending(Keys.OFFER_SDP, throwable);
-            }
-        });
-    }
-
-    public void sendAnswerSdp(String otherUserId, Map<String, Object> sdp) {
-        Fire.stream().sendMessageWithBody(otherUserId, new Body(sdp)).subscribe(new Action() {
-            @Override
-            public void run() throws Exception {
-
-            }
-        }, new Consumer<Throwable>() {
-            @Override
-            public void accept(Throwable throwable) throws Exception {
-                handleErrorFromSending(Keys.ANSWER_SDP, throwable);
-            }
-        });
-    }
-
-    public void sendIceCandidates(String otherUserId, Map<String, Object> currentIceCandidate) {
-        Fire.stream().sendMessageWithBody(otherUserId, new Body(currentIceCandidate)).subscribe(new Action() {
-            @Override
-            public void run() throws Exception {
-
-            }
-        }, new Consumer<Throwable>() {
-            @Override
-            public void accept(Throwable throwable) throws Exception {
-                handleErrorFromSending(Keys.SEND_ICE_CANDIDATE, throwable);
-            }
-        });
-    }
-
-    public void sendMessageToStartCall(String otherUserId, Map<String, Object> data) {
-        Fire.stream().sendMessageWithBody(otherUserId, new Body(data)).observeOn(RX.main()).subscribe(new Action() {
-            @Override
-            public void run() throws Exception {
-            }
-        }, new Consumer<Throwable>() {
-            @Override
-            public void accept(Throwable throwable) throws Exception {
-                handleErrorFromSending(Keys.START_CALL, throwable);
-            }
-        });
-    }
-
-    public void notifyOtherUserReady(String otherUserId, Map<String, Object> data) {
-        Fire.stream().sendMessageWithBody(otherUserId, new Body(data)).observeOn(RX.main()).subscribe(new Action() {
-            @Override
-            public void run() throws Exception {
-            }
-        }, new Consumer<Throwable>() {
-            @Override
-            public void accept(Throwable throwable) throws Exception {
-                handleErrorFromSending(Keys.NOTIFY_OTHER_USER_READY, throwable);
-            }
-        });
-    }
-
-    public void hangup(String otherUserId, Map<String, Object> data) {
+    public void sendMessageToFirebase(String otherUserId, Map<String, Object> data) {
+        String signalingType;
+        Object signalingTypeObject = data.get("signaling-type");
+        if (signalingTypeObject instanceof String) {
+            signalingType = (String) signalingTypeObject;
+        } else {
+            signalingType = Keys.NO_SIGNALING_TYPE;
+        }
         Fire.stream().sendMessageWithBody(otherUserId, new Body(data)).subscribe(new Action() {
             @Override
             public void run() throws Exception {
@@ -94,7 +30,7 @@ public class FirebaseMessageSender {
         }, new Consumer<Throwable>() {
             @Override
             public void accept(Throwable throwable) throws Exception {
-                handleErrorFromSending(Keys.HANGUP, throwable);
+                handleErrorFromSending(signalingType, throwable);
             }
         });
     }

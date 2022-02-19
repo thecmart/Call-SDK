@@ -7,6 +7,7 @@
     <string name="audio_call_username_text">User Name</string>
     <string name="call_duration">Call Duration</string>
     <string name="call_type">call_type</string>
+    <string name="incoming_call">Incoming Call</string>
     <string name="outgoing_request_video">Requesting the other party to start video call...</string>
     <string name="incoming_request_video">The other party is requesting to switch to a video call.</string>
     <string name="cancel_request">Cancel Request</string>
@@ -34,5 +35,14 @@
     <string name="this_user_id">This User Id</string>
     <string name="favorites">Favorites</string>
     <string name="no_favorites">No favorites</string>
+    <string name="title_activity_ringing">RingingActivity</string>
+    <!-- Strings used for fragments for navigation -->
+    <string name="first_fragment_label">First Fragment</string>
+    <string name="second_fragment_label">Second Fragment</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+
+    <string name="hello_first_fragment">Hello first fragment</string>
+    <string name="hello_second_fragment">Hello second fragment. Arg: %1$s</string>
 
 </resources>

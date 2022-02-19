@@ -21,7 +21,7 @@ public class SIPMessageSenderGateway {
         data.put("call-type", callType);
         data.put("myUserId", Fire.stream().currentUserId());
         data.put("signaling-type", Keys.START_CALL);
-        firebaseMessageSender.sendMessageToStartCall(otherUserId(), data);
+        firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
     }
 
     public void notifyOtherUserReady() {
@@ -29,7 +29,7 @@ public class SIPMessageSenderGateway {
         data.put("signaling-type", Keys.NOTIFY_OTHER_USER_READY);
         data.put("call", Fire.stream().currentUserId());
         data.put("type", "message");
-        firebaseMessageSender.notifyOtherUserReady(otherUserId(), data);
+        firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
     }
 
     public void hangup() {
@@ -37,7 +37,21 @@ public class SIPMessageSenderGateway {
         data.put("signaling-type", Keys.HANGUP);
         data.put("call", null);
         data.put("type", "message");
-        firebaseMessageSender.hangup(otherUserId(), data);
+        firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
+    }
+
+    public void acceptCall() {
+        Map<String, Object> data = new HashMap<>();
+        data.put("type", "message");
+        data.put("signaling-type", Keys.ACCEPT_CALL);
+        firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
+    }
+
+    public void declineCall() {
+        Map<String, Object> data = new HashMap<>();
+        data.put("type", "message");
+        data.put("signaling-type", Keys.DECLINE_CALL);
+        firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
     }
 }
 
