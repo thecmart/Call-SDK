@@ -138,6 +138,16 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
                 .show();
     }
 
+    @Override
+    public void requestToStartCallReceived(String otherUserId, Integer callType) {
+        // NOT USED HERE!
+    }
+
+    @Override
+    public void onOtherUserReadyMessageReceived() {
+        // NOT USED HERE!
+    }
+
     // The build version should not be less than 23 anyway.
     private void checkPermissions() {
         if(Build.VERSION.SDK_INT >= 23)

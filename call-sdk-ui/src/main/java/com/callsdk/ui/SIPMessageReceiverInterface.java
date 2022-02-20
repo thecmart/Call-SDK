@@ -9,4 +9,8 @@ public interface SIPMessageReceiverInterface {
     void otherUserReadyMessageReceived(HashMap<String, Object> otherUserReadyMessage);
 
     void hangupMessageReceived(HashMap<String, Object> hangupMessageReceived);
+
+    void acceptCallMessageReceived(HashMap<String, Object> acceptCallMessage);
+
+    void declineCallMessageReceived(HashMap<String, Object> declineCallMessage);
 }

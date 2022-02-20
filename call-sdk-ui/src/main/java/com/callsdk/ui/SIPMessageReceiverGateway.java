@@ -41,4 +41,27 @@ public class SIPMessageReceiverGateway implements SIPMessageReceiverInterface {
     public void hangupMessageReceived(HashMap<String, Object> hangupMessageReceived) {
         sipMessageReceiverGatewayInterface.onHangupMessageReceived();
     }
+
+    @Override
+    public void acceptCallMessageReceived(HashMap<String, Object> acceptCallMessage) {
+
+        Integer callType;
+        String otherUserId = (String) acceptCallMessage.get("myUserId");
+        Object callTypeObject = acceptCallMessage.get("call-type");
+        if (callTypeObject instanceof Long) {
+            Long f = (Long) callTypeObject;
+            callType = f.intValue();
+        }
+        else
+        {
+            callType = (Integer) acceptCallMessage.get("call-type");
+        }
+
+        sipMessageReceiverGatewayInterface.onAcceptCallMessageReceived();
+    }
+
+    @Override
+    public void declineCallMessageReceived(HashMap<String, Object> declineCallMessage) {
+        sipMessageReceiverGatewayInterface.onDeclineCallMessageReceived();
+    }
 }

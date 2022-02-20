@@ -7,4 +7,8 @@ public interface SIPMessageReceiverGatewayInterface {
     void onOtherUserReadyMessageReceived();
 
     void onHangupMessageReceived();
+
+    void onAcceptCallMessageReceived();
+
+    void onDeclineCallMessageReceived();
 }

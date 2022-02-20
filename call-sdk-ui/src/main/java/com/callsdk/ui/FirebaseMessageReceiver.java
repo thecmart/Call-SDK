@@ -83,6 +83,14 @@ public class FirebaseMessageReceiver {
             Log.d(TAG, "Remote hangup triggered");
             sipMessageReceiverInterface.hangupMessageReceived(message);
         }
+        else if (signalingType.equals(Keys.ACCEPT_CALL) && sipMessageReceiverInterface != null) {
+            Log.d(TAG, "Call accepted by other user");
+            sipMessageReceiverInterface.acceptCallMessageReceived(message);
+        }
+        else if (signalingType.equals(Keys.DECLINE_CALL) && sipMessageReceiverInterface != null) {
+            Log.d(TAG, "Call declined by other user");
+            sipMessageReceiverInterface.declineCallMessageReceived(message);
+        }
         else {
             Log.d(TAG, "Unknown signaling type: " + signalingType );
         }

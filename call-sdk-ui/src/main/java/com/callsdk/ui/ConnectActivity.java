@@ -1,6 +1,7 @@
 package com.callsdk.ui;
 
 import android.Manifest;
+import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
@@ -38,7 +39,7 @@ import sdk.guru.common.Event;
 
 
 
-public class ConnectActivity extends AppCompatActivity {
+public class ConnectActivity extends AppCompatActivity implements ActivityMessageInterface {
 
     private static final String TAG = "ConnectActivity";
     private Boolean initiator;
@@ -125,9 +126,12 @@ public class ConnectActivity extends AppCompatActivity {
         String hangup = getIntent().getStringExtra(Keys.HANGUP);
         if (hangup != null) {
             if (hangup.equals(Keys.REMOTE_HANGUP))
-                Toast.makeText(this, "Call was ended by other user.", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, "The call was ended by other user.", Toast.LENGTH_LONG).show();
             else if (hangup.equals(Keys.LOCAL_HANGUP)) {
                 Toast.makeText(this, "You have ended the call.", Toast.LENGTH_LONG).show();
+            }
+            else if (hangup.equals(Keys.CALL_REMOTELY_DECLINED)) {
+                Toast.makeText(this, "The call was declined by the other user.", Toast.LENGTH_LONG).show();
             }
             else {
                 return;
@@ -153,10 +157,9 @@ public class ConnectActivity extends AppCompatActivity {
         callUserEditText.setText(otherUser);
 
         CallManager.getInstance();
-        // My user ID is set in the call manager below when the UI is updated.
-        // CallManager.setMyUserId(myUserId);
         CallManager.setOtherUserId(otherUser);
-        CallManager.getInstance().setConnectActivityWeakReferece(this);
+        // CallManager.getInstance().setConnectActivityWeakReferece(this);
+        CallManager.getInstance().setCurrentActivity(this);
 
         // I need to pick one of these.
         // Is there any advantage to using a new View.OnclickListener() or doing it this way?
@@ -187,6 +190,16 @@ public class ConnectActivity extends AppCompatActivity {
             callType = 1;
             CallManager.setOtherUserId(callUserEditText.getText().toString());
             CallManager.getInstance().sendMessageToStartCall(callType);
+
+            initiator = true;
+            Intent intent = new Intent(ConnectActivity.this, RingingActivity.class);
+            // Call Type 1 means it is a video call, 2 would mean an audio call. I hardcoded this as a 1 just to make the call work for now.
+            intent.putExtra(Keys.CALL_TYPE, callType);
+            intent.putExtra(Keys.INITIATOR, initiator);
+            intent.putExtra(Keys.MY_USER_ID, myUserId);
+            intent.putExtra(Keys.OTHER_USER, otherUser);
+            Log.d(TAG, "start call as receiver triggered" );
+            startActivity(intent);
         }
     };
 
@@ -196,6 +209,16 @@ public class ConnectActivity extends AppCompatActivity {
             callType = 2;
             CallManager.setOtherUserId(callUserEditText.getText().toString());
             CallManager.getInstance().sendMessageToStartCall(callType);
+
+            initiator = true;
+            Intent intent = new Intent(ConnectActivity.this, RingingActivity.class);
+            // Call Type 1 means it is a video call, 2 would mean an audio call. I hardcoded this as a 1 just to make the call work for now.
+            intent.putExtra(Keys.CALL_TYPE, callType);
+            intent.putExtra(Keys.INITIATOR, initiator);
+            intent.putExtra(Keys.MY_USER_ID, myUserId);
+            intent.putExtra(Keys.OTHER_USER, otherUser);
+            Log.d(TAG, "start call as receiver triggered" );
+            startActivity(intent);
         }
     };
 
@@ -293,5 +316,26 @@ public class ConnectActivity extends AppCompatActivity {
                     ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_DENIED)
                 requestPermissions(new String[]{Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO, Manifest.permission.MODIFY_AUDIO_SETTINGS}, CAMERA_PERMISSION_CODE);
         }
+    }
+
+    @Override
+    public void messageFromCallManager(String message) {
+
+    }
+
+    @Override
+    public void disconnectWithErrorMessage(String message) {
+
+    }
+
+    @Override
+    public void requestToStartCallReceived(String otherUserId, Integer callType) {
+        Intent intent = new Intent(ConnectActivity.this, RingingActivity.class);
+        intent.putExtra(Keys.CALL_TYPE, callType);
+        intent.putExtra(Keys.INITIATOR, initiator);
+        intent.putExtra(Keys.MY_USER_ID, myUserId);
+        intent.putExtra(Keys.OTHER_USER, otherUser);
+        Log.d(TAG, "offer to start call message received. Switching to RingingActivity" );
+        startActivity(intent);
     }
 }

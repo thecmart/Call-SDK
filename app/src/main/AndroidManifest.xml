@@ -24,8 +24,8 @@
             </intent-filter>
         </activity>
 
-        <activity android:name="com.callsdk.ui.NewCallActivity"
-            android:label="Call Activity">
+        <activity android:name="com.callsdk.ui.RingingActivity"
+            android:label="Ringing Activity">
         </activity>
 
         <activity android:name="com.callsdk.ui.CallActivity"

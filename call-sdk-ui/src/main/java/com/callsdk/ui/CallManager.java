@@ -19,7 +19,7 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
     private static String otherUserId;
     private SurfaceViewWrapper localVideoView;
     private SurfaceViewWrapper remoteVideoView;
-    // Only the video call works right now, so the call type variable is not accessed.
+    // Not sure if I need this here, but I will put it here anyway.
     private Integer callType;
     // I don't know if I need to hold these two variables in the Call Manager or not. See line 83.
     private SIPMessageReceiverGateway sipMessageReceiverGateway;
@@ -53,6 +53,7 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
     public void initiateCall(String otherUserId, CallDelegate callDelegate, Context context, Boolean initiator, Integer callType) {
         this.otherUserId = otherUserId;
         this.callDelegate = callDelegate;
+        this.callType = callType;
         if (callType == 1) {
             localVideoView = callDelegate.getLocalVideoView();
             remoteVideoView = callDelegate.getRemoteVideoView();
@@ -111,20 +112,29 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
 
     @Override
     public void onStartCallMessageReceived(String otherUserId, Integer callType) {
-        connectActivityWeakReference.get().startCallAsReceiver(otherUserId, callType);
+        activityMessageInterface.requestToStartCallReceived(otherUserId, callType);
+        // connectActivityWeakReference.get().startCallAsReceiver(otherUserId, callType);
     }
 
     @Override
     public void onOtherUserReadyMessageReceived() {
-        if (connectActivityWeakReference != null) {
-            connectActivityWeakReference.get().onOtherUserReadyMessageReceived();
-        }
+        activityMessageInterface.onOtherUserReadyMessageReceived();
     }
 
     @Override
     public void onHangupMessageReceived() {
         Log.d(TAG, "Remote hangup triggered");
         remoteHangupTriggered();
+    }
+
+    @Override
+    public void onAcceptCallMessageReceived() {
+        activityMessageInterface.messageFromCallManager(Keys.CALL_REMOTELY_ACCEPTED);
+    }
+
+    @Override
+    public void onDeclineCallMessageReceived() {
+        activityMessageInterface.messageFromCallManager(Keys.CALL_REMOTELY_DECLINED);
     }
 
     // END OF SIP Message Receiver Gateway Interface Methods

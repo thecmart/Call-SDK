@@ -12,6 +12,8 @@ public class Keys {
     public static final String ACCEPT_CALL = "accept call";
     public static final String DECLINE_CALL = "decline call";
     public static final String NO_SIGNALING_TYPE = "message with NO SIGNALING TYPE!";
+    public static final String CALL_REMOTELY_ACCEPTED = "CALL_REMOTELY_ACCEPTED";
+    public static final String CALL_REMOTELY_DECLINED = "CALL_REMOTELY_DECLINED";
 
     public static final String START_CALL = "start call";
     public static final String NOTIFY_OTHER_USER_READY = "notify other user ready";
