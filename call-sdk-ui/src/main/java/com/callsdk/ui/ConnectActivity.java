@@ -130,13 +130,13 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                 Toast.makeText(this, getString(R.string.call_locally_ended), Toast.LENGTH_LONG).show();
             }
             else if (hangup.equals(Keys.CALL_REMOTELY_DECLINED)) {
-                Toast.makeText(this, getString(R.string.call_declined), Toast.LENGTH_LONG).show();
+                Toast.makeText(this, getString(R.string.call_remotely_declined), Toast.LENGTH_LONG).show();
             }
             else if (hangup.equals(Keys.CALL_CANCELLED_REMOTELY)) {
-                Toast.makeText(this, getText(R.string.call_cancelled_by_caller), Toast.LENGTH_LONG).show();
+                Toast.makeText(this, getText(R.string.call_cancelled_by_other_user), Toast.LENGTH_LONG).show();
             }
             else if (hangup.equals(Keys.CALL_CANCELLED_LOCALLY)) {
-                Toast.makeText(this, getText(R.string.call_cancelled), Toast.LENGTH_LONG).show();
+                Toast.makeText(this, getText(R.string.call_declined_by_you), Toast.LENGTH_LONG).show();
             }
             else {
                 return;

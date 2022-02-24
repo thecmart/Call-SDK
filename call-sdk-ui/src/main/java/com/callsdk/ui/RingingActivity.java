@@ -82,7 +82,7 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
             CallManager.getInstance().declineCall();
 
             Intent intent = new Intent(RingingActivity.this, ConnectActivity.class);
-            intent.putExtra(Keys.HANGUP, getString(R.string.call_declined));
+            intent.putExtra(Keys.HANGUP, Keys.CALL_CANCELLED_LOCALLY);
             startActivity(intent);
          }
       });
@@ -105,6 +105,11 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
    public void messageFromCallManager(String message) {
       if (message.equals(Keys.CALL_REMOTELY_ACCEPTED)) {
          onCallRemotelyAccepted();
+      }
+      else if (message.equals(Keys.CALL_REMOTELY_DECLINED)) {
+         Intent intent = new Intent(RingingActivity.this, ConnectActivity.class);
+         intent.putExtra(Keys.HANGUP, Keys.CALL_REMOTELY_DECLINED);
+         startActivity(intent);
       }
    }
 
@@ -176,8 +181,9 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
 
     @Override
     public void endCall(String remoteOrLocal) {
-        Intent intent = new Intent(RingingActivity.this, ConnectActivity.class);
+       // NOT USED HERE!
+/*        Intent intent = new Intent(RingingActivity.this, ConnectActivity.class);
         intent.putExtra(Keys.HANGUP, Keys.CALL_CANCELLED_REMOTELY);
-        startActivity(intent);
+        startActivity(intent);*/
     }
 }
