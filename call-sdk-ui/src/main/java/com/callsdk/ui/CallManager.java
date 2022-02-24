@@ -64,6 +64,10 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
         }
     }
 
+    public void setCallDelegate(CallDelegate callDelegate) {
+        this.callDelegate = callDelegate;
+    }
+
     public void createConnection(SurfaceViewWrapper localVideoView, SurfaceViewWrapper remoteVideoView, Context context, Boolean initiator, Integer callType) {
         webRTC.createConnection(localVideoView, remoteVideoView, context, initiator, callType);
     }
@@ -188,7 +192,9 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
     // Triggered if you end the call.
     public void localHangupTriggered() {
         webRTC.localHangup();
-        callDelegate.endCall(Keys.LOCAL_HANGUP);
+        if (callDelegate != null) {
+            callDelegate.endCall(Keys.LOCAL_HANGUP);
+        }
         // Must remove the active call here once that is set up.
     }
 

@@ -8,6 +8,8 @@
     <string name="call_duration">Call Duration</string>
     <string name="call_type">call_type</string>
     <string name="incoming_call">Incoming Call</string>
+    <string name="calling">Calling...</string>
+    <string name="call_timed_out">Call timed out.</string>
     <string name="outgoing_request_video">Requesting the other party to start video call...</string>
     <string name="incoming_request_video">The other party is requesting to switch to a video call.</string>
     <string name="cancel_request">Cancel Request</string>
@@ -16,6 +18,13 @@
     <string name="request_declined_message">Your request for a video call was declined.</string>
     <string name="request_cancelled_message">The request for a video call was cancelled.</string>
     <string name="internal_error">There was an internal error. The call could not be started.</string>
+    <string name="cancel_call">Cancel Call</string>
+    <string name="call_cancelled">You have cancelled the call.</string>
+    <string name="call_locally_ended">You have ended the call.</string>
+    <string name="call_remotely_ended">The call was ended by other user.</string>
+    <string name="call_cancelled_by_caller">The other user has cancelled the call.</string>
+    <string name="call_declined">The call was declined by the other user.</string>
+    <string name="call_accepted">The call was accepted by the other user.</string>
 
     <string name="pref_speakerphone_key">speakerphone_preference</string>
     <string name="pref_speakerphone_title">Speakerphone.</string>

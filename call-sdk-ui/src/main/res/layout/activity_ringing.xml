@@ -54,6 +54,7 @@
             android:textSize="18sp" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/layout_accept_or_decline"
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
@@ -79,18 +80,20 @@
                     android:layout_gravity="center"
                     android:layout_margin="5dp"
                     android:layout_weight="1"
-                    android:background="@drawable/baseline_check_circle_outline_black_36dp" />
+                    android:background="@drawable/baseline_check_circle_outline_black_36dp"
+                    android:minWidth="48dp"
+                    android:minHeight="48dp" />
             </LinearLayout>
 
             <LinearLayout
-                android:id="@+id/linearLayout2"
+                android:id="@+id/linearLayout_hangup"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 app:layout_constraintEnd_toEndOf="parent">
 
                 <TextView
-                    android:id="@+id/requestVideoCallDeclineText"
+                    android:id="@+id/decline_call_text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_margin="5dp"
@@ -99,13 +102,51 @@
                     android:textSize="18sp" />
 
                 <ImageButton
-                    android:id="@+id/declineRequestButton"
+                    android:id="@+id/decline_call_button"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_margin="5dp"
                     android:layout_weight="1"
-                    android:background="@drawable/baseline_close_black_36dp" />
+                    android:background="@drawable/baseline_close_black_36dp"
+                    android:minWidth="48dp"
+                    android:minHeight="48dp" />
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/constraint_layout_cancel_dialing"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:id="@+id/layout_cancel_call"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent">
+
+                <TextView
+                    android:id="@+id/cancel_call_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="5dp"
+                    android:text="@string/cancel_call"
+                    android:textColor="#000000"
+                    android:textSize="18sp" />
+
+                <ImageButton
+                    android:id="@+id/cancel_call_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_margin="5dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/baseline_close_black_36dp"
+                    android:minWidth="48dp"
+                    android:minHeight="48dp" />
             </LinearLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>

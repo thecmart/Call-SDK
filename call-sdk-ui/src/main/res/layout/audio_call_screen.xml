@@ -127,14 +127,14 @@
                 android:background="@drawable/baseline_check_circle_outline_black_36dp" />
 
             <TextView
-                android:id="@+id/requestVideoCallDeclineText"
+                android:id="@+id/cancel_call_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_weight="0"
                 android:text="@string/decline_request" />
 
             <ImageButton
-                android:id="@+id/declineRequestButton"
+                android:id="@+id/decline_call_button"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_weight="0"

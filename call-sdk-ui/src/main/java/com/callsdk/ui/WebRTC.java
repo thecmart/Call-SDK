@@ -230,14 +230,18 @@ public class WebRTC {
 
     // Triggered if the other caller ends the call.
     public void remoteHangup() {
-        peerConnection.close();
+        if (peerConnection != null) {
+            peerConnection.close();
+        }
         // Must remove the active call here once that is set up.
     }
 
     // Triggered if you end the call.
     public void localHangup() {
         CallManager.getInstance().hangup();
-        peerConnection.close();
+        if (peerConnection != null) {
+            peerConnection.close();
+        }
         // Must remove the active call here once that is set up.
     }
 

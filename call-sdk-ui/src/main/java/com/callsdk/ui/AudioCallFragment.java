@@ -52,7 +52,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
         incomingRequestVideoCallView = view.findViewById(R.id.incomingRequestVideoCallView);
         requestVideoCallText = view.findViewById(R.id.requestVideoCallText);
         cancelRequestButton = view.findViewById(R.id.cancelRequestButton);
-        declineRequestButton = view.findViewById(R.id.declineRequestButton);
+        declineRequestButton = view.findViewById(R.id.decline_call_button);
         acceptRequestButton = view.findViewById(R.id.acceptRequestButton);
         button = view.findViewById(R.id.button);
 
