@@ -138,6 +138,9 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             else if (hangup.equals(Keys.CALL_CANCELLED_LOCALLY)) {
                 Toast.makeText(this, getText(R.string.call_declined_by_you), Toast.LENGTH_LONG).show();
             }
+            else if (hangup.equals(Keys.CALL_TIMEOUT)) {
+                Toast.makeText(this, getText(R.string.call_timed_out), Toast.LENGTH_LONG).show();
+            }
             else {
                 return;
             }

@@ -16,6 +16,7 @@ public class Keys {
     public static final String CALL_REMOTELY_DECLINED = "CALL_REMOTELY_DECLINED";
     public static final String CALL_CANCELLED_REMOTELY = "CALL_CANCELLED_REMOTELY";
     public static final String CALL_CANCELLED_LOCALLY = "CALL_CANCELLED_LOCALLY";
+    public static final String CALL_TIMEOUT = "CALL_TIMEOUT";
 
     public static final String START_CALL = "start call";
     public static final String NOTIFY_OTHER_USER_READY = "notify other user ready";
@@ -26,5 +27,5 @@ public class Keys {
     public static final String ANSWER_SDP = "answer SDP";
     public static final String ICE = "ice";
 
-    public static final Long TIMEOUT_TIME = Long.valueOf(2);
+    public static final long TIMEOUT_TIME = 120000;
 }

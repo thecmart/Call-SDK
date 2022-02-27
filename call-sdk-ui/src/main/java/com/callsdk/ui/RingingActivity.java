@@ -12,8 +12,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.webrtc.call_sdk_ui.R;
 
-import java.util.concurrent.TimeUnit;
-
 import firestream.chat.namespace.Fire;
 
 public class RingingActivity extends AppCompatActivity implements ActivityMessageInterface, CallDelegate {
@@ -22,7 +20,7 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
    Integer callType;
    Boolean initiator;
    TextView timeTextView;
-   Long timeoutTime;
+   long timeoutTime;
 
    @Override
    protected void onCreate(Bundle savedInstanceState) {
@@ -97,8 +95,22 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
             startActivity(intent);
          }
       });
+      CountUpTimer timer = new CountUpTimer(timeoutTime) {
+         public void onTick(String time) {
+            timeTextView.setText(time);
+         }
 
-      startTimer();
+         @Override
+         public void onTimerFinished() {
+            CallManager.getInstance().localHangupTriggered();
+
+            Intent intent = new Intent(RingingActivity.this, ConnectActivity.class);
+            intent.putExtra(Keys.HANGUP, Keys.CALL_TIMEOUT);
+            startActivity(intent);
+         }
+      };
+
+      timer.start();
    }
 
    @Override
@@ -137,36 +149,6 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       intent.putExtra(Keys.MY_USER_ID, Fire.stream().currentUserId());
       intent.putExtra(Keys.OTHER_USER, otherUserId);
       startActivity(intent);
-   }
-
-   private void startTimer() {
-      long displayMinutes=0;
-      long starttime=System.currentTimeMillis();
-      try {
-         TimeUnit.SECONDS.sleep(1);
-      } catch (InterruptedException e) {
-         e.printStackTrace();
-      }
-      long timepassed=System.currentTimeMillis()-starttime;
-      long secondspassed=timepassed/1000;
-      if(secondspassed==60)
-      {
-         secondspassed=0;
-         starttime=System.currentTimeMillis();
-      }
-      if((secondspassed%60)==0) {
-         displayMinutes++;
-      }
-      String time = displayMinutes + " : " + secondspassed;
-      timeTextView.setText(time);
-
-      if (displayMinutes >= timeoutTime) {
-         CallManager.getInstance().localHangupTriggered();
-
-         Intent intent = new Intent(RingingActivity.this, ConnectActivity.class);
-         intent.putExtra(Keys.HANGUP, getString(R.string.call_timed_out));
-         startActivity(intent);
-      }
    }
 
     @Override
