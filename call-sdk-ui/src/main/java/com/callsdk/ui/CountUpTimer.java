@@ -22,9 +22,9 @@ public abstract class CountUpTimer extends CountDownTimer {
         int seconds = (int) ((duration - msUntilFinished) / 1000);
         double minuteFraction = (seconds / 60);
         double minutes = Math.floor(minuteFraction);
-        double second = seconds - (minutes  * 60);
-        int intSecond = (int) second;
-        int intMinutes = (int) minutes;
+        double doubleSecond = seconds - (minutes  * 60);
+        int second = (int) doubleSecond;
+        minute = (int) minutes;
 
         if (second < 10) {
             time = minute + " : 0" + second;

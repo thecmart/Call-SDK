@@ -30,6 +30,8 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
     private boolean audioEnabled = true;
     public String otherUserName;
     private TextView usernameTextView;
+    public static final long timeoutTime = 3600000;
+    TextView timeTextView;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -55,6 +57,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
         declineRequestButton = view.findViewById(R.id.decline_call_button);
         acceptRequestButton = view.findViewById(R.id.acceptRequestButton);
         button = view.findViewById(R.id.button);
+        timeTextView = view.findViewById(R.id.time_Text_View);
 
         // Make this disappear until the user clicks on the video button.
         outgoingRequestVideoCallView.setVisibility(View.GONE);
@@ -112,8 +115,29 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
         });
 
         ((CallActivity) getActivity()).executeCreateCallModel();
+
+        if (otherUserName != null) {
+            usernameTextView.setText(otherUserName);
+        }
+
+        startTimer();
         // Now we actually return the view as this method has to do.
         return view;
+    }
+
+    private void startTimer() {
+        CountUpTimer timer = new CountUpTimer(timeoutTime) {
+            public void onTick(String time) {
+                timeTextView.setText(time);
+            }
+
+            @Override
+            public void onTimerFinished() {
+                startTimer();
+            }
+        };
+
+        timer.start();
     }
 
     public void onRequestVideoCallReceived() {
@@ -183,6 +207,5 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
 
     public void setOtherUserName(String otherUserName) {
         this.otherUserName = otherUserName;
-        usernameTextView.setText(otherUserName);
     }
 }

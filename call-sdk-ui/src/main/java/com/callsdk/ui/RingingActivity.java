@@ -37,7 +37,7 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       ConstraintLayout receiverLayout = findViewById(R.id.layout_accept_or_decline);
       ConstraintLayout senderLayout = findViewById(R.id.constraint_layout_cancel_dialing);
 
-      timeTextView = findViewById(R.id.timeTextView);
+      timeTextView = findViewById(R.id.time_Text_View);
       timeoutTime = Keys.TIMEOUT_TIME;
 
       Intent intent = getIntent();

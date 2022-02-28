@@ -9,6 +9,7 @@ import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 
@@ -44,6 +45,9 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
     public static final String TAG = "CallRTCClient_VIDEO";
 
     LinearLayout buttonLayout;
+    TextView timeTextView;
+
+    public static final long timeoutTime = 3600000;
 
     // These methods are from the interface.
     public SurfaceViewWrapper getLocalVideoView() {
@@ -74,6 +78,8 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         buttonLayout = view.findViewById(R.id.buttonLayout);
         pipRenderer = view.findViewById(R.id.pip_video_view);
         fullscreenRenderer = view.findViewById(R.id.fullscreen_video_view);
+        timeTextView = view.findViewById(R.id.time_Text_View);
+
 
         // Designate all the buttons.
         audioButton.setOnClickListener(new View.OnClickListener() {
@@ -117,8 +123,25 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         pipRenderer.setOnTouchListener(this);
 
         ((CallActivity) getActivity()).executeCreateCallModel();
+
+        startTimer();
         // Now we actually return the view as this method has to do.
         return view;
+    }
+
+    private void startTimer() {
+        CountUpTimer timer = new CountUpTimer(timeoutTime) {
+            public void onTick(String time) {
+                timeTextView.setText(time);
+            }
+
+            @Override
+            public void onTimerFinished() {
+                startTimer();
+            }
+        };
+
+        timer.start();
     }
 
     // This controls how the small window is moved around the screen
