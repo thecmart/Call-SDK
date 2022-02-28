@@ -32,6 +32,7 @@ import com.webrtc.call_sdk_ui.R;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 import firestream.chat.message.Message;
 import sdk.guru.common.Event;
@@ -330,25 +331,18 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     }
 
     @Override
-    public void messageFromCallManager(String message) {
-
-    }
-
-    @Override
-    public void disconnectWithErrorMessage(String message) {
-
-    }
-
-    @Override
-    public void requestToStartCallReceived(String otherUserId, Integer callType) {
-        Intent intent = new Intent(ConnectActivity.this, RingingActivity.class);
-
-        initiator = false;
-        intent.putExtra(Keys.CALL_TYPE, callType);
-        intent.putExtra(Keys.INITIATOR, initiator);
-        intent.putExtra(Keys.MY_USER_ID, myUserId);
-        intent.putExtra(Keys.OTHER_USER, otherUser);
-        Log.d(TAG, "offer to start call message received. Switching to RingingActivity" );
-        startActivity(intent);
+    public void messageFromCallManager(Enum<InternalMessageType> internalMessageTypeEnum, Map<String, Object> map) {
+        if (internalMessageTypeEnum == InternalMessageType.Start_Call) {
+            String otherUser = (String) map.get(Keys.OTHER_USER);
+            Integer callType = (Integer) map.get(Keys.CALL_TYPE);
+            Intent intent = new Intent(ConnectActivity.this, RingingActivity.class);
+            initiator = false;
+            intent.putExtra(Keys.CALL_TYPE, callType);
+            intent.putExtra(Keys.INITIATOR, initiator);
+            intent.putExtra(Keys.MY_USER_ID, myUserId);
+            intent.putExtra(Keys.OTHER_USER, otherUser);
+            Log.d(TAG, "offer to start call message received. Switching to RingingActivity" );
+            startActivity(intent);
+        }
     }
 }

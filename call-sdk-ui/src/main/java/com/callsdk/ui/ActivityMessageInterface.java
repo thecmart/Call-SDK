@@ -1,9 +1,8 @@
 package com.callsdk.ui;
 
+import java.util.Map;
+
 public interface ActivityMessageInterface {
 
-    void messageFromCallManager(String message);
-    void disconnectWithErrorMessage(String message);
-    void requestToStartCallReceived(String otherUserId, Integer callType);
-    void onOtherUserReadyMessageReceived();
+    void messageFromCallManager(Enum<InternalMessageType> internalMessageTypeEnum, Map<String, Object> map);
 }

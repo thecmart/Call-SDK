@@ -24,6 +24,8 @@ import com.webrtc.call_sdk_ui.R;
 
 import org.webrtc.SurfaceViewRenderer;
 
+import java.util.Map;
+
 public class CallActivity extends FragmentActivity implements ActivityMessageInterface {
 
     // Does it matter if these are called "public" or not?
@@ -113,12 +115,6 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
         startActivity(intent);
     }
 
-    //
-    @Override
-    public void messageFromCallManager(String message) {
-        Toast.makeText(this, message, Toast.LENGTH_LONG).show();
-    }
-
     // This is triggered when there is an error in the Call manager.
     public void disconnectWithErrorMessage(String string) {
         new AlertDialog.Builder(this)
@@ -136,16 +132,6 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
                         })
                 .create()
                 .show();
-    }
-
-    @Override
-    public void requestToStartCallReceived(String otherUserId, Integer callType) {
-        // NOT USED HERE!
-    }
-
-    @Override
-    public void onOtherUserReadyMessageReceived() {
-        // NOT USED HERE!
     }
 
     // The build version should not be less than 23 anyway.
@@ -170,5 +156,10 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
                 Log.d(TAG, "A permission is missing.");
                 finish();
         }
+    }
+
+    @Override
+    public void messageFromCallManager(Enum<InternalMessageType> internalMessageTypeEnum, Map<String, Object> map) {
+
     }
 }

@@ -116,13 +116,15 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
 
     @Override
     public void onStartCallMessageReceived(String otherUserId, Integer callType) {
-        activityMessageInterface.requestToStartCallReceived(otherUserId, callType);
-        // connectActivityWeakReference.get().startCallAsReceiver(otherUserId, callType);
+        Map<String, Object> map = new HashMap<>();
+        map.put(Keys.OTHER_USER, otherUserId);
+        map.put(Keys.CALL_TYPE, callType);
+        activityMessageInterface.messageFromCallManager(InternalMessageType.Start_Call, map);
     }
 
     @Override
     public void onOtherUserReadyMessageReceived() {
-        activityMessageInterface.onOtherUserReadyMessageReceived();
+        activityMessageInterface.messageFromCallManager(InternalMessageType.Other_User_Ready, null);
     }
 
     @Override
@@ -133,12 +135,12 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
 
     @Override
     public void onAcceptCallMessageReceived() {
-        activityMessageInterface.messageFromCallManager(Keys.CALL_REMOTELY_ACCEPTED);
+        activityMessageInterface.messageFromCallManager(InternalMessageType.Call_Accepted, null);
     }
 
     @Override
     public void onDeclineCallMessageReceived() {
-        activityMessageInterface.messageFromCallManager(Keys.CALL_REMOTELY_DECLINED);
+        activityMessageInterface.messageFromCallManager(InternalMessageType.Call_Declined, null);
     }
 
     // END OF SIP Message Receiver Gateway Interface Methods
@@ -208,7 +210,11 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
 
     public void disconnectWithErrorMessage(String message) {
         Log.d("ERROR", message);
-        activityMessageInterface.disconnectWithErrorMessage(message);
+
+        Map<String, Object> map = new HashMap<>();
+        map.put(Keys.ERROR_MESSAGE, map);
+
+        activityMessageInterface.messageFromCallManager(InternalMessageType.Disconnect_With_Error, map);
     }
 
     // This is triggered if there is an error in the startup process and the call has to be aborted.

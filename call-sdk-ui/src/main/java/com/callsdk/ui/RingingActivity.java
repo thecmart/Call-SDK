@@ -12,6 +12,8 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.webrtc.call_sdk_ui.R;
 
+import java.util.Map;
+
 import firestream.chat.namespace.Fire;
 
 public class RingingActivity extends AppCompatActivity implements ActivityMessageInterface, CallDelegate {
@@ -114,13 +116,23 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
    }
 
    @Override
-   public void messageFromCallManager(String message) {
-      if (message.equals(Keys.CALL_REMOTELY_ACCEPTED)) {
+   public void messageFromCallManager(Enum<InternalMessageType> internalMessageTypeEnum, Map<String, Object> map) {
+      if (internalMessageTypeEnum == InternalMessageType.Call_Accepted) {
          onCallRemotelyAccepted();
       }
-      else if (message.equals(Keys.CALL_REMOTELY_DECLINED)) {
+      else if (internalMessageTypeEnum == InternalMessageType.Call_Declined) {
          Intent intent = new Intent(RingingActivity.this, ConnectActivity.class);
          intent.putExtra(Keys.HANGUP, Keys.CALL_REMOTELY_DECLINED);
+         startActivity(intent);
+      }
+      else if (internalMessageTypeEnum == InternalMessageType.Other_User_Ready) {
+         Log.d(Keys.TAG, "Other user ready message received");
+         initiator = true;
+         Intent intent = new Intent(RingingActivity.this, CallActivity.class);
+         intent.putExtra(Keys.CALL_TYPE, callType);
+         intent.putExtra(Keys.INITIATOR, initiator);
+         intent.putExtra(Keys.MY_USER_ID, Fire.stream().currentUserId());
+         intent.putExtra(Keys.OTHER_USER, otherUserId);
          startActivity(intent);
       }
    }
@@ -130,28 +142,6 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
    }
 
    @Override
-   public void disconnectWithErrorMessage(String message) {
-      // NOT USED HERE!
-   }
-
-   @Override
-   public void requestToStartCallReceived(String otherUserId, Integer callType) {
-      // NOT USED HERE!
-   }
-
-   @Override
-   public void onOtherUserReadyMessageReceived() {
-      Log.d(Keys.TAG, "Other user ready message received");
-      initiator = true;
-      Intent intent = new Intent(RingingActivity.this, CallActivity.class);
-      intent.putExtra(Keys.CALL_TYPE, callType);
-      intent.putExtra(Keys.INITIATOR, initiator);
-      intent.putExtra(Keys.MY_USER_ID, Fire.stream().currentUserId());
-      intent.putExtra(Keys.OTHER_USER, otherUserId);
-      startActivity(intent);
-   }
-
-    @Override
     public SurfaceViewWrapper getLocalVideoView() {
         return null;
     }
