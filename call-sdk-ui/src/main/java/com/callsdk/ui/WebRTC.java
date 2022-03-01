@@ -77,6 +77,8 @@ public class WebRTC {
                 return;
             }
 
+            this.videoCapturer = videoCapturer;
+
             VideoSource videoSource = factory.createVideoSource(false);
             SurfaceTextureHelper surfaceTextureHelper = SurfaceTextureHelper.create(Thread.currentThread().getName(), rootEglBase.getEglBaseContext());
             videoCapturer.initialize(surfaceTextureHelper, context, videoSource.getCapturerObserver());

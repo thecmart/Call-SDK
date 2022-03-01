@@ -187,8 +187,11 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
     // Triggered if the other caller ends the call.
     public void remoteHangupTriggered() {
         webRTC.remoteHangup();
-        callDelegate.endCall(Keys.REMOTE_HANGUP);
+        if (callDelegate != null) {
+            callDelegate.endCall(Keys.REMOTE_HANGUP);
+        }
         // Must remove the active call here once that is set up.
+        activityMessageInterface.messageFromCallManager(InternalMessageType.Call_Cancelled, null);
     }
 
     // Triggered if you end the call.
@@ -197,6 +200,7 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
         if (callDelegate != null) {
             callDelegate.endCall(Keys.LOCAL_HANGUP);
         }
+
         // Must remove the active call here once that is set up.
     }
 

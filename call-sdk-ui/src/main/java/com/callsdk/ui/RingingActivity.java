@@ -125,6 +125,11 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          intent.putExtra(Keys.HANGUP, Keys.CALL_REMOTELY_DECLINED);
          startActivity(intent);
       }
+      else if (internalMessageTypeEnum == InternalMessageType.Call_Cancelled) {
+         Intent intent = new Intent(RingingActivity.this, ConnectActivity.class);
+         intent.putExtra(Keys.HANGUP, Keys.CALL_CANCELLED_REMOTELY);
+         startActivity(intent);
+      }
       else if (internalMessageTypeEnum == InternalMessageType.Other_User_Ready) {
          Log.d(Keys.TAG, "Other user ready message received");
          initiator = true;
