@@ -143,6 +143,12 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
         activityMessageInterface.messageFromCallManager(InternalMessageType.Call_Declined, null);
     }
 
+    @Override
+    public void onDisconnectWithErrorMessageReceived() {
+        webRTC.remoteHangup();
+        activityMessageInterface.messageFromCallManager(InternalMessageType.Disconnect_With_Error, null);
+    }
+
     // END OF SIP Message Receiver Gateway Interface Methods
 
     // WebRTC Message Receiver Gateway Interface Methods
@@ -222,7 +228,10 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
     }
 
     // This is triggered if there is an error in the startup process and the call has to be aborted.
-    public void finish() {
-        callDelegate.endCall(Keys.LOCAL_HANGUP);
+    public void disconnectWithError() {
+        sipMessageSenderGateway.disconnectWithError();
+        if (callDelegate != null) {
+            callDelegate.endCall(Keys.DISCONNECT_WITH_ERROR);
+        }
     }
 }

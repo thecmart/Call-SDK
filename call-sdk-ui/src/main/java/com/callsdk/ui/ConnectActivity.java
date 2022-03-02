@@ -142,6 +142,9 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             else if (hangup.equals(Keys.CALL_TIMEOUT)) {
                 Toast.makeText(this, getText(R.string.call_timed_out), Toast.LENGTH_LONG).show();
             }
+            else if (hangup.equals(Keys.DISCONNECT_WITH_ERROR)) {
+                Toast.makeText(this,getText(R.string.call_ended_by_other_user_because_of_error), Toast.LENGTH_LONG).show();
+            }
             else {
                 return;
             }

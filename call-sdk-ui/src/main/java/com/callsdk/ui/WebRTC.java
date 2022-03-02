@@ -73,7 +73,7 @@ public class WebRTC {
             //create video track form camera and show it
             VideoCapturer videoCapturer = createVideoCapturer();
             if(videoCapturer == null){
-                finish();
+                disconnectWithError();
                 return;
             }
 
@@ -256,8 +256,10 @@ public class WebRTC {
     }
 
     // This is triggered if there is an error in the startup process and the call has to be aborted.
-    public void finish() {
-        CallManager.getInstance().finish();
-        peerConnection.close();
+    public void disconnectWithError() {
+        CallManager.getInstance().disconnectWithError();
+        if (peerConnection != null) {
+            peerConnection.close();
+        }
     }
 }

@@ -53,5 +53,12 @@ public class SIPMessageSenderGateway {
         data.put("signaling-type", Keys.DECLINE_CALL);
         firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
     }
+
+    public void disconnectWithError() {
+        Map<String, Object> data = new HashMap<>();
+        data.put("type", "message");
+        data.put("signaling-type", Keys.DISCONNECT_WITH_ERROR);
+        firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
+    }
 }
 

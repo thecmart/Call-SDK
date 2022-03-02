@@ -11,4 +11,6 @@ public interface SIPMessageReceiverGatewayInterface {
     void onAcceptCallMessageReceived();
 
     void onDeclineCallMessageReceived();
+
+    void onDisconnectWithErrorMessageReceived();
 }

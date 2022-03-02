@@ -22,6 +22,7 @@
     <string name="call_declined_by_you">You have declined the call.</string>
     <string name="call_locally_ended">You have ended the call.</string>
     <string name="call_remotely_ended">The call was ended by other user.</string>
+    <string name="call_ended_by_other_user_because_of_error">The call was ended by other user due to an internal error.</string>
     <string name="call_cancelled_by_other_user">The other user has cancelled the call.</string>
     <string name="call_remotely_declined">The call was declined by the other user.</string>
     <string name="call_locally_declined">You have declined the call.</string>
