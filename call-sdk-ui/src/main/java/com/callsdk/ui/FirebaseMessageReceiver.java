@@ -95,6 +95,10 @@ public class FirebaseMessageReceiver {
             Log.d(TAG, "Other user disconnected with error");
             sipMessageReceiverInterface.disconnectWithErrorMessageReceived(message);
         }
+        else if (signalingType.equals(Keys.CALL_CANCELLED) && sipMessageReceiverInterface != null) {
+            Log.d(TAG, "Call cancelled by other user");
+            sipMessageReceiverInterface.callCancelled(message);
+        }
         else {
             Log.d(TAG, "Unknown signaling type: " + signalingType );
         }

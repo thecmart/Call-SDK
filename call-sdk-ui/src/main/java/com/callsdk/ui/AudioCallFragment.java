@@ -200,11 +200,6 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
         return null;
     }
 
-    @Override
-    public void endCall(String remoteOrLocal) {
-        ((CallActivity) getActivity()).endCall(remoteOrLocal);
-    }
-
     public void setOtherUserName(String otherUserName) {
         this.otherUserName = otherUserName;
     }

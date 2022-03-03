@@ -58,10 +58,6 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         return largeSurfaceViewWrapper;
     }
 
-    public void endCall(String remoteOrLocal) {
-        ((CallActivity) getActivity()).endCall(remoteOrLocal);
-    }
-
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

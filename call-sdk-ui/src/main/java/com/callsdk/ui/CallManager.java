@@ -146,7 +146,15 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
     @Override
     public void onDisconnectWithErrorMessageReceived() {
         webRTC.remoteHangup();
-        activityMessageInterface.messageFromCallManager(InternalMessageType.Disconnect_With_Error, null);
+        activityMessageInterface.messageFromCallManager(InternalMessageType.Disconnect_With_Remote_Error, null);
+    }
+
+    @Override
+    public void onCancelCallMessageReceived() {
+        if (webRTC != null) {
+            webRTC.remoteHangup();
+        }
+        activityMessageInterface.messageFromCallManager(InternalMessageType.Call_Cancelled, null);
     }
 
     // END OF SIP Message Receiver Gateway Interface Methods
@@ -193,21 +201,17 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
     // Triggered if the other caller ends the call.
     public void remoteHangupTriggered() {
         webRTC.remoteHangup();
-        if (callDelegate != null) {
-            callDelegate.endCall(Keys.REMOTE_HANGUP);
-        }
-        // Must remove the active call here once that is set up.
-        activityMessageInterface.messageFromCallManager(InternalMessageType.Call_Cancelled, null);
+        activityMessageInterface.messageFromCallManager(InternalMessageType.Remote_Hangup, null);
     }
 
     // Triggered if you end the call.
     public void localHangupTriggered() {
         webRTC.localHangup();
-        if (callDelegate != null) {
-            callDelegate.endCall(Keys.LOCAL_HANGUP);
-        }
+        activityMessageInterface.messageFromCallManager(InternalMessageType.Local_Hangup, null);
+    }
 
-        // Must remove the active call here once that is set up.
+    public void cancelCall() {
+        sipMessageSenderGateway.cancelCall();
     }
 
     public void switchCamera() {
@@ -220,18 +224,14 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
 
     public void disconnectWithErrorMessage(String message) {
         Log.d("ERROR", message);
-
         Map<String, Object> map = new HashMap<>();
         map.put(Keys.ERROR_MESSAGE, map);
-
-        activityMessageInterface.messageFromCallManager(InternalMessageType.Disconnect_With_Error, map);
+        activityMessageInterface.messageFromCallManager(InternalMessageType.Disconnect_With_Remote_Error, map);
     }
 
     // This is triggered if there is an error in the startup process and the call has to be aborted.
     public void disconnectWithError() {
         sipMessageSenderGateway.disconnectWithError();
-        if (callDelegate != null) {
-            callDelegate.endCall(Keys.DISCONNECT_WITH_ERROR);
-        }
+        activityMessageInterface.messageFromCallManager(InternalMessageType.Disconnect_With_Local_Error, null);
     }
 }

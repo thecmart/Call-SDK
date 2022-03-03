@@ -69,4 +69,9 @@ public class SIPMessageReceiverGateway implements SIPMessageReceiverInterface {
     public void disconnectWithErrorMessageReceived(HashMap<String, Object> declineCallMessage) {
         sipMessageReceiverGatewayInterface.onDisconnectWithErrorMessageReceived();
     }
+
+    @Override
+    public void callCancelled(HashMap<String, Object> cancelCallMessage) {
+        sipMessageReceiverGatewayInterface.onCancelCallMessageReceived();
+    }
 }

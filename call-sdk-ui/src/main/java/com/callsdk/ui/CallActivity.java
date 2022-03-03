@@ -160,9 +160,24 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
 
     @Override
     public void messageFromCallManager(Enum<InternalMessageType> internalMessageTypeEnum, Map<String, Object> map) {
-        if (internalMessageTypeEnum == InternalMessageType.Disconnect_With_Error) {
+        if (internalMessageTypeEnum == InternalMessageType.Disconnect_With_Remote_Error) {
             Intent intent = new Intent(CallActivity.this, ConnectActivity.class);
-            intent.putExtra(Keys.HANGUP, Keys.DISCONNECT_WITH_ERROR);
+            intent.putExtra(Keys.HANGUP, Keys.DISCONNECT_WITH_REMOTE_ERROR);
+            startActivity(intent);
+        }
+        else if (internalMessageTypeEnum == InternalMessageType.Disconnect_With_Local_Error) {
+            Intent intent = new Intent(CallActivity.this, ConnectActivity.class);
+            intent.putExtra(Keys.HANGUP, Keys.DISCONNECT_WITH_LOCAL_ERROR);
+            startActivity(intent);
+        }
+        else if (internalMessageTypeEnum == InternalMessageType.Remote_Hangup) {
+            Intent intent = new Intent(CallActivity.this, ConnectActivity.class);
+            intent.putExtra(Keys.HANGUP, Keys.REMOTE_HANGUP);
+            startActivity(intent);
+        }
+        else if (internalMessageTypeEnum == InternalMessageType.Local_Hangup) {
+            Intent intent = new Intent(CallActivity.this, ConnectActivity.class);
+            intent.putExtra(Keys.HANGUP, Keys.LOCAL_HANGUP);
             startActivity(intent);
         }
     }

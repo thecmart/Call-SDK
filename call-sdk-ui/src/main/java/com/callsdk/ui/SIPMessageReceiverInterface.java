@@ -15,4 +15,6 @@ public interface SIPMessageReceiverInterface {
     void declineCallMessageReceived(HashMap<String, Object> declineCallMessage);
 
     void disconnectWithErrorMessageReceived(HashMap<String, Object> declineCallMessage);
+
+    void callCancelled(HashMap<String, Object> cancelCallMessage);
 }

@@ -4,7 +4,10 @@ public enum InternalMessageType {
     Call_Accepted,
     Call_Declined,
     Call_Cancelled,
-    Disconnect_With_Error,
+    Remote_Hangup,
+    Local_Hangup,
+    Disconnect_With_Remote_Error,
+    Disconnect_With_Local_Error,
     Start_Call,
     Other_User_Ready,
 }

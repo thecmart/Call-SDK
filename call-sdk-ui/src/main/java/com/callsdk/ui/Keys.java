@@ -16,9 +16,14 @@ public class Keys {
     public static final String CALL_REMOTELY_DECLINED = "CALL_REMOTELY_DECLINED";
     public static final String CALL_CANCELLED_REMOTELY = "CALL_CANCELLED_REMOTELY";
     public static final String CALL_CANCELLED_LOCALLY = "CALL_CANCELLED_LOCALLY";
+    public static final String CALL_CANCELLED = "CALL_CANCELLED";
+    public static final String CALL_ENDED_LOCALLY = "CALL_ENDED_LOCALLY";
+    public static final String CALL_ENDED_REMOTELY = "CALL_ENDED_REMOTELY";
     public static final String CALL_TIMEOUT = "CALL_TIMEOUT";
     public static final String ERROR_MESSAGE = "CALL_TIMEOUT";
     public static final String DISCONNECT_WITH_ERROR = "DISCONNECT_WITH_ERROR";
+    public static final String DISCONNECT_WITH_LOCAL_ERROR = "DISCONNECT_WITH_LOCAL_ERROR";
+    public static final String DISCONNECT_WITH_REMOTE_ERROR = "DISCONNECT_WITH_REMOTE_ERROR";
 
     public static final String START_CALL = "start call";
     public static final String NOTIFY_OTHER_USER_READY = "notify other user ready";

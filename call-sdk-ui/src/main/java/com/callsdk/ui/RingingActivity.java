@@ -90,8 +90,7 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       cancelDialingButton.setOnClickListener(new View.OnClickListener() {
          @Override
          public void onClick(View view) {
-            CallManager.getInstance().localHangupTriggered();
-
+            CallManager.getInstance().cancelCall();
             Intent intent = new Intent(RingingActivity.this, ConnectActivity.class);
             intent.putExtra(Keys.HANGUP, Keys.CALL_CANCELLED_LOCALLY);
             startActivity(intent);
@@ -105,7 +104,6 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          @Override
          public void onTimerFinished() {
             CallManager.getInstance().localHangupTriggered();
-
             Intent intent = new Intent(RingingActivity.this, ConnectActivity.class);
             intent.putExtra(Keys.HANGUP, Keys.CALL_TIMEOUT);
             startActivity(intent);
@@ -156,11 +154,4 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
         return null;
     }
 
-    @Override
-    public void endCall(String remoteOrLocal) {
-       // NOT USED HERE!
-/*        Intent intent = new Intent(RingingActivity.this, ConnectActivity.class);
-        intent.putExtra(Keys.HANGUP, Keys.CALL_CANCELLED_REMOTELY);
-        startActivity(intent);*/
-    }
 }
