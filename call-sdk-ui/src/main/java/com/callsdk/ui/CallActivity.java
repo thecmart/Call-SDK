@@ -163,22 +163,37 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
         if (internalMessageTypeEnum == InternalMessageType.Disconnect_With_Remote_Error) {
             Intent intent = new Intent(CallActivity.this, ConnectActivity.class);
             intent.putExtra(Keys.HANGUP, Keys.DISCONNECT_WITH_REMOTE_ERROR);
+            cancelTimer();
             startActivity(intent);
         }
         else if (internalMessageTypeEnum == InternalMessageType.Disconnect_With_Local_Error) {
             Intent intent = new Intent(CallActivity.this, ConnectActivity.class);
             intent.putExtra(Keys.HANGUP, Keys.DISCONNECT_WITH_LOCAL_ERROR);
+            cancelTimer();
             startActivity(intent);
         }
         else if (internalMessageTypeEnum == InternalMessageType.Remote_Hangup) {
             Intent intent = new Intent(CallActivity.this, ConnectActivity.class);
             intent.putExtra(Keys.HANGUP, Keys.REMOTE_HANGUP);
+            cancelTimer();
             startActivity(intent);
         }
         else if (internalMessageTypeEnum == InternalMessageType.Local_Hangup) {
             Intent intent = new Intent(CallActivity.this, ConnectActivity.class);
             intent.putExtra(Keys.HANGUP, Keys.LOCAL_HANGUP);
+            cancelTimer();
             startActivity(intent);
+        }
+    }
+
+    private void cancelTimer() {
+        if (callFragment instanceof VideoCallFragment) {
+            VideoCallFragment videoCallFragment = (VideoCallFragment) callFragment;
+            videoCallFragment.cancelTimer();
+        }
+        else {
+            AudioCallFragment audioCallFragment = (AudioCallFragment) callFragment;
+            audioCallFragment.cancelTimer();
         }
     }
 }

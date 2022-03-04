@@ -13,7 +13,8 @@ public class Keys {
     public static final String DECLINE_CALL = "decline call";
     public static final String NO_SIGNALING_TYPE = "message with NO SIGNALING TYPE!";
     public static final String CALL_REMOTELY_ACCEPTED = "CALL_REMOTELY_ACCEPTED";
-    public static final String CALL_REMOTELY_DECLINED = "CALL_REMOTELY_DECLINED";
+    public static final String CALL_DECLINED_REMOTELY = "CALL_DECLINED_REMOTELY";
+    public static final String CALL_DECLINED_LOCALLY = "CALL_DECLINED_LOCALLY";
     public static final String CALL_CANCELLED_REMOTELY = "CALL_CANCELLED_REMOTELY";
     public static final String CALL_CANCELLED_LOCALLY = "CALL_CANCELLED_LOCALLY";
     public static final String CALL_CANCELLED = "CALL_CANCELLED";

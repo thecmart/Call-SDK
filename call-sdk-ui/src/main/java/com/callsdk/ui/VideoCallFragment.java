@@ -46,6 +46,7 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
 
     LinearLayout buttonLayout;
     TextView timeTextView;
+    CountUpTimer timer;
 
     public static final long timeoutTime = 3600000;
 
@@ -126,7 +127,7 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
     }
 
     private void startTimer() {
-        CountUpTimer timer = new CountUpTimer(timeoutTime) {
+        timer = new CountUpTimer(timeoutTime) {
             public void onTick(String time) {
                 timeTextView.setText(time);
             }
@@ -257,5 +258,9 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         smallSurfaceViewWrapper.setTarget(isSwappedFeeds ? fullscreenRenderer : pipRenderer);
         fullscreenRenderer.setMirror(isSwappedFeeds);
         pipRenderer.setMirror(!isSwappedFeeds);
+    }
+
+    public void cancelTimer() {
+        timer.cancel();
     }
 }

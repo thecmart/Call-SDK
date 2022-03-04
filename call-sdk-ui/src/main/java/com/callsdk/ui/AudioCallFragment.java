@@ -32,6 +32,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
     private TextView usernameTextView;
     public static final long timeoutTime = 3600000;
     TextView timeTextView;
+    CountUpTimer timer;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -103,6 +104,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
         endCallButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                timer.cancel();
                 CallManager.getInstance().localHangupTriggered();
             }
         });
@@ -110,6 +112,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
         button.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                timer.cancel();
                 onRequestForVideoCallAccepted();
             }
         });
@@ -126,7 +129,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
     }
 
     private void startTimer() {
-        CountUpTimer timer = new CountUpTimer(timeoutTime) {
+        timer = new CountUpTimer(timeoutTime) {
             public void onTick(String time) {
                 timeTextView.setText(time);
             }
@@ -183,6 +186,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
 
     public void onRequestForVideoCallAccepted() {
         // Switch to video call here.
+        timer.cancel();
         FragmentManager fm = getActivity().getSupportFragmentManager();
         FragmentTransaction transaction = fm.beginTransaction();
         Fragment videoCallFragment = new com.callsdk.ui.VideoCallFragment();
@@ -202,5 +206,9 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
 
     public void setOtherUserName(String otherUserName) {
         this.otherUserName = otherUserName;
+    }
+
+    public void cancelTimer() {
+        timer.cancel();
     }
 }

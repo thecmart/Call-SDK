@@ -23,6 +23,7 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
    Boolean initiator;
    TextView timeTextView;
    long timeoutTime;
+   CountUpTimer timer;
 
    @Override
    protected void onCreate(Bundle savedInstanceState) {
@@ -63,7 +64,7 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          @Override
          public void onClick(View view) {
             CallManager.getInstance().acceptCall();
-
+            timer.cancel();
             Boolean initiator = false;
              Intent intent = new Intent(RingingActivity.this, CallActivity.class);
              // Call Type 1 means it is a video call, 2 would mean an audio call. I hardcoded this as a 1 just to make the call work for now.
@@ -80,9 +81,9 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          @Override
          public void onClick(View view) {
             CallManager.getInstance().declineCall();
-
+            timer.cancel();
             Intent intent = new Intent(RingingActivity.this, ConnectActivity.class);
-            intent.putExtra(Keys.HANGUP, Keys.CALL_CANCELLED_LOCALLY);
+            intent.putExtra(Keys.HANGUP, Keys.CALL_DECLINED_LOCALLY);
             startActivity(intent);
          }
       });
@@ -91,12 +92,13 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          @Override
          public void onClick(View view) {
             CallManager.getInstance().cancelCall();
+            timer.cancel();
             Intent intent = new Intent(RingingActivity.this, ConnectActivity.class);
             intent.putExtra(Keys.HANGUP, Keys.CALL_CANCELLED_LOCALLY);
             startActivity(intent);
          }
       });
-      CountUpTimer timer = new CountUpTimer(timeoutTime) {
+      timer = new CountUpTimer(timeoutTime) {
          public void onTick(String time) {
             timeTextView.setText(time);
          }
@@ -104,6 +106,7 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          @Override
          public void onTimerFinished() {
             CallManager.getInstance().localHangupTriggered();
+            timer.cancel();
             Intent intent = new Intent(RingingActivity.this, ConnectActivity.class);
             intent.putExtra(Keys.HANGUP, Keys.CALL_TIMEOUT);
             startActivity(intent);
@@ -116,20 +119,24 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
    @Override
    public void messageFromCallManager(Enum<InternalMessageType> internalMessageTypeEnum, Map<String, Object> map) {
       if (internalMessageTypeEnum == InternalMessageType.Call_Accepted) {
+         timer.cancel();
          onCallRemotelyAccepted();
       }
       else if (internalMessageTypeEnum == InternalMessageType.Call_Declined) {
+         timer.cancel();
          Intent intent = new Intent(RingingActivity.this, ConnectActivity.class);
-         intent.putExtra(Keys.HANGUP, Keys.CALL_REMOTELY_DECLINED);
+         intent.putExtra(Keys.HANGUP, Keys.CALL_DECLINED_REMOTELY);
          startActivity(intent);
       }
       else if (internalMessageTypeEnum == InternalMessageType.Call_Cancelled) {
          Intent intent = new Intent(RingingActivity.this, ConnectActivity.class);
          intent.putExtra(Keys.HANGUP, Keys.CALL_CANCELLED_REMOTELY);
+         timer.cancel();
          startActivity(intent);
       }
       else if (internalMessageTypeEnum == InternalMessageType.Other_User_Ready) {
          Log.d(Keys.TAG, "Other user ready message received");
+         timer.cancel();
          initiator = true;
          Intent intent = new Intent(RingingActivity.this, CallActivity.class);
          intent.putExtra(Keys.CALL_TYPE, callType);
