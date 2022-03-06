@@ -21,4 +21,6 @@ public interface SIPMessageReceiverInterface {
     void requestToSwitchToVideoCallReceived(HashMap<String, Object> requestForVideoCallMessage);
 
     void requestToVideoCallDenied(HashMap<String, Object> requestForVideoCallDeniedMessage);
+
+    void requestToVideoCallCancelled(HashMap<String, Object> requestForVideoCallCancelled);
 }

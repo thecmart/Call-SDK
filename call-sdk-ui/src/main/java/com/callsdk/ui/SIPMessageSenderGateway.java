@@ -81,5 +81,12 @@ public class SIPMessageSenderGateway {
         data.put("signaling-type", Keys.REQUEST_VIDEO_CALL_DENIED);
         firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
     }
+
+    public void cancelRequestForVideoCall() {
+        Map<String, Object> data = new HashMap<>();
+        data.put("type", "message");
+        data.put("signaling-type", Keys.REQUEST_VIDEO_CALL_CANCELLED);
+        firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
+    }
 }
 

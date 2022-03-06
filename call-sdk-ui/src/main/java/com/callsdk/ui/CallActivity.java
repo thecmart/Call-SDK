@@ -192,6 +192,9 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
             AudioCallFragment audioCallFragment = (AudioCallFragment) callFragment;
             audioCallFragment.onRequestVideoCallDenied();
         }
+        else if (internalMessageTypeEnum == InternalMessageType.Request_To_Video_Call_Cancelled) {
+            audioCallFragment.onRequestForVideoCallCancelled();
+        }
         else if (internalMessageTypeEnum == InternalMessageType.Other_User_Ready) {
             callType = 1;
             initiator = true;

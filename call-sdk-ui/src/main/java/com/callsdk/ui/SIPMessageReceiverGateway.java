@@ -84,4 +84,9 @@ public class SIPMessageReceiverGateway implements SIPMessageReceiverInterface {
     public void requestToVideoCallDenied(HashMap<String, Object> requestForVideoCallDeniedMessage) {
         sipMessageReceiverGatewayInterface.onRequestToSwitchToVideoCallDenied();
     }
+
+    @Override
+    public void requestToVideoCallCancelled(HashMap<String, Object> requestForVideoCallCancelled) {
+        sipMessageReceiverGatewayInterface.onRequestToSwitchToVideoCallCancelled();
+    }
 }

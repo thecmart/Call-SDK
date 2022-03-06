@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -26,7 +25,6 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
     ImageButton cancelRequestButton;
     ImageButton declineRequestButton;
     ImageButton acceptRequestButton;
-    Button button;
     private boolean audioEnabled = true;
     public String otherUserName;
     private TextView usernameTextView;
@@ -38,8 +36,6 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
     }
-
-    // DO NOT LOOK AT THIS CLASS YET! I AM STILL CLEANING IT UP!!!
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -57,14 +53,12 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
         cancelRequestButton = view.findViewById(R.id.cancelRequestButton);
         declineRequestButton = view.findViewById(R.id.decline_call_button);
         acceptRequestButton = view.findViewById(R.id.acceptRequestButton);
-        button = view.findViewById(R.id.button);
         timeTextView = view.findViewById(R.id.time_Text_View);
 
         // Make this disappear until the user clicks on the video button.
         outgoingRequestVideoCallView.setVisibility(View.GONE);
         // Make this go away until the user gets a request to switch to video call.
         incomingRequestVideoCallView.setVisibility(View.GONE);
-        button.setVisibility(View.GONE);
 
         // Add buttons
         audioButton.setOnClickListener(new View.OnClickListener() {
@@ -97,6 +91,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
             public void onClick(View v) {
                 if (outgoingRequestVideoCallView.getVisibility() == View.VISIBLE) {
                     outgoingRequestVideoCallView.setVisibility(View.GONE);
+                    CallManager.getInstance().cancelRequestForVideoCall();
                     // Cancel video call request here.
                 }
             }
@@ -139,7 +134,6 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
     public void onRequestVideoCallReceived() {
         if (incomingRequestVideoCallView.getVisibility() == View.GONE) {
             incomingRequestVideoCallView.setVisibility(View.VISIBLE);
-            button.setVisibility(View.VISIBLE);
 
             // Do we need to set these listeners each time or only once?
             declineRequestButton.setOnClickListener(new View.OnClickListener() {

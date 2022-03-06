@@ -16,7 +16,7 @@
     <string name="accept_request">Accept Request</string>
     <string name="decline_request">Decline Request</string>
     <string name="request_declined_message">Your request for a video call was declined.</string>
-    <string name="request_cancelled_message">The request for a video call was cancelled.</string>
+    <string name="request_cancelled_message">The request for a video call was cancelled by the other party.</string>
     <string name="internal_error">There was an internal error. The call could not be started.</string>
     <string name="cancel_call">Cancel Call</string>
     <string name="call_cancelled_by_you">You have cancelled the call.</string>

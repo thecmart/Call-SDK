@@ -19,4 +19,6 @@ public interface SIPMessageReceiverGatewayInterface {
     void onRequestToSwitchToVideoCallMessageReceived();
 
     void onRequestToSwitchToVideoCallDenied();
+
+    void onRequestToSwitchToVideoCallCancelled();
 }

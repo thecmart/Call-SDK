@@ -12,5 +12,5 @@ public enum InternalMessageType {
     Other_User_Ready,
     Request_To_Switch_To_Video_Call,
     Request_To_Video_Call_Denied,
-    Request_To_Video_Call_Accepted,
+    Request_To_Video_Call_Cancelled,
 }
