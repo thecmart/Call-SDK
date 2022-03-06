@@ -99,6 +99,14 @@ public class FirebaseMessageReceiver {
             Log.d(TAG, "Call cancelled by other user");
             sipMessageReceiverInterface.callCancelled(message);
         }
+        else if (signalingType.equals(Keys.REQUEST_SWITCH_TO_VIDEO_CALL) && sipMessageReceiverInterface != null) {
+            Log.d(TAG, "Request to switch to video call received");
+            sipMessageReceiverInterface.requestToSwitchToVideoCallReceived(message);
+        }
+        else if (signalingType.equals(Keys.REQUEST_VIDEO_CALL_DENIED) && sipMessageReceiverInterface != null) {
+            Log.d(TAG, "Request to switch to video call denied");
+            sipMessageReceiverInterface.requestToVideoCallDenied(message);
+        }
         else {
             Log.d(TAG, "Unknown signaling type: " + signalingType );
         }

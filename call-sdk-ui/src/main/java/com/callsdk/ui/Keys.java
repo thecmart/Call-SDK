@@ -25,6 +25,9 @@ public class Keys {
     public static final String DISCONNECT_WITH_ERROR = "DISCONNECT_WITH_ERROR";
     public static final String DISCONNECT_WITH_LOCAL_ERROR = "DISCONNECT_WITH_LOCAL_ERROR";
     public static final String DISCONNECT_WITH_REMOTE_ERROR = "DISCONNECT_WITH_REMOTE_ERROR";
+    public static final String REQUEST_SWITCH_TO_VIDEO_CALL = "REQUEST_SWITCH_TO_VIDEO_CALL";
+    public static final String REQUEST_VIDEO_CALL_DENIED = "REQUEST_VIDEO_CALL_DENIED";
+    public static final String REQUEST_VIDEO_CALL_ACCEPTED = "REQUEST_VIDEO_CALL_ACCEPTED";
 
     public static final String START_CALL = "start call";
     public static final String NOTIFY_OTHER_USER_READY = "notify other user ready";

@@ -17,4 +17,8 @@ public interface SIPMessageReceiverInterface {
     void disconnectWithErrorMessageReceived(HashMap<String, Object> declineCallMessage);
 
     void callCancelled(HashMap<String, Object> cancelCallMessage);
+
+    void requestToSwitchToVideoCallReceived(HashMap<String, Object> requestForVideoCallMessage);
+
+    void requestToVideoCallDenied(HashMap<String, Object> requestForVideoCallDeniedMessage);
 }

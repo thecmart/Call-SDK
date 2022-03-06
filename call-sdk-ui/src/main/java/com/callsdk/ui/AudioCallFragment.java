@@ -86,6 +86,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
             public void onClick(View v) {
                 if (outgoingRequestVideoCallView.getVisibility() == View.GONE) {
                     outgoingRequestVideoCallView.setVisibility(View.VISIBLE);
+                    CallManager.getInstance().sendRequestToSwitchToVideoCall();
                     // Execute the request to the other user to start video call.
                 }
             }
@@ -106,14 +107,6 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
             public void onClick(View v) {
                 timer.cancel();
                 CallManager.getInstance().localHangupTriggered();
-            }
-        });
-
-        button.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                timer.cancel();
-                onRequestForVideoCallAccepted();
             }
         });
 
@@ -154,7 +147,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
                 public void onClick(View v) {
                     if (incomingRequestVideoCallView.getVisibility() == View.VISIBLE) {
                         incomingRequestVideoCallView.setVisibility(View.GONE);
-                        // Send decline message here.
+                        CallManager.getInstance().videoCallRequestDeclined();
                     }
                 }
             });
@@ -162,15 +155,24 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
             acceptRequestButton.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    onRequestForVideoCallAccepted();
-                    // Send message to other user that we are switching to video call.
+                    timer.cancel();
+                    CallManager.getInstance().acceptCall();
+                    ((CallActivity) getActivity()).initiator = false;
+                    ((CallActivity) getActivity()).callType = 1;
+                    FragmentManager fm = getActivity().getSupportFragmentManager();
+                    FragmentTransaction transaction = fm.beginTransaction();
+                    Fragment videoCallFragment = new com.callsdk.ui.VideoCallFragment();
+                    transaction.replace(R.id.call_variant_fragment, videoCallFragment);
+                    ((CallActivity) getActivity()).callFragment = videoCallFragment;
+                    transaction.commit();
                 }
             });
+
 
         }
     }
 
-    public void onDeclineVideoCallReceived() {
+    public void onRequestVideoCallDenied() {
         if (outgoingRequestVideoCallView.getVisibility() == View.VISIBLE) {
             outgoingRequestVideoCallView.setVisibility(View.GONE);
             Toast.makeText(getContext(), getString(R.string.request_declined_message), Toast.LENGTH_LONG).show();
@@ -182,16 +184,6 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
             incomingRequestVideoCallView.setVisibility(View.GONE);
             Toast.makeText(getContext(), getString(R.string.request_cancelled_message), Toast.LENGTH_LONG).show();
         }
-    }
-
-    public void onRequestForVideoCallAccepted() {
-        // Switch to video call here.
-        timer.cancel();
-        FragmentManager fm = getActivity().getSupportFragmentManager();
-        FragmentTransaction transaction = fm.beginTransaction();
-        Fragment videoCallFragment = new com.callsdk.ui.VideoCallFragment();
-        transaction.replace(R.id.call_variant_fragment, videoCallFragment);
-        transaction.commit();
     }
 
     @Override

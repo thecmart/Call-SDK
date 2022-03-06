@@ -184,6 +184,23 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
             cancelTimer();
             startActivity(intent);
         }
+        else if (internalMessageTypeEnum == InternalMessageType.Request_To_Switch_To_Video_Call) {
+            AudioCallFragment audioCallFragment = (AudioCallFragment) callFragment;
+            audioCallFragment.onRequestVideoCallReceived();
+        }
+        else if (internalMessageTypeEnum == InternalMessageType.Request_To_Video_Call_Denied) {
+            AudioCallFragment audioCallFragment = (AudioCallFragment) callFragment;
+            audioCallFragment.onRequestVideoCallDenied();
+        }
+        else if (internalMessageTypeEnum == InternalMessageType.Other_User_Ready) {
+            callType = 1;
+            initiator = true;
+            FragmentTransaction transaction = fm.beginTransaction();
+            Fragment videoCallFragment = new com.callsdk.ui.VideoCallFragment();
+            transaction.replace(R.id.call_variant_fragment, videoCallFragment);
+            callFragment = videoCallFragment;
+            transaction.commit();
+        }
     }
 
     private void cancelTimer() {

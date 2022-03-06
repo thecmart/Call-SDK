@@ -15,4 +15,8 @@ public interface SIPMessageReceiverGatewayInterface {
     void onDisconnectWithErrorMessageReceived();
 
     void onCancelCallMessageReceived();
+
+    void onRequestToSwitchToVideoCallMessageReceived();
+
+    void onRequestToSwitchToVideoCallDenied();
 }

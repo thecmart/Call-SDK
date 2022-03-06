@@ -1,16 +1,12 @@
 package com.callsdk.ui;
 
-import io.reactivex.disposables.Disposable;
-
 public class CallModel {
 
-    public Disposable toastMessageDisposable;
-    public Disposable disconnectWithErrorMessageDisposable;
     Integer callType;
     String otherUserId;
     Boolean initiator;
 
-    public CallModel(Integer callType, String otherUserId, Boolean initiator, CallActivity callActivity2) {
+    public CallModel(Integer callType, String otherUserId, Boolean initiator, CallActivity callActivity) {
 
         // These variables will be used in the CallModel at a later time. Right now the CallModel
         // isn't really doing anything.
@@ -20,7 +16,7 @@ public class CallModel {
 
         // Here the fragment that contains the current call is connected to the CallManager as a delegate.
         CallManager callManager = CallManager.getInstance();
-        CallDelegate callDelegate = (CallDelegate) callActivity2.callFragment;
-        callManager.initiateCall(otherUserId, callDelegate, callActivity2, initiator, callType);
+        CallDelegate callDelegate = (CallDelegate) callActivity.callFragment;
+        callManager.initiateCall(otherUserId, callDelegate, callActivity, initiator, callType);
     }
 }

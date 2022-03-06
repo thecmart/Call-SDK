@@ -112,6 +112,14 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
         sipMessageSenderGateway.declineCall();
     }
 
+    public void sendRequestToSwitchToVideoCall() {
+        sipMessageSenderGateway.sendRequestToSwitchToVideoCall();
+    }
+
+    public void videoCallRequestDeclined() {
+        sipMessageSenderGateway.videoCallRequestDeclined();
+    }
+
     // SIP Message Receiver Gateway Interface Methods:
 
     @Override
@@ -155,6 +163,16 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
             webRTC.remoteHangup();
         }
         activityMessageInterface.messageFromCallManager(InternalMessageType.Call_Cancelled, null);
+    }
+
+    @Override
+    public void onRequestToSwitchToVideoCallMessageReceived() {
+        activityMessageInterface.messageFromCallManager(InternalMessageType.Request_To_Switch_To_Video_Call, null);
+    }
+
+    @Override
+    public void onRequestToSwitchToVideoCallDenied() {
+        activityMessageInterface.messageFromCallManager(InternalMessageType.Request_To_Video_Call_Denied, null);
     }
 
     // END OF SIP Message Receiver Gateway Interface Methods
