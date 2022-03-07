@@ -162,15 +162,13 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         textViewModel.setText(Build.MODEL);
 
         FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface = Config.getFirebaseUserDataRetrievalInterface();
-        String otherUserUid = firebaseUserDataRetrievalInterface.getOtherUser();
-        callUserEditText.setText(otherUserUid);
+        otherUser = firebaseUserDataRetrievalInterface.getOtherUser();
+        callUserEditText.setText(otherUser);
 
         CallManager.getInstance();
-        CallManager.setOtherUserId(otherUserUid);
+        CallManager.setOtherUserId(otherUser);
         CallManager.getInstance().setCurrentActivity(this);
 
-        // I need to pick one of these.
-        // Is there any advantage to using a new View.OnclickListener() or doing it this way?
         startAudioCallButton.setOnClickListener(connectListenerAudioCall);
         startVideoCallButton.setOnClickListener(connectListenerVideoCall);
 
@@ -232,18 +230,6 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             startActivity(intent);
         }
     };
-
-    // When the other user is ready, their CallManager sends a message to start the call here.
-    public void onOtherUserReadyMessageReceived() {
-        Log.d(TAG, "Other user ready message received");
-        initiator = true;
-        Intent intent = new Intent(ConnectActivity.this, CallActivity.class);
-        intent.putExtra(Keys.CALL_TYPE, callType);
-        intent.putExtra(Keys.INITIATOR, initiator);
-        intent.putExtra(Keys.MY_USER_ID, myUserId);
-        intent.putExtra(Keys.OTHER_USER, otherUser);
-        startActivity(intent);
-    }
 
     public void signOut() {
         // [START auth_fui_signout]
