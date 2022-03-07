@@ -160,23 +160,13 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         // I need to set up the account login system to re-work this.
 
         textViewModel.setText(Build.MODEL);
-        if (Build.MODEL.equals("SM-A405FN")) {
-            otherUser = "qsXTzHJuu5duWFlsmvapTpTHJty1";
-            // myUserId = "QUHk4Xh9NYafSddpbRRhgkR34ve2";
-            // initiator = true;
-        } else if (Build.MODEL.equals("Nokia G10")) {
-            otherUser = "QUHk4Xh9NYafSddpbRRhgkR34ve2";
-            // myUserId = "qsXTzHJuu5duWFlsmvapTpTHJty1";
-            // initiator = false;
-        } else {
-            Log.d(TAG, "onCreate: Model was not in list");
-        }
 
-        callUserEditText.setText(otherUser);
+        FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface = Config.getFirebaseUserDataRetrievalInterface();
+        String otherUserUid = firebaseUserDataRetrievalInterface.getOtherUser();
+        callUserEditText.setText(otherUserUid);
 
         CallManager.getInstance();
-        CallManager.setOtherUserId(otherUser);
-        // CallManager.getInstance().setConnectActivityWeakReferece(this);
+        CallManager.setOtherUserId(otherUserUid);
         CallManager.getInstance().setCurrentActivity(this);
 
         // I need to pick one of these.

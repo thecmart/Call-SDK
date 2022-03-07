@@ -30,6 +30,8 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
     private long thisTouchTime;
     private long buttonHeldTime;
     Boolean screenHeightDiscovered = false;
+    public String otherUserId;
+    TextView usernameTextView;
 
     // These are the small and large video views, respectively.
     public SurfaceViewRenderer pipRenderer;
@@ -76,7 +78,7 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         pipRenderer = view.findViewById(R.id.pip_video_view);
         fullscreenRenderer = view.findViewById(R.id.fullscreen_video_view);
         timeTextView = view.findViewById(R.id.time_Text_View);
-
+        usernameTextView = view.findViewById(R.id.usernameTextView);
 
         // Designate all the buttons.
         audioButton.setOnClickListener(new View.OnClickListener() {
@@ -120,6 +122,12 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         pipRenderer.setOnTouchListener(this);
 
         ((CallActivity) getActivity()).executeCreateCallModel();
+
+        if (otherUserId != null) {
+            FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface = Config.getFirebaseUserDataRetrievalInterface();
+            String otherUserName = firebaseUserDataRetrievalInterface.getUserName(otherUserId);
+            usernameTextView.setText(otherUserName);
+        }
 
         startTimer();
         // Now we actually return the view as this method has to do.
@@ -258,6 +266,10 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         smallSurfaceViewWrapper.setTarget(isSwappedFeeds ? fullscreenRenderer : pipRenderer);
         fullscreenRenderer.setMirror(isSwappedFeeds);
         pipRenderer.setMirror(!isSwappedFeeds);
+    }
+
+    public void setOtherUserId(String otherUserId) {
+        this.otherUserId = otherUserId;
     }
 
     public void cancelTimer() {

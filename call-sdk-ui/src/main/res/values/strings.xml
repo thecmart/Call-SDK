@@ -2,6 +2,7 @@
     <string name="app_name">WebRTC-New</string>
     <string name="main_screen_enter_room_number_text">Enter the room number:</string>
     <string name="room_number">Room Number</string>
+    <string name="username">User Name</string>
     <string name="video_call">Video Call</string>
     <string name="audio_call">Audio Call</string>
     <string name="audio_call_username_text">User Name</string>

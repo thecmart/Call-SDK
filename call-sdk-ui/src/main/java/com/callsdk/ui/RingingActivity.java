@@ -39,6 +39,7 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       TextView requestVideoCallText = findViewById(R.id.requestVideoCallText);
       ConstraintLayout receiverLayout = findViewById(R.id.layout_accept_or_decline);
       ConstraintLayout senderLayout = findViewById(R.id.constraint_layout_cancel_dialing);
+      TextView usernameTextView = findViewById(R.id.usernameTextView);
 
       timeTextView = findViewById(R.id.time_Text_View);
       timeoutTime = Keys.TIMEOUT_TIME;
@@ -58,6 +59,12 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       } else {
          requestVideoCallText.setText(getString(R.string.incoming_call));
          senderLayout.setVisibility(View.GONE);
+      }
+
+      if (otherUserId != null) {
+         FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface = Config.getFirebaseUserDataRetrievalInterface();
+         String otherUserName = firebaseUserDataRetrievalInterface.getUserName(otherUserId);
+         usernameTextView.setText(otherUserName);
       }
 
       acceptRequestButton.setOnClickListener(new View.OnClickListener() {

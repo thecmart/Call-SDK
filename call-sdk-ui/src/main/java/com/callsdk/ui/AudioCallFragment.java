@@ -1,10 +1,12 @@
 package com.callsdk.ui;
 
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -17,8 +19,6 @@ import com.webrtc.call_sdk_ui.R;
 
 public class AudioCallFragment extends Fragment implements CallDelegate {
 
-    LinearLayout buttonLayout;
-    LinearLayout requestVideoCall;
     TextView requestVideoCallText;
     LinearLayout outgoingRequestVideoCallView;
     LinearLayout incomingRequestVideoCallView;
@@ -26,7 +26,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
     ImageButton declineRequestButton;
     ImageButton acceptRequestButton;
     private boolean audioEnabled = true;
-    public String otherUserName;
+    public String otherUserId;
     private TextView usernameTextView;
     public static final long timeoutTime = 3600000;
     TextView timeTextView;
@@ -45,7 +45,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
         ImageButton endCallButton = view.findViewById(R.id.endVideoCallButton);
         ImageButton audioButton = view.findViewById(R.id.audioButton);
         ImageButton videoButton = view.findViewById(R.id.videoButton);
-        LinearLayout buttonLayout = view.findViewById(R.id.buttonLayout);
+        ImageView imageView = view.findViewById(R.id.imageView);
         usernameTextView = view.findViewById(R.id.usernameTextView);
         outgoingRequestVideoCallView = view.findViewById(R.id.outgoingRequestVideoCallView);
         incomingRequestVideoCallView = view.findViewById(R.id.incomingRequestVideoCallView);
@@ -81,7 +81,6 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
                 if (outgoingRequestVideoCallView.getVisibility() == View.GONE) {
                     outgoingRequestVideoCallView.setVisibility(View.VISIBLE);
                     CallManager.getInstance().sendRequestToSwitchToVideoCall();
-                    // Execute the request to the other user to start video call.
                 }
             }
         });
@@ -92,7 +91,6 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
                 if (outgoingRequestVideoCallView.getVisibility() == View.VISIBLE) {
                     outgoingRequestVideoCallView.setVisibility(View.GONE);
                     CallManager.getInstance().cancelRequestForVideoCall();
-                    // Cancel video call request here.
                 }
             }
         });
@@ -107,8 +105,20 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
 
         ((CallActivity) getActivity()).executeCreateCallModel();
 
-        if (otherUserName != null) {
+        if (otherUserId != null) {
+            FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface = Config.getFirebaseUserDataRetrievalInterface();
+            String otherUserName = firebaseUserDataRetrievalInterface.getUserName(otherUserId);
             usernameTextView.setText(otherUserName);
+            String otherUserImageUri = firebaseUserDataRetrievalInterface.getUserAvatarURL(otherUserId);
+            if (otherUserImageUri != null) {
+                imageView.setImageURI(Uri.parse(otherUserImageUri));
+            }
+            else {
+                Uri defaultUserImage = Config.getDefaultUserImage();
+                if (defaultUserImage != null) {
+                    imageView.setImageURI(defaultUserImage);
+                }
+            }
         }
 
         startTimer();
@@ -161,8 +171,6 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
                     transaction.commit();
                 }
             });
-
-
         }
     }
 
@@ -190,8 +198,8 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
         return null;
     }
 
-    public void setOtherUserName(String otherUserName) {
-        this.otherUserName = otherUserName;
+    public void setOtherUserId(String otherUserId) {
+        this.otherUserId = otherUserId;
     }
 
     public void cancelTimer() {

@@ -56,7 +56,7 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
 
         CallManager.getInstance().setCurrentActivity(this);
 
-        // Organise the appropriate fragement here.
+        // Organise the appropriate fragment here.
         fm = getSupportFragmentManager();
         transaction = fm.beginTransaction();
         context = getApplicationContext();
@@ -78,6 +78,7 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
             case 1:
                 VideoCallFragment videoCallFragment = new com.callsdk.ui.VideoCallFragment();
                 transaction.replace(R.id.call_variant_fragment, videoCallFragment);
+                videoCallFragment.setOtherUserId(otherUserId);
                 this.videoCallFragment = videoCallFragment;
                 transaction.commit();
                 callFragment = videoCallFragment;
@@ -85,7 +86,7 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
             case 2:
                 AudioCallFragment audioCallFragment = new com.callsdk.ui.AudioCallFragment();
                 transaction.replace(R.id.call_variant_fragment, audioCallFragment);
-                audioCallFragment.setOtherUserName(otherUserId);
+                audioCallFragment.setOtherUserId(otherUserId);
                 this.audioCallFragment = audioCallFragment;
                 transaction.commit();
                 callFragment = audioCallFragment;
