@@ -15,8 +15,14 @@
         android:background="#FFFFFF"
         android:orientation="vertical">
 
+        <TextView
+            android:id="@+id/user_to_be_called_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="User To Be Called:" />
+
         <EditText
-            android:id="@+id/room_edittext"
+            android:id="@+id/user_to_be_called"
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:imeOptions="actionDone"
@@ -26,13 +32,49 @@
             tools:ignore="SpeakableTextPresentCheck" />
 
         <TextView
-            android:id="@+id/this_user_text_view"
+            android:id="@+id/name_of_other_user_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Name of user to be called:" />
+
+        <TextView
+            android:id="@+id/other_user_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ems="10"
+            android:inputType="text"
+            android:minHeight="48dp"
+            android:text="Other User Name" />
+
+        <TextView
+            android:id="@+id/your_id_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Your Id" />
+
+        <TextView
+            android:id="@+id/your_user_id"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ems="10"
             android:inputType="text"
             android:minHeight="48dp"
             android:text="This User ID" />
+
+        <TextView
+            android:id="@+id/your_name_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Your Name" />
+
+        <TextView
+            android:id="@+id/your_user_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ems="10"
+            android:inputType="text"
+            android:minHeight="48dp"
+            android:text="This User Name" />
 
         <Button
             android:id="@+id/loginButton"
@@ -45,6 +87,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Log Out" />
+
+        <TextView
+            android:id="@+id/your_phone_model_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Your Phone Model" />
 
         <TextView
             android:id="@+id/model"

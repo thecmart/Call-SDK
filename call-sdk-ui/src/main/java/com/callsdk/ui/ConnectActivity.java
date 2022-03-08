@@ -44,12 +44,15 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     private static final String TAG = "ConnectActivity";
     private Boolean initiator;
     private FirebaseAuth mAuth;
-    private TextView textViewId2;
+    private TextView otherUserName;
     private TextView textViewModel;
+    private TextView myUserId;
+    private TextView myUserName;
     private String otherUser;
-    private String myUserId;
+    private String myUserIdString;
     private EditText callUserEditText;
     private Integer callType = 1;
+    private FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface;
 
     //request codes
     private int CAMERA_PERMISSION_CODE = 0;
@@ -110,15 +113,15 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_connect);
 
-        EditText callUserEditText = findViewById(R.id.room_edittext);
-        textViewId2 = findViewById(R.id.this_user_text_view);
+        callUserEditText = findViewById(R.id.user_to_be_called);
+        otherUserName = findViewById(R.id.other_user_name);
         textViewModel = findViewById(R.id.model);
+        myUserId = findViewById(R.id.your_user_id);
+        myUserName = findViewById(R.id.your_user_name);
         Button setIdButton = findViewById(R.id.loginButton);
         Button logoutButton = findViewById(R.id.logoutButton);
         Button startVideoCallButton = findViewById(R.id.start_video_call);
         Button startAudioCallButton = findViewById(R.id.start_audio_call);
-
-        this.callUserEditText = callUserEditText;
 
         mAuth = FirebaseAuth.getInstance();
 
@@ -156,14 +159,12 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             }
         }
 
-        // Determine what your user ID is based on what phone you have. These are hardcoded for now.
-        // I need to set up the account login system to re-work this.
-
         textViewModel.setText(Build.MODEL);
 
-        FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface = Config.getFirebaseUserDataRetrievalInterface();
+        firebaseUserDataRetrievalInterface = Config.getFirebaseUserDataRetrievalInterface();
         otherUser = firebaseUserDataRetrievalInterface.getOtherUser();
         callUserEditText.setText(otherUser);
+        otherUserName.setText(firebaseUserDataRetrievalInterface.getUserName(otherUser));
 
         CallManager.getInstance();
         CallManager.setOtherUserId(otherUser);
@@ -204,7 +205,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             // Call Type 1 means it is a video call, 2 would mean an audio call. I hardcoded this as a 1 just to make the call work for now.
             intent.putExtra(Keys.CALL_TYPE, callType);
             intent.putExtra(Keys.INITIATOR, initiator);
-            intent.putExtra(Keys.MY_USER_ID, myUserId);
+            intent.putExtra(Keys.MY_USER_ID, myUserIdString);
             intent.putExtra(Keys.OTHER_USER, otherUser);
             Log.d(TAG, "start call as receiver triggered" );
             startActivity(intent);
@@ -224,7 +225,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             // Call Type 1 means it is a video call, 2 would mean an audio call. I hardcoded this as a 1 just to make the call work for now.
             intent.putExtra(Keys.CALL_TYPE, callType);
             intent.putExtra(Keys.INITIATOR, initiator);
-            intent.putExtra(Keys.MY_USER_ID, myUserId);
+            intent.putExtra(Keys.MY_USER_ID, myUserIdString);
             intent.putExtra(Keys.OTHER_USER, otherUser);
             Log.d(TAG, "start call as receiver triggered" );
             startActivity(intent);
@@ -257,11 +258,13 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     // This is triggered when the user has logged in.
     private void updateUI(FirebaseUser user) {
         if (user != null) {
-            textViewId2.setText(user.getUid());
-            myUserId = user.getUid();
+            myUserIdString = user.getUid();
+            myUserId.setText(myUserIdString);
+            myUserName.setText(firebaseUserDataRetrievalInterface.getUserName(user.getUid()));
+
         }
         else {
-            textViewId2.setText("No User");
+            myUserIdString = "No User";
             Toast.makeText(this, "Warning, your user ID is null!", Toast.LENGTH_LONG).show();
         }
     }
@@ -289,20 +292,6 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         // [END signin_anonymously]
     }
 
-    // When the other user initiates the call, this is triggered.
-    public void startCallAsReceiver(String otherUser, Integer callType) {
-
-        initiator = false;
-        Intent intent = new Intent(ConnectActivity.this, CallActivity.class);
-        // Call Type 1 means it is a video call, 2 would mean an audio call. I hardcoded this as a 1 just to make the call work for now.
-        intent.putExtra(Keys.CALL_TYPE, callType);
-        intent.putExtra(Keys.INITIATOR, initiator);
-        intent.putExtra(Keys.MY_USER_ID, myUserId);
-        intent.putExtra(Keys.OTHER_USER, otherUser);
-        Log.d(TAG, "start call as receiver triggered" );
-        startActivity(intent);
-    }
-
     // These permissions are needed for the app to run. Should I tell the user that the app cannot function
     // If these are not granted? What about the record function?
     private void checkPermissions() {
@@ -324,7 +313,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             initiator = false;
             intent.putExtra(Keys.CALL_TYPE, callType);
             intent.putExtra(Keys.INITIATOR, initiator);
-            intent.putExtra(Keys.MY_USER_ID, myUserId);
+            intent.putExtra(Keys.MY_USER_ID, myUserIdString);
             intent.putExtra(Keys.OTHER_USER, otherUser);
             Log.d(TAG, "offer to start call message received. Switching to RingingActivity" );
             startActivity(intent);
