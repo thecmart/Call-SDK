@@ -16,7 +16,8 @@
         android:supportsRtl="true"
         android:name=".MainApplication"
         android:theme="@style/Theme.WebRTCNew">
-        <activity android:name="com.callsdk.ui.ConnectActivity">
+        <activity android:name="com.callsdk.ui.ConnectActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
