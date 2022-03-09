@@ -1,13 +1,21 @@
 package com.callsdk.ui;
 
-import android.net.Uri;
+import com.webrtc.call_sdk_ui.R;
 
 public class Config {
 
     public static Config instance;
     public static long TIMEOUT_TIME;
     public static FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface;
-    public static Uri defaultUserImage;
+    public static int defaultProfilePlaceholder = R.drawable.icn_100_profile;
+
+    public static int getDefaultProfilePlaceholder() {
+        return defaultProfilePlaceholder;
+    }
+
+    public static void setDefaultProfilePlaceholder(int defaultProfilePlaceholder) {
+        Config.defaultProfilePlaceholder = defaultProfilePlaceholder;
+    }
 
     public static Config getInstance() {
         if (instance == null) {
@@ -22,14 +30,6 @@ public class Config {
 
     public static void setTimeoutTime(long TIMEOUT_TIME) {
         Config.TIMEOUT_TIME = TIMEOUT_TIME;
-    }
-
-    public static void setDefaultUserImage(Uri defaultUserImage) {
-        Config.defaultUserImage = defaultUserImage;
-    }
-
-    public static Uri getDefaultUserImage() {
-        return defaultUserImage;
     }
 
     public static void setFirebaseUserDataRetrievalInterface(FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface) {

@@ -11,6 +11,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
@@ -31,6 +32,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
     public static final long timeoutTime = 3600000;
     TextView timeTextView;
     CountUpTimer timer;
+    ImageView imageView;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -45,7 +47,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
         ImageButton endCallButton = view.findViewById(R.id.endVideoCallButton);
         ImageButton audioButton = view.findViewById(R.id.audioButton);
         ImageButton videoButton = view.findViewById(R.id.videoButton);
-        ImageView imageView = view.findViewById(R.id.imageView);
+        imageView = view.findViewById(R.id.imageView);
         usernameTextView = view.findViewById(R.id.usernameTextView);
         outgoingRequestVideoCallView = view.findViewById(R.id.outgoingRequestVideoCallView);
         incomingRequestVideoCallView = view.findViewById(R.id.incomingRequestVideoCallView);
@@ -110,20 +112,22 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
             String otherUserName = firebaseUserDataRetrievalInterface.getUserName(otherUserId);
             usernameTextView.setText(otherUserName);
             String otherUserImageUri = firebaseUserDataRetrievalInterface.getUserAvatarURL(otherUserId);
-            if (otherUserImageUri != null) {
-                imageView.setImageURI(Uri.parse(otherUserImageUri));
-            }
-            else {
-                Uri defaultUserImage = Config.getDefaultUserImage();
-                if (defaultUserImage != null) {
-                    imageView.setImageURI(defaultUserImage);
-                }
-            }
+
+
         }
 
         startTimer();
         // Now we actually return the view as this method has to do.
         return view;
+    }
+
+    protected void setUserImage(@Nullable String otherUserImageUri) {
+        if (otherUserImageUri != null) {
+            imageView.setImageURI(Uri.parse(otherUserImageUri));
+        }
+        else {
+            imageView.setImageResource(Config.getDefaultProfilePlaceholder());
+        }
     }
 
     private void startTimer() {

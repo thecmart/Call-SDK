@@ -21,6 +21,6 @@ public class MainApplication extends Application {
         Config.getInstance();
         Config.setTimeoutTime(12000);
         Config.setFirebaseUserDataRetrievalInterface(DummyFirebaseUserInterfaceClass.getInstance());
-        // Config.setDefaultUserImage(uri);
+        Config.setDefaultProfilePlaceholder(R.drawable.icn_100_profile);
     }
 }
