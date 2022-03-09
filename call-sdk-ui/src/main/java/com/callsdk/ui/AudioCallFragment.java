@@ -128,6 +128,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
 
             // I cannot find .dontAnimate(), or .override(), or .centgerCrop(), or .placeholder(), or .error() in the optional methods.
             // The BaseRequestOptions class is not found here.
+            // Upgraded to 'com.github.bumptech.glide:glide:4.11.0' maybe it will work now?
 
             // imageView.setImageURI(Uri.parse(otherUserImageUri));
         }
