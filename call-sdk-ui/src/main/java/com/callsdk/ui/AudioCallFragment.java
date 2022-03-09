@@ -1,6 +1,5 @@
 package com.callsdk.ui;
 
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -16,6 +15,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
+import com.bumptech.glide.Glide;
 import com.webrtc.call_sdk_ui.R;
 
 public class AudioCallFragment extends Fragment implements CallDelegate {
@@ -112,8 +112,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
             String otherUserName = firebaseUserDataRetrievalInterface.getUserName(otherUserId);
             usernameTextView.setText(otherUserName);
             String otherUserImageUri = firebaseUserDataRetrievalInterface.getUserAvatarURL(otherUserId);
-
-
+            setUserImage(otherUserImageUri);
         }
 
         startTimer();
@@ -123,7 +122,14 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
 
     protected void setUserImage(@Nullable String otherUserImageUri) {
         if (otherUserImageUri != null) {
-            imageView.setImageURI(Uri.parse(otherUserImageUri));
+            Glide.with(((CallActivity) getActivity()))
+                    .load(otherUserImageUri)
+                    .into(imageView);
+
+            // I cannot find .dontAnimate(), or .override(), or .centgerCrop(), or .placeholder(), or .error() in the optional methods.
+            // The BaseRequestOptions class is not found here.
+
+            // imageView.setImageURI(Uri.parse(otherUserImageUri));
         }
         else {
             imageView.setImageResource(Config.getDefaultProfilePlaceholder());
