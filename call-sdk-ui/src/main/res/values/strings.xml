@@ -13,6 +13,8 @@
     <string name="call_timed_out">Call timed out.</string>
     <string name="outgoing_request_video">Requesting the other party to start video call...</string>
     <string name="incoming_request_video">The other party is requesting to switch to a video call.</string>
+    <string name="permissions_not_granted">Permissions not granted</string>
+    <string name="permissions_not_granted_text">You have not granted the required permissions for this app to work.</string>
     <string name="cancel_request">Cancel Request</string>
     <string name="accept_request">Accept Request</string>
     <string name="decline_request">Decline Request</string>

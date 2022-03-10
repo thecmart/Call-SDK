@@ -1,6 +1,7 @@
 package com.callsdk.ui;
 
 import android.Manifest;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
@@ -16,6 +17,7 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
@@ -293,7 +295,9 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     }
 
     // These permissions are needed for the app to run. Should I tell the user that the app cannot function
-    // If these are not granted? What about the record function?
+    // If these are not granted? This doesn't always work as well. Once the options have been made,
+    // you have to then maunually change them in the app settings. Otherwise they are stuck forever.
+    // I am still not sure how to fix this permanently.
     private void checkPermissions() {
         if(Build.VERSION.SDK_INT >= 23)
         {
@@ -301,6 +305,31 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                     ContextCompat.checkSelfPermission(this, Manifest.permission.MODIFY_AUDIO_SETTINGS) == PackageManager.PERMISSION_DENIED  ||
                     ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_DENIED)
                 requestPermissions(new String[]{Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO, Manifest.permission.MODIFY_AUDIO_SETTINGS}, CAMERA_PERMISSION_CODE);
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if(requestCode == CAMERA_PERMISSION_CODE) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_DENIED ||
+                    ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_DENIED ||
+                    ContextCompat.checkSelfPermission(this, Manifest.permission.MODIFY_AUDIO_SETTINGS) == PackageManager.PERMISSION_DENIED) {
+                new AlertDialog.Builder(this)
+                        .setTitle(getText(R.string.permissions_not_granted))
+                        .setMessage(R.string.permissions_not_granted_text)
+                        .setCancelable(false)
+                        .setNeutralButton(R.string.ok,
+                                new DialogInterface.OnClickListener() {
+                                    @Override
+                                    public void onClick(DialogInterface dialog, int id) {
+                                        dialog.cancel();
+                                        finish();
+                                    }
+                                })
+                        .create()
+                        .show();
+            }
         }
     }
 
