@@ -29,10 +29,9 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
     private boolean audioEnabled = true;
     public String otherUserId;
     private TextView usernameTextView;
-    public static final long timeoutTime = 3600000;
     TextView timeTextView;
     CountUpTimer timer;
-    ImageView imageView;
+    ImageView otherUserAvatarView;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -47,7 +46,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
         ImageButton endCallButton = view.findViewById(R.id.endVideoCallButton);
         ImageButton audioButton = view.findViewById(R.id.audioButton);
         ImageButton videoButton = view.findViewById(R.id.videoButton);
-        imageView = view.findViewById(R.id.imageView);
+        otherUserAvatarView = view.findViewById(R.id.otherUserAvatarView);
         usernameTextView = view.findViewById(R.id.usernameTextView);
         outgoingRequestVideoCallView = view.findViewById(R.id.outgoingRequestVideoCallView);
         incomingRequestVideoCallView = view.findViewById(R.id.incomingRequestVideoCallView);
@@ -105,8 +104,10 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
             }
         });
 
+        // Once all the buttons are set, the method will start the call.
         ((CallActivity) getActivity()).executeCreateCallModel();
 
+        // Here the other user's username are avatar are displayed on the screen.
         if (otherUserId != null) {
             FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface = Config.getFirebaseUserDataRetrievalInterface();
             String otherUserName = firebaseUserDataRetrievalInterface.getUserName(otherUserId);
@@ -115,6 +116,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
             setUserImage(otherUserImageUri);
         }
 
+        // This is the timer that is displayed on screen.
         startTimer();
         // Now we actually return the view as this method has to do.
         return view;
@@ -124,7 +126,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
         if (otherUserImageUri != null) {
             Glide.with(((CallActivity) getActivity()))
                     .load(otherUserImageUri)
-                    .into(imageView);
+                    .into(otherUserAvatarView);
 
             // I cannot find .dontAnimate(), or .override(), or .centgerCrop(), or .placeholder(), or .error() in the optional methods.
             // The BaseRequestOptions class is not found here.
@@ -133,12 +135,13 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
             // imageView.setImageURI(Uri.parse(otherUserImageUri));
         }
         else {
-            imageView.setImageResource(Config.getDefaultProfilePlaceholder());
+            otherUserAvatarView.setImageResource(Config.getDefaultProfilePlaceholder());
         }
     }
 
+    // The count up timer is a derivation of the countdown timer class.
     private void startTimer() {
-        timer = new CountUpTimer(timeoutTime) {
+        timer = new CountUpTimer(Config.getCallTimeoutTime()) {
             public void onTick(String time) {
                 timeTextView.setText(time);
             }
@@ -152,6 +155,8 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
         timer.start();
     }
 
+    // If the other user requests that a video call be started, this method will be triggered.
+    // This user will have the option of accepting or declining the switch to the video call.
     public void onRequestVideoCallReceived() {
         if (incomingRequestVideoCallView.getVisibility() == View.GONE) {
             incomingRequestVideoCallView.setVisibility(View.VISIBLE);
@@ -185,6 +190,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
         }
     }
 
+    // This method is triggered if this user has asked the other user for a video call and the other user rejected it.
     public void onRequestVideoCallDenied() {
         if (outgoingRequestVideoCallView.getVisibility() == View.VISIBLE) {
             outgoingRequestVideoCallView.setVisibility(View.GONE);
@@ -192,6 +198,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
         }
     }
 
+    // This method is triggered when this user makes a request to start a video call and then cancels that request.
     public void onRequestForVideoCallCancelled() {
         if (incomingRequestVideoCallView.getVisibility() == View.VISIBLE) {
             incomingRequestVideoCallView.setVisibility(View.GONE);
@@ -199,6 +206,7 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
         }
     }
 
+    // These two surface view wrappers are needed here because the VideoCallFragment needs them and this Fragment is using the same interface.
     @Override
     public SurfaceViewWrapper getLocalVideoView() {
         return null;

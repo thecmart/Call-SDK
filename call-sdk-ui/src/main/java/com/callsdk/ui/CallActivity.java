@@ -1,28 +1,16 @@
 package com.callsdk.ui;
 
-import static com.callsdk.ui.VideoCallFragment.TAG;
-
-import android.Manifest;
-import android.app.AlertDialog;
 import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
 import android.widget.Toast;
 
-import androidx.annotation.Nullable;
-import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
 import com.webrtc.call_sdk_ui.R;
-
-import org.webrtc.SurfaceViewRenderer;
 
 import java.util.Map;
 
@@ -33,8 +21,6 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
     FragmentTransaction transaction;
     public VideoCallFragment videoCallFragment;
     public AudioCallFragment audioCallFragment;
-    public SurfaceViewRenderer pipRenderer;
-    public SurfaceViewRenderer fullscreenRenderer;
     public CallModel callModel;
     public Context context;
     public Integer callType;
@@ -42,18 +28,12 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
     public String otherUserId;
     public Boolean initiator;
 
-    // request codes
-    // used to check for permission below.
-    private int CAMERA_PERMISSION_CODE = 0;
-
     // This class holds the fragments of either the Audio or Video call
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // I should really move this to the login screen. Will do that later.
-        checkPermissions();
-
+        // Register this activity with the CallManager so the messages from the CallManager will be sent here.
         CallManager.getInstance().setCurrentActivity(this);
 
         // Organise the appropriate fragment here.
@@ -102,63 +82,7 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
         callModel = new CallModel(callType, otherUserId, initiator, this);
     }
 
-    // This is called from the video and audio call fragments, and triggers the hangup in the Call Manager.
-    public void onCallHangUp() {
-        CallManager.getInstance().remoteHangupTriggered();
-    }
-
-    // This method is triggered after the Call Manager has finished ending the call. The Call Manager
-    // triggers the end call method in the active fragment via the delegate, which then triggers this.
-    // Remote or local means who ended the call, this user or the other user.
-    public void endCall(String remoteOrLocal) {
-        Intent intent = new Intent(CallActivity.this, ConnectActivity.class);
-        intent.putExtra(Keys.HANGUP, remoteOrLocal);
-        startActivity(intent);
-    }
-
-    // This is triggered when there is an error in the Call manager.
-    public void disconnectWithErrorMessage(String string) {
-        new AlertDialog.Builder(this)
-                .setTitle(getText(R.string.channel_error_title))
-                .setMessage(string)
-                .setCancelable(false)
-                .setNeutralButton(R.string.ok,
-                        new DialogInterface.OnClickListener() {
-                            @Override
-                            public void onClick(DialogInterface dialog, int id) {
-                                dialog.cancel();
-                                // Note to self, I need to send a message to the other user here saying that the other user had an error and that is why the call ended.
-                                CallManager.getInstance().localHangupTriggered();
-                            }
-                        })
-                .create()
-                .show();
-    }
-
-    // The build version should not be less than 23 anyway.
-    private void checkPermissions() {
-        if(Build.VERSION.SDK_INT >= 23)
-        {
-            if(ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_DENIED  ||
-                    ContextCompat.checkSelfPermission(this, Manifest.permission.MODIFY_AUDIO_SETTINGS) == PackageManager.PERMISSION_DENIED  ||
-                    ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_DENIED)
-                requestPermissions(new String[]{Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO, Manifest.permission.MODIFY_AUDIO_SETTINGS}, CAMERA_PERMISSION_CODE);
-        }
-    }
-
-    // This is the result of the check permission above. Permission request code is 0, at the top of the class.
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if(requestCode == CAMERA_PERMISSION_CODE){
-            if(ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_DENIED  ||
-                    ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_DENIED  ||
-                    ContextCompat.checkSelfPermission(this, Manifest.permission.MODIFY_AUDIO_SETTINGS) == PackageManager.PERMISSION_DENIED)
-                Log.d(TAG, "A permission is missing.");
-                finish();
-        }
-    }
-
+    // Here the messages from the Call Manager are processed.
     @Override
     public void messageFromCallManager(Enum<InternalMessageType> internalMessageTypeEnum, Map<String, Object> map) {
         if (internalMessageTypeEnum == InternalMessageType.Disconnect_With_Remote_Error) {
@@ -207,6 +131,7 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
         }
     }
 
+    // When the call is ended, the timer must be directly ended as well.
     private void cancelTimer() {
         if (callFragment instanceof VideoCallFragment) {
             VideoCallFragment videoCallFragment = (VideoCallFragment) callFragment;

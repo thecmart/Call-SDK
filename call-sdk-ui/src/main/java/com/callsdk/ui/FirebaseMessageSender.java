@@ -10,10 +10,11 @@ import firestream.chat.message.Body;
 import firestream.chat.namespace.Fire;
 import io.reactivex.functions.Action;
 import io.reactivex.functions.Consumer;
-import sdk.guru.common.RX;
 
 public class FirebaseMessageSender {
 
+    // This method sends any kind of message to the firebase account of the other user. The message
+    // is in the form of a map which describes the message type and the actual message.
     public void sendMessageToFirebase(String otherUserId, Map<String, Object> data) {
         String signalingType;
         Object signalingTypeObject = data.get("signaling-type");

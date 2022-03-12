@@ -17,7 +17,7 @@ public class FirebaseMessageReceiver {
     private SIPMessageReceiverInterface sipMessageReceiverInterface;
     private static FirebaseMessageReceiver instance;
 
-    // We only need one instace of the listener.
+    // We only need one instance of the listener.
     public static FirebaseMessageReceiver getInstance() {
         if (instance == null) {
             instance = new FirebaseMessageReceiver();

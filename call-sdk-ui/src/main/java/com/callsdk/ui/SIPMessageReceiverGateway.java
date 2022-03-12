@@ -16,6 +16,9 @@ public class SIPMessageReceiverGateway implements SIPMessageReceiverInterface {
     }
 
     // Here the messages are passed on to the CallManager via the sipMessageReceiverGatewayInterface.
+    // Individual methods in the sipMessageReceiverGatewayInterface are triggered from their equivalent
+    // methods here.
+
     @Override
     public void startCallFromOtherUserMessageReceived(HashMap<String, Object> startCallMessage) {
         Integer callType;
@@ -45,7 +48,8 @@ public class SIPMessageReceiverGateway implements SIPMessageReceiverInterface {
     @Override
     public void acceptCallMessageReceived(HashMap<String, Object> acceptCallMessage) {
 
-        Integer callType;
+
+/*        Integer callType;
         String otherUserId = (String) acceptCallMessage.get("myUserId");
         Object callTypeObject = acceptCallMessage.get("call-type");
         if (callTypeObject instanceof Long) {
@@ -55,7 +59,7 @@ public class SIPMessageReceiverGateway implements SIPMessageReceiverInterface {
         else
         {
             callType = (Integer) acceptCallMessage.get("call-type");
-        }
+        }*/
 
         sipMessageReceiverGatewayInterface.onAcceptCallMessageReceived();
     }

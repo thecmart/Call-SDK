@@ -31,6 +31,7 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       setContentView(R.layout.activity_ringing);
 
       CallManager.getInstance().setCurrentActivity(this);
+      // Check to see if I can do this without the call delegate.
       CallManager.getInstance().setCallDelegate(this);
 
       ImageButton acceptRequestButton = findViewById(R.id.acceptRequestButton);
@@ -42,17 +43,18 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       TextView usernameTextView = findViewById(R.id.usernameTextView);
 
       timeTextView = findViewById(R.id.time_Text_View);
-      timeoutTime = Keys.TIMEOUT_TIME;
+      // This is how long the ringing goes on for before the call is dropped.
+      timeoutTime = Config.getInstance().getRingTimeoutTime();
 
       Intent intent = getIntent();
       String otherUserId = intent.getStringExtra(Keys.OTHER_USER);
       this.otherUserId = otherUserId;
-      // This used to be an integer in the initiator class.
       Integer callType = Integer.valueOf(intent.getIntExtra(Keys.CALL_TYPE, 1));
       this.callType = callType;
       Boolean initiator = intent.getBooleanExtra(Keys.INITIATOR, true);
       this.initiator = initiator;
 
+      // There are different views based on if you are the one making the call or the one receiving it.
       if (initiator) {
          requestVideoCallText.setText(getString(R.string.calling));
          receiverLayout.setVisibility(View.GONE);
@@ -61,12 +63,14 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          senderLayout.setVisibility(View.GONE);
       }
 
+      // The other user's data is added to the screen here
       if (otherUserId != null) {
          FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface = Config.getFirebaseUserDataRetrievalInterface();
          String otherUserName = firebaseUserDataRetrievalInterface.getUserName(otherUserId);
          usernameTextView.setText(otherUserName);
       }
 
+      // Now the buttons are added.
       acceptRequestButton.setOnClickListener(new View.OnClickListener() {
          @Override
          public void onClick(View view) {
@@ -95,6 +99,7 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          }
       });
 
+      // This button is visible if you are the one who has made the call. You can request for a call.
       cancelDialingButton.setOnClickListener(new View.OnClickListener() {
          @Override
          public void onClick(View view) {
@@ -105,6 +110,8 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
             startActivity(intent);
          }
       });
+
+      // We start the timer for the ringing here.
       timer = new CountUpTimer(timeoutTime) {
          public void onTick(String time) {
             timeTextView.setText(time);
@@ -123,6 +130,7 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       timer.start();
    }
 
+   // Here the messages from the CallManager are processed.
    @Override
    public void messageFromCallManager(Enum<InternalMessageType> internalMessageTypeEnum, Map<String, Object> map) {
       if (internalMessageTypeEnum == InternalMessageType.Call_Accepted) {
@@ -154,10 +162,13 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       }
    }
 
+   // If there is some time delay between a call being accepted and the activity being switched to the
+   // CallActivity, this method can be used to change the text to "Connecting....." if need be.
    public void onCallRemotelyAccepted() {
       // Write connecting... here.
    }
 
+   // Try to remove these and see if it still works.
    @Override
     public SurfaceViewWrapper getLocalVideoView() {
         return null;

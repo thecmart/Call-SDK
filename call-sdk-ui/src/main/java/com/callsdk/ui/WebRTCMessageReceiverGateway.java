@@ -7,6 +7,7 @@ public class WebRTCMessageReceiverGateway implements WebRTCMessageReceiverInterf
     private FirebaseMessageReceiver firebaseMessageReceiver;
     private WebRTCMessageReceiverGatewayInterface webRTCMessageReceiverGatewayInterface;
 
+    // Here the messages that have to do with the internal WebRTC code
     public WebRTCMessageReceiverGateway (WebRTCMessageReceiverGatewayInterface webRTCMessageReceiverGatewayInterface) {
 
         // Connect to the Firebase message receiver to get the data it receives if they are WebRTC messages.
@@ -16,11 +17,13 @@ public class WebRTCMessageReceiverGateway implements WebRTCMessageReceiverInterf
     }
 
     // Here the messages are passed on to the CallManager via the webRTCMessageReceiverGatewayInterface.
+    // These messages are the receiving the offer or answer SDP's and the ICE candidates.
     @Override
     public void iceCandidateReceived(HashMap<String, Object> ice) {
         HashMap<String, Object> currentIceCandidate = (HashMap<String, Object>) ice.get("ice");
         webRTCMessageReceiverGatewayInterface.onIceCandidateReceived(currentIceCandidate);
     }
+
 
     @Override
     public void offerSDPReceived(HashMap<String, Object> offerSDP) {

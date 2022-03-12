@@ -38,10 +38,13 @@ public class WebRTC {
     public AudioTrack localAudioTrack;
     private Integer callType;
 
+    // IDKWTF the EglBase is, but we apparently need it. The view objects in the VideoCallFragment need it in order to work.
+
     public WebRTC () {
         rootEglBase = EglBase.create();
     }
 
+    // The surface view wrappers are null if this is an audio call.
     public void createConnection(SurfaceViewWrapper localVideoView, SurfaceViewWrapper remoteVideoView, Context context, Boolean initiator, Integer callType) {
 
         this.context = context;
@@ -77,8 +80,10 @@ public class WebRTC {
                 return;
             }
 
+            // Need this as a class variable because we will need it to switch views later.
             this.videoCapturer = videoCapturer;
 
+            // Creating the video stream.
             VideoSource videoSource = factory.createVideoSource(false);
             SurfaceTextureHelper surfaceTextureHelper = SurfaceTextureHelper.create(Thread.currentThread().getName(), rootEglBase.getEglBaseContext());
             videoCapturer.initialize(surfaceTextureHelper, context, videoSource.getCapturerObserver());
@@ -96,7 +101,6 @@ public class WebRTC {
             // When the ICE servers are found by the system, they are then sent to the other user.
             @Override
             public void onIceCandidate(IceCandidate iceCandidate) {
-
                 Map<String, Object> ice = new HashMap<>();
                 ice.put("label", iceCandidate.sdpMLineIndex);
                 ice.put("id", iceCandidate.sdpMid);
@@ -104,7 +108,7 @@ public class WebRTC {
                 CallManager.getInstance().sendIceCandidates(ice);
             }
 
-            // Add the incoming media streams to the local WebRTC system
+            // Add the incoming media streams to the local WebRTC system.
             @Override
             public void onAddStream(MediaStream mediaStream) {
                 if(mediaStream.audioTracks.size() > 0) {
@@ -118,6 +122,8 @@ public class WebRTC {
                 }
             }
         };
+
+        // Now the peer connection is started.
         peerConnection = factory.createPeerConnection(iceServers, pcObserver);
 
         // Create audio track.
@@ -202,12 +208,13 @@ public class WebRTC {
         return null;
     }
 
+    // This element is needed for the view in the VideoCallFragment to work.
     public EglBase getRootEglBase() {
         return rootEglBase;
     }
 
     public void offerReceived(String sdp) {
-        // In response to receiving an offer, the answer SDP is created and sent to the caller.
+        // In response to receiving an offer SDP, the offer SDP is added to the session description and the answer SDP is created and sent to the caller.
         MediaConstraints mediaConstraints = new MediaConstraints();
         mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveAudio", "true"));
         mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveVideo", "true"));
@@ -221,10 +228,12 @@ public class WebRTC {
         }, mediaConstraints);
     }
 
+    // In response to receiving an answer SDP, the answer SDP is added to the session description.
     public void answerReceived(String sdp) {
         peerConnection.setRemoteDescription(new SimpleSdpObserver(), new SessionDescription(SessionDescription.Type.ANSWER, sdp));
     }
 
+    // Here the ICE candidates that are received are sent the the peer connection.
     public void iceCandidateReceived(HashMap<String, Object> currentIceCandidate) {
         Log.d("WEBRTCD", "Ice added");
         peerConnection.addIceCandidate(new IceCandidate((String) currentIceCandidate.get("id"), Integer.parseInt(currentIceCandidate.get("label") + ""), (String) currentIceCandidate.get("sdp")));

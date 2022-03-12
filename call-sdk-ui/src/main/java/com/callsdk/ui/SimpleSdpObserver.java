@@ -5,6 +5,8 @@ import org.webrtc.SessionDescription;
 
 public class SimpleSdpObserver implements SdpObserver {
 
+    // These methods are triggered whenever there is a change in the session description.
+
     @Override
     public void onCreateSuccess(SessionDescription sessionDescription) {
 

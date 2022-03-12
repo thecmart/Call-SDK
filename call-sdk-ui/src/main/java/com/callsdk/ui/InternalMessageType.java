@@ -1,6 +1,8 @@
 package com.callsdk.ui;
 
 public enum InternalMessageType {
+
+    // These are all of the internal message types.
     Call_Accepted,
     Call_Declined,
     Call_Cancelled,

@@ -36,9 +36,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-import firestream.chat.message.Message;
-import sdk.guru.common.Event;
-
 
 
 public class ConnectActivity extends AppCompatActivity implements ActivityMessageInterface {
@@ -56,9 +53,10 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     private Integer callType = 1;
     private FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface;
 
-    //request codes
+    // This is the integer to check for permissions.
     private int CAMERA_PERMISSION_CODE = 0;
 
+    // This is run in order to trigger the sign in process.
     private final ActivityResultLauncher<Intent> signInLauncher = registerForActivityResult(
             new FirebaseAuthUIActivityResultContract(),
             new ActivityResultCallback<FirebaseAuthUIAuthenticationResult>() {
@@ -68,12 +66,9 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                 }
             }
     );
-
-    private static void accept(Event<Message> messageEvent) {
-
-    }
     // [END auth_fui_create_launcher]
 
+    // At the moment only the email sign in process is active, but the others can be activated if need be.
     public void createSignInIntent() {
         // [START auth_fui_create_intent]
         // Choose authentication providers
@@ -163,15 +158,18 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
         textViewModel.setText(Build.MODEL);
 
+        // Here the other user's name is extracted from the interface and presented here.
         firebaseUserDataRetrievalInterface = Config.getFirebaseUserDataRetrievalInterface();
         otherUser = firebaseUserDataRetrievalInterface.getOtherUser();
         callUserEditText.setText(otherUser);
         otherUserName.setText(firebaseUserDataRetrievalInterface.getUserName(otherUser));
 
+        // The CallManager must be instantiated.
         CallManager.getInstance();
         CallManager.setOtherUserId(otherUser);
         CallManager.getInstance().setCurrentActivity(this);
 
+        // Buttons are set.
         startAudioCallButton.setOnClickListener(connectListenerAudioCall);
         startVideoCallButton.setOnClickListener(connectListenerVideoCall);
 
@@ -181,6 +179,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                 createSignInIntent();
             }
         });
+
         logoutButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -204,11 +203,11 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             initiator = true;
 
             Intent intent = new Intent(ConnectActivity.this, RingingActivity.class);
-            // Call Type 1 means it is a video call, 2 would mean an audio call. I hardcoded this as a 1 just to make the call work for now.
+            // Call Type 1 means it is a video call, 2 would mean an audio call.
             intent.putExtra(Keys.CALL_TYPE, callType);
             intent.putExtra(Keys.INITIATOR, initiator);
             intent.putExtra(Keys.MY_USER_ID, myUserIdString);
-            intent.putExtra(Keys.OTHER_USER, otherUser);
+            intent.putExtra(Keys.OTHER_USER, callUserEditText.getText().toString());
             Log.d(TAG, "start call as receiver triggered" );
             startActivity(intent);
         }
@@ -218,17 +217,18 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         @Override
         public void onClick(View view) {
             callType = 2;
+
             CallManager.setOtherUserId(callUserEditText.getText().toString());
             CallManager.getInstance().sendMessageToStartCall(callType);
 
             initiator = true;
 
             Intent intent = new Intent(ConnectActivity.this, RingingActivity.class);
-            // Call Type 1 means it is a video call, 2 would mean an audio call. I hardcoded this as a 1 just to make the call work for now.
+            // Call Type 1 means it is a video call, 2 would mean an audio call.
             intent.putExtra(Keys.CALL_TYPE, callType);
             intent.putExtra(Keys.INITIATOR, initiator);
             intent.putExtra(Keys.MY_USER_ID, myUserIdString);
-            intent.putExtra(Keys.OTHER_USER, otherUser);
+            intent.putExtra(Keys.OTHER_USER, callUserEditText.getText().toString());
             Log.d(TAG, "start call as receiver triggered" );
             startActivity(intent);
         }
@@ -296,18 +296,34 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
     // These permissions are needed for the app to run. Should I tell the user that the app cannot function
     // If these are not granted? This doesn't always work as well. Once the options have been made,
-    // you have to then maunually change them in the app settings. Otherwise they are stuck forever.
+    // you have to then manually change them in the app settings. Otherwise they are stuck forever.
     // I am still not sure how to fix this permanently.
     private void checkPermissions() {
+        // Before version 23, the permissions were asked of the user when the app was first launched.
         if(Build.VERSION.SDK_INT >= 23)
         {
             if(ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_DENIED  ||
                     ContextCompat.checkSelfPermission(this, Manifest.permission.MODIFY_AUDIO_SETTINGS) == PackageManager.PERMISSION_DENIED  ||
-                    ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_DENIED)
-                requestPermissions(new String[]{Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO, Manifest.permission.MODIFY_AUDIO_SETTINGS}, CAMERA_PERMISSION_CODE);
+                    ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_DENIED) {
+                new AlertDialog.Builder(this)
+                        .setTitle(getText(R.string.need_permissions_title))
+                        .setMessage(R.string.need_permissions_body)
+                        .setCancelable(false)
+                        .setNeutralButton(R.string.ok,
+                                new DialogInterface.OnClickListener() {
+                                    @Override
+                                    public void onClick(DialogInterface dialog, int id) {
+                                        dialog.cancel();
+                                        requestPermissions(new String[]{Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO, Manifest.permission.MODIFY_AUDIO_SETTINGS}, CAMERA_PERMISSION_CODE);
+                                    }
+                                })
+                        .create()
+                        .show();
+            }
         }
     }
 
+    // This is what happens when the permissions have been granted or denied and the system checks to see what they are now. The app cannot function without them.
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
@@ -333,6 +349,8 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         }
     }
 
+    // Here the messages from the CallManager are processed. The only message type relevant here is the message to start a call.
+    // This is the case whether this user or the other user initiates the call.
     @Override
     public void messageFromCallManager(Enum<InternalMessageType> internalMessageTypeEnum, Map<String, Object> map) {
         if (internalMessageTypeEnum == InternalMessageType.Start_Call) {

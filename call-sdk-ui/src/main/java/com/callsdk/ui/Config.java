@@ -5,9 +5,20 @@ import com.webrtc.call_sdk_ui.R;
 public class Config {
 
     public static Config instance;
-    public static long TIMEOUT_TIME;
+    public static long RING_TIMEOUT_TIME;
+    public static long CALL_TIMEOUT_TIME;
     public static FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface;
     public static int defaultProfilePlaceholder = R.drawable.icn_100_profile;
+
+    // We can only have one instance of the Config file at any given time.
+    public static Config getInstance() {
+        if (instance == null) {
+            instance = new Config();
+        }
+        return instance;
+    }
+
+    // This is the default user avatar image.
 
     public static int getDefaultProfilePlaceholder() {
         return defaultProfilePlaceholder;
@@ -17,20 +28,26 @@ public class Config {
         Config.defaultProfilePlaceholder = defaultProfilePlaceholder;
     }
 
-    public static Config getInstance() {
-        if (instance == null) {
-            instance = new Config();
-        }
-        return instance;
+    // This is the number of milliseconds a call runs for before it is cancelled.
+
+    public static long getCallTimeoutTime() {
+        return CALL_TIMEOUT_TIME;
     }
 
-    public long getTimeoutTime() {
-        return TIMEOUT_TIME;
+    public static void setCallTimeoutTime(long callTimeoutTime) {
+        CALL_TIMEOUT_TIME = callTimeoutTime;
     }
 
-    public static void setTimeoutTime(long TIMEOUT_TIME) {
-        Config.TIMEOUT_TIME = TIMEOUT_TIME;
+    // This is the number of milliseconds the phone rings for before it is cancelled.
+    public long getRingTimeoutTime() {
+        return RING_TIMEOUT_TIME;
     }
+
+    public static void setRingTimeoutTime(long TIMEOUT_TIME) {
+        Config.RING_TIMEOUT_TIME = TIMEOUT_TIME;
+    }
+
+    // This is the interface that connects it with the client's user database, so that this app can retrieve the user's name and avatar image url.
 
     public static void setFirebaseUserDataRetrievalInterface(FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface) {
         Config.firebaseUserDataRetrievalInterface = firebaseUserDataRetrievalInterface;

@@ -7,6 +7,11 @@ import android.util.Log;
 
 public class DummyFirebaseUserInterfaceClass implements FirebaseUserDataRetrievalInterface {
 
+    // This class is used in place of the actual database of a user who is using the app.
+    // The methods here return a user "Name" for oneself and of the other user as well as the user
+    // UID of the other user for the purposes of testing. Ben, you will have to put your own phones
+    // into here in order to test the app yourself. I haven't added anything for the avatars.
+
     public  static DummyFirebaseUserInterfaceClass instance;
 
     public static DummyFirebaseUserInterfaceClass getInstance() {

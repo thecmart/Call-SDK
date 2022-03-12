@@ -17,9 +17,15 @@ public class MainApplication extends Application {
 
         FirebaseApp.initializeApp(this);
         Fire.stream().initialize(this, new RealtimeService());
+        // Do we need this set to false? Why would we need the messages saved?
         Fire.stream().getConfig().deleteMessagesOnReceipt = false;
+        // Must instantiate the config instance here before we do anything else with it.
         Config.getInstance();
-        Config.setTimeoutTime(12000);
+        // This is the number of milliseconds before a call that rings is cancelled due to the other user not responding.
+        Config.setRingTimeoutTime(120000);
+        // The number of milliseconds a call will go on for before it times out.
+        Config.setCallTimeoutTime(3600000);
+        // Here is the dummy class that is used in place of the actual user registry class that a client would have.
         Config.setFirebaseUserDataRetrievalInterface(DummyFirebaseUserInterfaceClass.getInstance());
         Config.setDefaultProfilePlaceholder(R.drawable.icn_100_profile);
     }

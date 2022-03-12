@@ -8,18 +8,14 @@ public class Keys {
     public static final String OTHER_USER = "OTHER_USER";
     public static final String MY_USER_ID = "MY_USER_ID";
     public static final String INITIATOR = "INITIATOR";
-    public static final String SEND_ICE_CANDIDATE = "send ice candidate";
     public static final String ACCEPT_CALL = "accept call";
     public static final String DECLINE_CALL = "decline call";
     public static final String NO_SIGNALING_TYPE = "message with NO SIGNALING TYPE!";
-    public static final String CALL_REMOTELY_ACCEPTED = "CALL_REMOTELY_ACCEPTED";
     public static final String CALL_DECLINED_REMOTELY = "CALL_DECLINED_REMOTELY";
     public static final String CALL_DECLINED_LOCALLY = "CALL_DECLINED_LOCALLY";
     public static final String CALL_CANCELLED_REMOTELY = "CALL_CANCELLED_REMOTELY";
     public static final String CALL_CANCELLED_LOCALLY = "CALL_CANCELLED_LOCALLY";
     public static final String CALL_CANCELLED = "CALL_CANCELLED";
-    public static final String CALL_ENDED_LOCALLY = "CALL_ENDED_LOCALLY";
-    public static final String CALL_ENDED_REMOTELY = "CALL_ENDED_REMOTELY";
     public static final String CALL_TIMEOUT = "CALL_TIMEOUT";
     public static final String ERROR_MESSAGE = "CALL_TIMEOUT";
     public static final String DISCONNECT_WITH_ERROR = "DISCONNECT_WITH_ERROR";
@@ -37,6 +33,4 @@ public class Keys {
     public static final String OFFER_SDP = "offer SDP";
     public static final String ANSWER_SDP = "answer SDP";
     public static final String ICE = "ice";
-
-    public static final long TIMEOUT_TIME = 120000;
 }

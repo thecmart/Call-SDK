@@ -50,8 +50,6 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
     TextView timeTextView;
     CountUpTimer timer;
 
-    public static final long timeoutTime = 3600000;
-
     // These methods are from the interface.
     public SurfaceViewWrapper getLocalVideoView() {
         return smallSurfaceViewWrapper;
@@ -109,6 +107,8 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
             }
         });
 
+        // The pipRenderer and fullscreenRenderer are the small and large windows for the local and
+        // remote video views, respectively.
         pipRenderer.init(CallManager.getInstance().getRootEglBase().getEglBaseContext(), null);
         pipRenderer.setZOrderMediaOverlay(true);
         pipRenderer.setEnableHardwareScaler(true /* enabled */);
@@ -117,12 +117,16 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         fullscreenRenderer.setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FILL);
         fullscreenRenderer.setEnableHardwareScaler(true /* enabled */);
 
+        // This method allows for the feeds to be switched between the renderers.
         setSwappedFeeds(isSwappedFeeds);
 
+        // The smaller screen can be moved around the larger screen via this onTouchListener.
         pipRenderer.setOnTouchListener(this);
 
+        // Now the command is sent to the CallModel to start the call.
         ((CallActivity) getActivity()).executeCreateCallModel();
 
+        // The name of the other user is displayed on the screen here.
         if (otherUserId != null) {
             FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface = Config.getFirebaseUserDataRetrievalInterface();
             String otherUserName = firebaseUserDataRetrievalInterface.getUserName(otherUserId);
@@ -134,8 +138,9 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         return view;
     }
 
+    // The time the call has gone on for is displayed here.
     private void startTimer() {
-        timer = new CountUpTimer(timeoutTime) {
+        timer = new CountUpTimer(Config.getCallTimeoutTime()) {
             public void onTick(String time) {
                 timeTextView.setText(time);
             }
@@ -149,7 +154,7 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         timer.start();
     }
 
-    // This controls how the small window is moved around the screen
+    // This controls how the small window is moved around the screen.
     @Override
     public boolean onTouch(View view, MotionEvent event) {
 

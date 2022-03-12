@@ -9,10 +9,9 @@ public class CallObject {
 
     public CallObject (Integer callType, Boolean initiator, String otherUserId) {
 
-        // We are not using this yet.
+        // We are not using this object yet.
         this.callType = callType;
         this.initiator = initiator;
         this.otherUserId = otherUserId;
-        // Need to add a call timer staring when it is initialised.
     }
 }

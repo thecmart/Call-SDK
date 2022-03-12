@@ -8,7 +8,6 @@ import android.util.Log;
 import org.webrtc.EglBase;
 import org.webrtc.SessionDescription;
 
-import java.lang.ref.WeakReference;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -19,14 +18,11 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
     private static String otherUserId;
     private SurfaceViewWrapper localVideoView;
     private SurfaceViewWrapper remoteVideoView;
-    // Not sure if I need this here, but I will put it here anyway.
-    private Integer callType;
-    // I don't know if I need to hold these two variables in the Call Manager or not. See line 83.
+    // These two variables are used to receive messages from Firbase. I don't know why they are listed as being unused here.
     private SIPMessageReceiverGateway sipMessageReceiverGateway;
     private WebRTCMessageReceiverGateway webRTCMessageReceiverGateway;
     private SIPMessageSenderGateway sipMessageSenderGateway;
     private WebRTCMessageSenderGateway webRTCMessageSenderGateway;
-    private WeakReference<ConnectActivity> connectActivityWeakReference;
     private WebRTC webRTC;
     private ActivityMessageInterface activityMessageInterface;
 
@@ -45,15 +41,16 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
         setFirebaseSignaling();
     }
 
+    // This method is called by every activity that is launched so that messages from the CallManager can send messages to said activity.
     public void setCurrentActivity(ActivityMessageInterface activityMessageInterface) {
         this.activityMessageInterface = activityMessageInterface;
     }
 
-    // This is triggered from the ConnectActivity.
+    // This is triggered from the CallModel.
     public void initiateCall(String otherUserId, CallDelegate callDelegate, Context context, Boolean initiator, Integer callType) {
         this.otherUserId = otherUserId;
         this.callDelegate = callDelegate;
-        this.callType = callType;
+        // Call type 1 is a video call. Call type 2 is an audio call. For the video call we need to add the views to the createConnection method.
         if (callType == 1) {
             localVideoView = callDelegate.getLocalVideoView();
             remoteVideoView = callDelegate.getRemoteVideoView();
@@ -64,22 +61,18 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
         }
     }
 
+    // This connects the Video and Audio call fragment to the CallManager.
     public void setCallDelegate(CallDelegate callDelegate) {
         this.callDelegate = callDelegate;
     }
 
+    // The actual process of setting up the call is left to the WebRTC class.
     public void createConnection(SurfaceViewWrapper localVideoView, SurfaceViewWrapper remoteVideoView, Context context, Boolean initiator, Integer callType) {
         webRTC.createConnection(localVideoView, remoteVideoView, context, initiator, callType);
     }
 
-    // The Connect Activiy has to talk to the Call Manager in order to start calls.
-    public void setConnectActivityWeakReferece(ConnectActivity connectActivity) {
-        this.connectActivityWeakReference = new WeakReference<> (connectActivity);
-    }
-
     // See my description on the firebase signaling.
     private void setFirebaseSignaling() {
-        // I don't know if I need to hold these two variables in the Call Manager or not.
         this.sipMessageReceiverGateway = new SIPMessageReceiverGateway(this);
         this.webRTCMessageReceiverGateway = new WebRTCMessageReceiverGateway(this);
         this.sipMessageSenderGateway = new SIPMessageSenderGateway();
@@ -95,9 +88,13 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
         return otherUserId;
     }
 
+    // IDK what this is but the views in the VideoCallFragment need it to be initialised.
     public EglBase getRootEglBase() {
         return webRTC.getRootEglBase();
     }
+
+    // SIP Message Receiver Gateway Interface Methods:
+    // These are the messages that are sent from one phone to the other.
 
     // This is triggered from the Connect Activity when the user wants to start a call.
     public void sendMessageToStartCall(Integer callType) {
@@ -124,7 +121,21 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
         sipMessageSenderGateway.cancelRequestForVideoCall();
     }
 
-    // SIP Message Receiver Gateway Interface Methods:
+    public void notifyOtherUserReady() {
+        sipMessageSenderGateway.notifyOtherUserReady();
+    }
+
+    public void hangup() {
+        sipMessageSenderGateway.hangup();
+    }
+
+    public void cancelCall() {
+        sipMessageSenderGateway.cancelCall();
+    }
+
+    // END OF SIP Message Receiver Gateway Interface Methods.
+
+    // Messages to Activity:
 
     @Override
     public void onStartCallMessageReceived(String otherUserId, Integer callType) {
@@ -156,20 +167,6 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
     }
 
     @Override
-    public void onDisconnectWithErrorMessageReceived() {
-        webRTC.remoteHangup();
-        activityMessageInterface.messageFromCallManager(InternalMessageType.Disconnect_With_Remote_Error, null);
-    }
-
-    @Override
-    public void onCancelCallMessageReceived() {
-        if (webRTC != null) {
-            webRTC.remoteHangup();
-        }
-        activityMessageInterface.messageFromCallManager(InternalMessageType.Call_Cancelled, null);
-    }
-
-    @Override
     public void onRequestToSwitchToVideoCallMessageReceived() {
         activityMessageInterface.messageFromCallManager(InternalMessageType.Request_To_Switch_To_Video_Call, null);
     }
@@ -184,24 +181,27 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
         activityMessageInterface.messageFromCallManager(InternalMessageType.Request_To_Video_Call_Cancelled, null);
     }
 
-    // END OF SIP Message Receiver Gateway Interface Methods
+    // END Messages to Activity.
+
+    // Call Ending methods.
+
+    @Override
+    public void onDisconnectWithErrorMessageReceived() {
+        webRTC.remoteHangup();
+        activityMessageInterface.messageFromCallManager(InternalMessageType.Disconnect_With_Remote_Error, null);
+    }
+
+    @Override
+    public void onCancelCallMessageReceived() {
+        if (webRTC != null) {
+            webRTC.remoteHangup();
+        }
+        activityMessageInterface.messageFromCallManager(InternalMessageType.Call_Cancelled, null);
+    }
+
+    // END Call Ending methods.
 
     // WebRTC Message Receiver Gateway Interface Methods
-
-    @Override
-    public void onIceCandidateReceived(HashMap<String, Object> currentIceCandidate) {
-        webRTC.iceCandidateReceived(currentIceCandidate);
-    }
-
-    @Override
-    public void onOfferSDPReceived(String sdp) {
-        webRTC.offerReceived(sdp);
-    }
-
-    @Override
-    public void onAnswerSDPReceived(String sdp) {
-        webRTC.answerReceived(sdp);
-    }
 
     public void sendIceCandidates(Map<String, Object> ice) {
         webRTCMessageSenderGateway.sendIceCandidates(ice);
@@ -213,14 +213,6 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
 
     public void sendAnswerSDP(SessionDescription sdp) {
         webRTCMessageSenderGateway.sendAnswer(sdp);
-    }
-
-    public void notifyOtherUserReady() {
-        sipMessageSenderGateway.notifyOtherUserReady();
-    }
-
-    public void hangup() {
-        sipMessageSenderGateway.hangup();
     }
 
     // END of WebRTC Message Receiver Gateway Interface Methods
@@ -237,8 +229,21 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
         activityMessageInterface.messageFromCallManager(InternalMessageType.Local_Hangup, null);
     }
 
-    public void cancelCall() {
-        sipMessageSenderGateway.cancelCall();
+    // This is a transfer of the ICE candidates from the firebase messaging class to the WebRTC class.
+    @Override
+    public void onIceCandidateReceived(HashMap<String, Object> currentIceCandidate) {
+        webRTC.iceCandidateReceived(currentIceCandidate);
+    }
+
+    // The SDP is the session description protocol. These have to be exchanged before the call can happen.
+    @Override
+    public void onOfferSDPReceived(String sdp) {
+        webRTC.offerReceived(sdp);
+    }
+
+    @Override
+    public void onAnswerSDPReceived(String sdp) {
+        webRTC.answerReceived(sdp);
     }
 
     public void switchCamera() {
@@ -249,7 +254,8 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
         webRTC.toggleAudioMute(enabled);
     }
 
-    public void disconnectWithErrorMessage(String message) {
+    // This method is not currently used but was created in case the other phone has a critical error that forces it to crash.
+    public void disconnectWithOtherPhoneErrorMessage(String message) {
         Log.d("ERROR", message);
         Map<String, Object> map = new HashMap<>();
         map.put(Keys.ERROR_MESSAGE, map);

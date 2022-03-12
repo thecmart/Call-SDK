@@ -7,6 +7,8 @@ public abstract class CountUpTimer extends CountDownTimer {
     private final long duration;
     private int minute = 0;
 
+    // This class is a variant of the countdown timer. It counts up to a designated number of milliseconds and then calls the onFinish() method.
+    // The time is displayed in minutes and seconds.
     protected CountUpTimer(long durationMs) {
         super(durationMs, INTERVAL_MS);
         this.duration = durationMs;
@@ -38,6 +40,5 @@ public abstract class CountUpTimer extends CountDownTimer {
     @Override
     public void onFinish() {
         onTimerFinished();
-        // onTick(duration / 1000);
     }
 }

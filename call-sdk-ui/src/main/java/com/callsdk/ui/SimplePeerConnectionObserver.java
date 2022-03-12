@@ -8,6 +8,7 @@ import org.webrtc.RtpReceiver;
 
 public class SimplePeerConnectionObserver implements PeerConnection.Observer {
 
+    // These methods are triggered whenever there is a change in the peer connection.
     @Override
     public void onSignalingChange(PeerConnection.SignalingState signalingState) {
 
