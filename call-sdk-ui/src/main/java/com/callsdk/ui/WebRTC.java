@@ -95,7 +95,7 @@ public class WebRTC {
 
         // Create peer connection.
         ArrayList<PeerConnection.IceServer> iceServers = new ArrayList<>();
-        iceServers.add(PeerConnection.IceServer.builder("stun:stun.l.google.com:19302").createIceServer());
+        iceServers.add(PeerConnection.IceServer.builder(Config.getStunServer()).createIceServer());
         PeerConnection.Observer pcObserver = new SimplePeerConnectionObserver() {
 
             // When the ICE servers are found by the system, they are then sent to the other user.
@@ -254,6 +254,12 @@ public class WebRTC {
             peerConnection.close();
         }
         // Must remove the active call here once that is set up.
+    }
+
+    public void clear() {
+        if (peerConnection != null) {
+            peerConnection.close();
+        }
     }
 
     public void switchCamera() {

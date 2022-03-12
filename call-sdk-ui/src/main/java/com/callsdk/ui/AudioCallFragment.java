@@ -181,9 +181,10 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
                     ((CallActivity) getActivity()).callType = 1;
                     FragmentManager fm = getActivity().getSupportFragmentManager();
                     FragmentTransaction transaction = fm.beginTransaction();
-                    Fragment videoCallFragment = new com.callsdk.ui.VideoCallFragment();
+                    VideoCallFragment videoCallFragment = new com.callsdk.ui.VideoCallFragment();
                     transaction.replace(R.id.call_variant_fragment, videoCallFragment);
                     ((CallActivity) getActivity()).callFragment = videoCallFragment;
+                    videoCallFragment.setOtherUserId(otherUserId);
                     transaction.commit();
                 }
             });

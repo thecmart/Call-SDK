@@ -15,7 +15,9 @@ public class MainApplication extends Application {
     public void onCreate() {
         super.onCreate();
 
+        // The Firebase app is responsible for the background connection with firebase.
         FirebaseApp.initializeApp(this);
+        // Fire Stream is responsible for the packaging of data and direct communicating with Firebase.
         Fire.stream().initialize(this, new RealtimeService());
         // Do we need this set to false? Why would we need the messages saved?
         Fire.stream().getConfig().deleteMessagesOnReceipt = false;
@@ -27,6 +29,9 @@ public class MainApplication extends Application {
         Config.setCallTimeoutTime(3600000);
         // Here is the dummy class that is used in place of the actual user registry class that a client would have.
         Config.setFirebaseUserDataRetrievalInterface(DummyFirebaseUserInterfaceClass.getInstance());
+        // This is the default avatar image placeholder.
         Config.setDefaultProfilePlaceholder(R.drawable.icn_100_profile);
+        // This is the STUN Server that is used to generate the ICE candidates.
+        Config.setStunServer("stun:stun.l.google.com:19302");
     }
 }

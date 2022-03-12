@@ -28,7 +28,7 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
     public String otherUserId;
     public Boolean initiator;
 
-    // This class holds the fragments of either the Audio or Video call
+    // This class holds the fragments of either the Audio or Video call.
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -124,8 +124,9 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
             callType = 1;
             initiator = true;
             FragmentTransaction transaction = fm.beginTransaction();
-            Fragment videoCallFragment = new com.callsdk.ui.VideoCallFragment();
+            VideoCallFragment videoCallFragment = new com.callsdk.ui.VideoCallFragment();
             transaction.replace(R.id.call_variant_fragment, videoCallFragment);
+            videoCallFragment.setOtherUserId(otherUserId);
             callFragment = videoCallFragment;
             transaction.commit();
         }
