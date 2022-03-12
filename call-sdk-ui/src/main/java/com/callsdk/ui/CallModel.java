@@ -5,6 +5,7 @@ public class CallModel {
     Integer callType;
     String otherUserId;
     Boolean initiator;
+    CallDelegate callDelegate;
 
     public CallModel(Integer callType, String otherUserId, Boolean initiator, CallActivity callActivity) {
 
@@ -16,7 +17,12 @@ public class CallModel {
 
         // Here the fragment that contains the current call is connected to the CallManager as a delegate.
         CallManager callManager = CallManager.getInstance();
-        CallDelegate callDelegate = (CallDelegate) callActivity.callFragment;
+        if (callType == 1) {
+            callDelegate = (CallDelegate) callActivity.callFragment;
+        }
+        else {
+            callDelegate = null;
+        }
 
         // From the here the call is triggered.
         callManager.initiateCall(otherUserId, callDelegate, callActivity, initiator, callType);

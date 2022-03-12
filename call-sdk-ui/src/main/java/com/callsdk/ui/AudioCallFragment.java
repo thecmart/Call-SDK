@@ -18,7 +18,7 @@ import androidx.fragment.app.FragmentTransaction;
 import com.bumptech.glide.Glide;
 import com.webrtc.call_sdk_ui.R;
 
-public class AudioCallFragment extends Fragment implements CallDelegate {
+public class AudioCallFragment extends Fragment {
 
     TextView requestVideoCallText;
     LinearLayout outgoingRequestVideoCallView;
@@ -205,17 +205,6 @@ public class AudioCallFragment extends Fragment implements CallDelegate {
             incomingRequestVideoCallView.setVisibility(View.GONE);
             Toast.makeText(getContext(), getString(R.string.request_cancelled_message), Toast.LENGTH_LONG).show();
         }
-    }
-
-    // These two surface view wrappers are needed here because the VideoCallFragment needs them and this Fragment is using the same interface.
-    @Override
-    public SurfaceViewWrapper getLocalVideoView() {
-        return null;
-    }
-
-    @Override
-    public SurfaceViewWrapper getRemoteVideoView() {
-        return null;
     }
 
     public void setOtherUserId(String otherUserId) {

@@ -52,7 +52,7 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
         this.otherUserId = otherUserId;
         this.callDelegate = callDelegate;
         // Call type 1 is a video call. Call type 2 is an audio call. For the video call we need to add the views to the createConnection method.
-        if (callType == 1) {
+        if (callType == 1 && callDelegate != null) {
             localVideoView = callDelegate.getLocalVideoView();
             remoteVideoView = callDelegate.getRemoteVideoView();
             createConnection(localVideoView, remoteVideoView, context, initiator, callType);
