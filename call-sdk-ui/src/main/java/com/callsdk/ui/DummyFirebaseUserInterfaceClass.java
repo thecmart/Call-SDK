@@ -24,6 +24,8 @@ public class DummyFirebaseUserInterfaceClass implements FirebaseUserDataRetrieva
     @Override
     public String getUserName(String firebaseUserId) {
 
+        // Ben, you need to add your phones and your usernames here and below where it says getOtherUser()
+        // so that you can test the app on both of your phones.
         if (firebaseUserId.equals("qsXTzHJuu5duWFlsmvapTpTHJty1")) {
             return "The CMART 1";
         }
