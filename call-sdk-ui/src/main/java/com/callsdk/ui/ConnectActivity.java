@@ -30,12 +30,12 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.messaging.FirebaseMessaging;
 import com.webrtc.call_sdk_ui.R;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-
 
 
 public class ConnectActivity extends AppCompatActivity implements ActivityMessageInterface {
@@ -47,10 +47,12 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     private TextView textViewModel;
     private TextView myUserId;
     private TextView myUserName;
+    private TextView tokenTextView;
     private String otherUser;
     private String myUserIdString;
     private EditText callUserEditText;
     private Integer callType = 1;
+    private String tokenString;
     private FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface;
 
     // This is the integer to check for permissions.
@@ -115,6 +117,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         textViewModel = findViewById(R.id.model);
         myUserId = findViewById(R.id.your_user_id);
         myUserName = findViewById(R.id.your_user_name);
+        tokenTextView = findViewById(R.id.token);
         Button setIdButton = findViewById(R.id.loginButton);
         Button logoutButton = findViewById(R.id.logoutButton);
         Button startVideoCallButton = findViewById(R.id.start_video_call);
@@ -127,6 +130,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         if (hangup != null) {
             if (hangup.equals(Keys.REMOTE_HANGUP))
                 Toast.makeText(this, getString(R.string.call_remotely_ended), Toast.LENGTH_LONG).show();
+
             else if (hangup.equals(Keys.LOCAL_HANGUP)) {
                 Toast.makeText(this, getString(R.string.call_locally_ended), Toast.LENGTH_LONG).show();
             }
@@ -188,6 +192,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         });
 
         checkPermissions();
+
     }
 
     // The otherUserId is derived from the actual edit text, so that you can manually enter who you
@@ -264,6 +269,17 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             myUserId.setText(myUserIdString);
             myUserName.setText(firebaseUserDataRetrievalInterface.getUserName(user.getUid()));
 
+            final String[] token = new String[1];
+            FirebaseMessaging.getInstance().getToken().addOnCompleteListener(task -> {
+                if (!task.isSuccessful()) {
+                    Log.w(TAG, "Fetching FCM registration token failed");
+                }
+                token[0] = task.getResult();
+            });
+
+            tokenString = FirebaseMessaging.getInstance().getToken().getResult();
+            //tokenString = token[0];
+            tokenTextView.setText(tokenString);
         }
         else {
             myUserIdString = "No User";

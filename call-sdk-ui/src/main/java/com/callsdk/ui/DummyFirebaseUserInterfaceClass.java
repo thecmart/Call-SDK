@@ -12,7 +12,7 @@ public class DummyFirebaseUserInterfaceClass implements FirebaseUserDataRetrieva
     // UID of the other user for the purposes of testing. Ben, you will have to put your own phones
     // into here in order to test the app yourself. I haven't added anything for the avatars.
 
-    public  static DummyFirebaseUserInterfaceClass instance;
+    public static DummyFirebaseUserInterfaceClass instance;
 
     public static DummyFirebaseUserInterfaceClass getInstance() {
         if (instance == null) {

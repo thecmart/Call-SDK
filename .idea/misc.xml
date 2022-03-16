@@ -10,6 +10,8 @@
       <map>
         <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-ui/src/main/res/drawable-v24/baseline_cameraswitch_black_36dp.xml" value="0.3769230769230769" />
         <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-ui/src/main/res/drawable/baseline_mic_off_black_36dp.xml" value="0.2225" />
+        <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-ui/src/main/res/drawable/rectangular_rounded_background.xml" value="0.3675" />
+        <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-ui/src/main/res/drawable/rectangular_rounded_background_red.xml" value="0.317" />
         <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-ui/src/main/res/layout/activity_connect.xml" value="0.3333333333333333" />
         <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-ui/src/main/res/layout/activity_ringing.xml" value="0.32608695652173914" />
         <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-ui/src/main/res/layout/audio_call_screen.xml" value="0.328804347826087" />

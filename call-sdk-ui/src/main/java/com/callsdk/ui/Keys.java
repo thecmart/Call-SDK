@@ -33,4 +33,9 @@ public class Keys {
     public static final String OFFER_SDP = "offer SDP";
     public static final String ANSWER_SDP = "answer SDP";
     public static final String ICE = "ice";
+
+    public static final String FCM_DATA_KEY = "FCM_DATA_KEY";
+    public static final String CALL_RESPONSE_ACTION_KEY = "CALL_RESPONSE_ACTION_KEY";
+    public static final String CALL_CANCEL_ACTION = "CALL_CANCEL_ACTION";
+    public static final String CALL_RECEIVE_ACTION = "CALL_RECEIVE_ACTION";
 }

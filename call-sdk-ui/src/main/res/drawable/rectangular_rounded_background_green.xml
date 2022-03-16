@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!--The width and color of the border-->
+    <stroke
+        android:width="4dp"
+        android:color="#000000" />
+
+    <solid
+        android:color="#FFFFFF"
+        />
+
+    <!--The desired corner radius. reduce it to keep it less rounded-->
+    <corners android:radius="20dp" />
+
+    <!--Fill Color of the Button-->
+    <gradient android:angle="-90"
+        android:startColor="#77FF00"
+        android:endColor="#22B630"  />
+
+    <!--Padding-->
+    <padding
+        android:left="20dp"
+        android:top="10dp"
+        android:right="20dp"
+        android:bottom="10dp">
+    </padding>
+
+</shape>
