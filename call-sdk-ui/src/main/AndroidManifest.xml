@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.webrtc.call_sdk_ui" >
+    package="com.webrtc.call_sdk_ui">
 
     <uses-permission android:name="android.permission.BLUETOOTH" />
-
     <uses-permission android:name="android.permission.BROADCAST_CLOSE_SYSTEM_DIALOGS" />
 
-    <application></application>
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+<!--    <application>
+        <service
+            android:name="com.callsdk.ui.PusherReceiver"
+            android:enabled="true"
+            android:exported="true"></service>
+    </application>-->
 
 </manifest>

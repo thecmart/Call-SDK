@@ -9,118 +9,149 @@
     android:weightSum="1"
     android:layout_centerHorizontal="true">
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="#FFFFFF"
-        android:orientation="vertical">
+        android:layout_height="match_parent">
 
-        <TextView
-            android:id="@+id/user_to_be_called_label"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="User To Be Called:" />
+            android:orientation="vertical" >
 
-        <EditText
-            android:id="@+id/user_to_be_called"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:imeOptions="actionDone"
-            android:inputType="text"
-            android:maxLines="1"
-            android:minHeight="48dp"
-            tools:ignore="SpeakableTextPresentCheck" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#FFFFFF"
+                android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/name_of_other_user_label"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Name of user to be called:" />
+                <TextView
+                    android:id="@+id/user_to_be_called_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="User To Be Called:" />
 
-        <TextView
-            android:id="@+id/other_user_name"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ems="10"
-            android:inputType="text"
-            android:minHeight="48dp"
-            android:text="Other User Name" />
+                <EditText
+                    android:id="@+id/user_to_be_called"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:imeOptions="actionDone"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:minHeight="48dp"
+                    tools:ignore="SpeakableTextPresentCheck" />
 
-        <TextView
-            android:id="@+id/your_id_label"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Your Id" />
+                <TextView
+                    android:id="@+id/name_of_other_user_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Name of user to be called:" />
 
-        <TextView
-            android:id="@+id/your_user_id"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ems="10"
-            android:inputType="text"
-            android:minHeight="48dp"
-            android:text="This User ID" />
+                <TextView
+                    android:id="@+id/other_user_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ems="10"
+                    android:inputType="text"
+                    android:minHeight="48dp"
+                    android:text="Other User Name" />
 
-        <TextView
-            android:id="@+id/your_name_label"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Your Name" />
+                <TextView
+                    android:id="@+id/your_id_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Your Id" />
 
-        <TextView
-            android:id="@+id/your_user_name"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ems="10"
-            android:inputType="text"
-            android:minHeight="48dp"
-            android:text="This User Name" />
+                <TextView
+                    android:id="@+id/your_user_id"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ems="10"
+                    android:inputType="text"
+                    android:minHeight="48dp"
+                    android:text="This User ID" />
 
-        <Button
-            android:id="@+id/loginButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Log In" />
+                <TextView
+                    android:id="@+id/your_name_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Your Name" />
 
-        <Button
-            android:id="@+id/logoutButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Log Out" />
+                <TextView
+                    android:id="@+id/your_user_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ems="10"
+                    android:inputType="text"
+                    android:minHeight="48dp"
+                    android:text="This User Name" />
 
-        <TextView
-            android:id="@+id/your_phone_model_label"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Your Phone Model" />
+                <Button
+                    android:id="@+id/loginButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Log In" />
 
-        <TextView
-            android:id="@+id/model"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:text="Model" />
+                <Button
+                    android:id="@+id/logoutButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Log Out" />
 
-        <Button
-            android:id="@+id/start_video_call"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Video Call" />
+                <TextView
+                    android:id="@+id/your_phone_model_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Your Phone Model" />
 
-        <Button
-            android:id="@+id/start_audio_call"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Audio Call" />
+                <TextView
+                    android:id="@+id/model"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="Model" />
 
-        <TextView
-            android:id="@+id/token"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:text="Model" />
+                <Button
+                    android:id="@+id/start_video_call"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Video Call" />
 
-    </LinearLayout>
+                <Button
+                    android:id="@+id/start_audio_call"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Audio Call" />
+
+                <EditText
+                    android:id="@+id/titleId"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Title"
+                    android:text="" />
+
+                <EditText
+                    android:id="@+id/messageId"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Message"
+                    android:text="" />
+
+                <EditText
+                    android:id="@+id/tokenId"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Token"
+                    android:text="" />
+
+                <Button
+                    android:id="@+id/send_push_notification"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Send Push Notification" />
+
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
 
     <FrameLayout
         android:layout_width="match_parent"

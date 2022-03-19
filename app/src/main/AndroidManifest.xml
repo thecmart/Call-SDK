@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     package="com.webRTC.webrtc_new">
 
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
@@ -35,10 +36,20 @@
             android:label="@string/app_name">
         </activity>
 
-        <service android:name="com.callsdk.ui.HeadsUpNotificationService"
+<!--        <service android:name="com.callsdk.ui.HeadsUpNotificationService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+            </intent-filter>
+        </service>-->
+
+        <service
+            android:name="com.callsdk.ui.FirebaseMessagingService"
+            android:permission="TODO"
+            android:exported="true"
+            tools:ignore="ExportedService">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
 

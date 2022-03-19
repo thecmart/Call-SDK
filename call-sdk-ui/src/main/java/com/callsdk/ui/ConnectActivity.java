@@ -30,12 +30,15 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.installations.FirebaseInstallations;
+import com.google.firebase.installations.InstallationTokenResult;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.webrtc.call_sdk_ui.R;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 
 public class ConnectActivity extends AppCompatActivity implements ActivityMessageInterface {
@@ -47,12 +50,13 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     private TextView textViewModel;
     private TextView myUserId;
     private TextView myUserName;
-    private TextView tokenTextView;
     private String otherUser;
     private String myUserIdString;
     private EditText callUserEditText;
     private Integer callType = 1;
-    private String tokenString;
+    private EditText title;
+    private EditText message;
+    private EditText token;
     private FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface;
 
     // This is the integer to check for permissions.
@@ -117,12 +121,42 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         textViewModel = findViewById(R.id.model);
         myUserId = findViewById(R.id.your_user_id);
         myUserName = findViewById(R.id.your_user_name);
-        tokenTextView = findViewById(R.id.token);
         Button setIdButton = findViewById(R.id.loginButton);
         Button logoutButton = findViewById(R.id.logoutButton);
         Button startVideoCallButton = findViewById(R.id.start_video_call);
         Button startAudioCallButton = findViewById(R.id.start_audio_call);
+        title = findViewById(R.id.titleId);
+        message = findViewById(R.id.messageId);
+        token = findViewById(R.id.tokenId);
 
+        FirebaseMessaging.getInstance().subscribeToTopic("all");
+
+
+        FirebaseInstallations.getInstance().getToken(true).addOnCompleteListener(new OnCompleteListener<InstallationTokenResult>() {
+            @Override
+            public void onComplete(@NonNull Task<InstallationTokenResult> task) {
+                if (task.isSuccessful()) {
+                    String userToken = Objects.requireNonNull(task.getResult()).getToken();
+                    token.setText(userToken);
+                    Log.d("GOT TOKEN", "Token: " + userToken);
+                }
+            }
+        });
+
+        findViewById(R.id.send_push_notification).setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(View view) {
+                if (!title.getText().toString().isEmpty() && !message.getText().toString().isEmpty() && !token.getText().toString().isEmpty()) {
+                    FcmNotificationsSender fcmNotificationsSender = new FcmNotificationsSender(token.getText().toString(), title.getText().toString(),
+                            message.getText().toString(), getApplicationContext(), ConnectActivity.this);
+                    fcmNotificationsSender.SendNotifications();
+                }
+                else {
+                    Toast.makeText(ConnectActivity.this,"Write text in all 3 boxes", Toast.LENGTH_LONG).show();
+                }
+            }
+        });
         mAuth = FirebaseAuth.getInstance();
 
         // This code is run if you are in a call and you or the other user hangs up.
@@ -268,22 +302,6 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             myUserIdString = user.getUid();
             myUserId.setText(myUserIdString);
             myUserName.setText(firebaseUserDataRetrievalInterface.getUserName(user.getUid()));
-
-            final String[] token = new String[1];
-            FirebaseMessaging.getInstance().getToken().addOnCompleteListener(task -> {
-                if (!task.isSuccessful()) {
-                    Log.w(TAG, "Fetching FCM registration token failed");
-                }
-                token[0] = task.getResult();
-            });
-
-            tokenString = FirebaseMessaging.getInstance().getToken().getResult();
-            //tokenString = token[0];
-            tokenTextView.setText(tokenString);
-        }
-        else {
-            myUserIdString = "No User";
-            Toast.makeText(this, "Warning, your user ID is null!", Toast.LENGTH_LONG).show();
         }
     }
 
