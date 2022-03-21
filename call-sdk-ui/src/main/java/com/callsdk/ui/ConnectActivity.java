@@ -131,7 +131,6 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
         FirebaseMessaging.getInstance().subscribeToTopic("all");
 
-
         FirebaseInstallations.getInstance().getToken(true).addOnCompleteListener(new OnCompleteListener<InstallationTokenResult>() {
             @Override
             public void onComplete(@NonNull Task<InstallationTokenResult> task) {
