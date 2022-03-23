@@ -30,15 +30,12 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.installations.FirebaseInstallations;
-import com.google.firebase.installations.InstallationTokenResult;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.webrtc.call_sdk_ui.R;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 
 public class ConnectActivity extends AppCompatActivity implements ActivityMessageInterface {
@@ -129,9 +126,28 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         message = findViewById(R.id.messageId);
         token = findViewById(R.id.tokenId);
 
-        FirebaseMessaging.getInstance().subscribeToTopic("all");
 
-        FirebaseInstallations.getInstance().getToken(true).addOnCompleteListener(new OnCompleteListener<InstallationTokenResult>() {
+
+        FirebaseMessaging.getInstance().subscribeToTopic("all");
+        FirebaseMessaging.getInstance().getToken().addOnCompleteListener(new OnCompleteListener<String>() {
+            @Override
+            public void onComplete(@NonNull Task<String> task) {
+                if (!task.isSuccessful()) {
+                    Log.w(TAG, "Fetching FCM registration token failed", task.getException());
+                    return;
+                }
+
+                // Get new FCM registration token
+                String token = task.getResult();
+
+                // Log and toast
+                String msg = "TOKEN: " + token;
+                Log.d(TAG, msg);
+                Toast.makeText(ConnectActivity.this, msg, Toast.LENGTH_SHORT).show();
+            }
+        });
+
+/*        FirebaseInstallations.getInstance().getToken(true).addOnCompleteListener(new OnCompleteListener<InstallationTokenResult>() {
             @Override
             public void onComplete(@NonNull Task<InstallationTokenResult> task) {
                 if (task.isSuccessful()) {
@@ -140,7 +156,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                     Log.d("GOT TOKEN", "Token: " + userToken);
                 }
             }
-        });
+        });*/
 
         findViewById(R.id.send_push_notification).setOnClickListener(new View.OnClickListener() {
 
