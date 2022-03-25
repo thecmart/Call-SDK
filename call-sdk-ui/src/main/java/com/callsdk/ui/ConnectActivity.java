@@ -30,12 +30,20 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.webrtc.call_sdk_ui.R;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 
 public class ConnectActivity extends AppCompatActivity implements ActivityMessageInterface {
@@ -53,8 +61,9 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     private Integer callType = 1;
     private EditText title;
     private EditText message;
-    private EditText token;
+    private EditText userId;
     private FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface;
+    private APIService apiService;
 
     // This is the integer to check for permissions.
     private int CAMERA_PERMISSION_CODE = 0;
@@ -124,54 +133,32 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         Button startAudioCallButton = findViewById(R.id.start_audio_call);
         title = findViewById(R.id.titleId);
         message = findViewById(R.id.messageId);
-        token = findViewById(R.id.tokenId);
+        userId = findViewById(R.id.userId);
+        Button sendPushNotification = findViewById(R.id.send_push_notification);
 
+        apiService = Client.getClient("https://fcm.googleapis.com/").create(APIService.class);
 
-
-        FirebaseMessaging.getInstance().subscribeToTopic("all");
-        FirebaseMessaging.getInstance().getToken().addOnCompleteListener(new OnCompleteListener<String>() {
-            @Override
-            public void onComplete(@NonNull Task<String> task) {
-                if (!task.isSuccessful()) {
-                    Log.w(TAG, "Fetching FCM registration token failed", task.getException());
-                    return;
-                }
-
-                // Get new FCM registration token
-                String token = task.getResult();
-
-                // Log and toast
-                String msg = "TOKEN: " + token;
-                Log.d(TAG, msg);
-                Toast.makeText(ConnectActivity.this, msg, Toast.LENGTH_SHORT).show();
-            }
-        });
-
-/*        FirebaseInstallations.getInstance().getToken(true).addOnCompleteListener(new OnCompleteListener<InstallationTokenResult>() {
-            @Override
-            public void onComplete(@NonNull Task<InstallationTokenResult> task) {
-                if (task.isSuccessful()) {
-                    String userToken = Objects.requireNonNull(task.getResult()).getToken();
-                    token.setText(userToken);
-                    Log.d("GOT TOKEN", "Token: " + userToken);
-                }
-            }
-        });*/
-
-        findViewById(R.id.send_push_notification).setOnClickListener(new View.OnClickListener() {
+        // https://fcm.googleapis.com/
+        // https://fcm.googleapis.com/fcm/send/
+        sendPushNotification.setOnClickListener(new View.OnClickListener() {
 
             @Override
             public void onClick(View view) {
-                if (!title.getText().toString().isEmpty() && !message.getText().toString().isEmpty() && !token.getText().toString().isEmpty()) {
-                    FcmNotificationsSender fcmNotificationsSender = new FcmNotificationsSender(token.getText().toString(), title.getText().toString(),
-                            message.getText().toString(), getApplicationContext(), ConnectActivity.this);
-                    fcmNotificationsSender.SendNotifications();
-                }
-                else {
-                    Toast.makeText(ConnectActivity.this,"Write text in all 3 boxes", Toast.LENGTH_LONG).show();
-                }
+                FirebaseDatabase.getInstance().getReference().child("Tokens").child(userId.getText().toString().trim()).child("token").addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                        String usertoken = dataSnapshot.getValue(String.class);
+                        sendNotifications(usertoken, title.getText().toString().trim(), message.getText().toString().trim());
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError databaseError) {
+
+                    }
+                });
             }
         });
+
         mAuth = FirebaseAuth.getInstance();
 
         // This code is run if you are in a call and you or the other user hangs up.
@@ -217,6 +204,9 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         callUserEditText.setText(otherUser);
         otherUserName.setText(firebaseUserDataRetrievalInterface.getUserName(otherUser));
 
+        // This is a test to send the push notification.
+        userId.setText(otherUser);
+
         // The CallManager must be instantiated.
         CallManager.getInstance();
         CallManager.setOtherUserId(otherUser);
@@ -241,7 +231,49 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         });
 
         checkPermissions();
+    }
 
+    private void updateToken () {
+        FirebaseMessaging.getInstance().getToken().addOnCompleteListener(new OnCompleteListener<String>() {
+            @Override
+            public void onComplete(@NonNull Task<String> task) {
+                if (!task.isSuccessful()) {
+                    Log.w(Keys.TAG, "Fetching FCM registration token failed", task.getException());
+                    return;
+                }
+
+                // Get new FCM registration token.
+                String token = task.getResult();
+                Token tokenObject = new Token(token);
+                // NEED TO REWRITE THIS AT SOME POINT!!!
+                FirebaseMessageSender firebaseMessageSender = new FirebaseMessageSender();
+                firebaseMessageSender.setTokenOnFirebase(tokenObject);
+
+                // Log and toast
+                String msg = "TOKEN: " + token;
+                Log.d(Keys.TAG, msg);
+            }
+        });
+    }
+
+    public void sendNotifications(String usertoken, String title, String message) {
+        Data data = new Data(title, message);
+        NotificationSender sender = new NotificationSender(data, usertoken);
+        apiService.sendNotifcation(sender).enqueue(new Callback<MyResponse>() {
+            @Override
+            public void onResponse(Call<MyResponse> call, Response<MyResponse> response) {
+                if (response.code() == 200) {
+                    if (response.body().success != 1) {
+                        Toast.makeText(ConnectActivity.this, "Failed ", Toast.LENGTH_LONG);
+                    }
+                }
+            }
+
+            @Override
+            public void onFailure(Call<MyResponse> call, Throwable t) {
+                String string = t.toString();
+            }
+        });
     }
 
     // The otherUserId is derived from the actual edit text, so that you can manually enter who you
@@ -317,6 +349,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             myUserIdString = user.getUid();
             myUserId.setText(myUserIdString);
             myUserName.setText(firebaseUserDataRetrievalInterface.getUserName(user.getUid()));
+            updateToken();
         }
     }
 

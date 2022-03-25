@@ -4,6 +4,9 @@ import static com.callsdk.ui.VideoCallFragment.TAG;
 
 import android.util.Log;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.FirebaseDatabase;
+
 import java.util.Map;
 
 import firestream.chat.message.Body;
@@ -43,6 +46,15 @@ public class FirebaseMessageSender {
         }
         else {
             Log.d(TAG, "Failed to send " + messageType + " message to other user. No error message given" );
+        }
+    }
+
+    public void setTokenOnFirebase(Token token) {
+        if (FirebaseAuth.getInstance().getCurrentUser().getUid() != null) {
+            FirebaseDatabase.getInstance().getReference("Tokens").child(FirebaseAuth.getInstance().getCurrentUser().getUid()).setValue(token);
+        }
+        else {
+            Log.d(TAG, "setTokenOnFirebase: FAILED because Uid is null");
         }
     }
 }
