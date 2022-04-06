@@ -58,7 +58,7 @@
         </activity>
 
         <service
-            android:name="com.callsdk.ui.MyFireBaseMessagingService"
+            android:name="com.callsdk.ui.SendNotificationPack.MyFireBaseMessagingService"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
@@ -66,7 +66,7 @@
             </intent-filter>
         </service>
         <service
-            android:name="com.callsdk.ui.MyFirebaseIdService"
+            android:name="com.callsdk.ui.SendNotificationPack.MyFirebaseIdService"
             android:enabled="true"
             android:exported="true">
             <intent-filter>

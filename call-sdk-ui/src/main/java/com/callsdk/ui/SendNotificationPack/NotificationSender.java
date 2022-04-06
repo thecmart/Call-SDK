@@ -1,4 +1,6 @@
-package com.callsdk.ui;
+package com.callsdk.ui.SendNotificationPack;
+
+import com.callsdk.ui.SendNotificationPack.Data;
 
 public class NotificationSender {
     public Data data;
