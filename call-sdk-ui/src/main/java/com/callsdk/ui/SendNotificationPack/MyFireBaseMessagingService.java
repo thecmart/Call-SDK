@@ -6,6 +6,8 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.media.AudioAttributes;
+import android.media.AudioManager;
 import android.media.Ringtone;
 import android.media.RingtoneManager;
 import android.net.Uri;
@@ -15,22 +17,27 @@ import android.os.Vibrator;
 import androidx.core.app.NotificationCompat;
 
 import com.callsdk.ui.ConnectActivity;
+import com.callsdk.ui.HeadsUpNotificationActionReceiver;
+import com.callsdk.ui.Keys;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 import com.webrtc.call_sdk_ui.R;
+
+import java.util.Objects;
 
 public class MyFireBaseMessagingService extends FirebaseMessagingService {
 
 
     NotificationManager mNotificationManager;
-
+    private String CHANNEL_ID = "VoipChannel";
+    private String CHANNEL_NAME = "Voip Channel";
 
     @Override
     public void onMessageReceived(RemoteMessage remoteMessage) {
         super.onMessageReceived(remoteMessage);
 
 
-// playing audio and vibration when user se reques
+        // Playing audio upon notification
         Uri notification = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
         Ringtone r = RingtoneManager.getRingtone(getApplicationContext(), notification);
         r.play();
@@ -38,24 +45,25 @@ public class MyFireBaseMessagingService extends FirebaseMessagingService {
             r.setLooping(false);
         }
 
-        // vibration
+        // Vibration
         Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
         long[] pattern = {100, 300, 300, 300};
         v.vibrate(pattern, -1);
 
         // int resourceImage = getResources().getIdentifier(remoteMessage.getNotification().getIcon(), "drawable", getPackageName());
-        int resourceImage = R.drawable.icon;
+        // int resourceImage = R.drawable.icon;
 
-        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "CHANNEL_ID");
+/*        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "CHANNEL_ID");
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
 //            builder.setSmallIcon(R.drawable.icontrans);
             builder.setSmallIcon(resourceImage);
         } else {
 //            builder.setSmallIcon(R.drawable.icon_kritikar);
             builder.setSmallIcon(resourceImage);
-        }
+        }*/
 
-        Intent resultIntent = new Intent(this, ConnectActivity.class);
+
+/*        Intent resultIntent = new Intent(this, ConnectActivity.class);
         PendingIntent pendingIntent = PendingIntent.getActivity(this, 1, resultIntent, PendingIntent.FLAG_UPDATE_CURRENT);
 
         builder.setContentTitle(remoteMessage.getData().get("Title"));
@@ -63,15 +71,70 @@ public class MyFireBaseMessagingService extends FirebaseMessagingService {
         builder.setContentIntent(pendingIntent);
         builder.setStyle(new NotificationCompat.BigTextStyle().bigText(remoteMessage.getData().get("Message")));
         builder.setAutoCancel(true);
-        builder.setPriority(Notification.PRIORITY_MAX);
+        builder.setPriority(Notification.PRIORITY_MAX);*/
+
+        Intent resultIntent = new Intent(this, ConnectActivity.class);
+        PendingIntent pendingIntent = PendingIntent.getActivity(this, 1, resultIntent, PendingIntent.FLAG_UPDATE_CURRENT);
 
         mNotificationManager =
                 (NotificationManager) getApplicationContext().getSystemService(Context.NOTIFICATION_SERVICE);
 
+        try {
+            Intent receiveCallAction = new Intent(this, HeadsUpNotificationActionReceiver.class);
+            receiveCallAction.putExtra(Keys.CALL_RESPONSE_ACTION_KEY, Keys.CALL_RECEIVE_ACTION);
+            receiveCallAction.putExtra(Keys.OTHER_USER, remoteMessage.getData().get("userUid"));
+            receiveCallAction.putExtra(Keys.OTHER_USER_NAME, remoteMessage.getData().get("userName"));
+            receiveCallAction.putExtra(Keys.CALL_TYPE, remoteMessage.getData().get("callType"));
+            receiveCallAction.setAction("RECEIVE_CALL");
 
+            Intent cancelCallAction = new Intent(this, HeadsUpNotificationActionReceiver.class);
+            cancelCallAction.putExtra(Keys.CALL_RESPONSE_ACTION_KEY, Keys.CALL_CANCEL_ACTION);
+            cancelCallAction.putExtra(Keys.OTHER_USER, remoteMessage.getData().get("userUid"));
+            cancelCallAction.putExtra(Keys.OTHER_USER_NAME, remoteMessage.getData().get("userName"));
+            cancelCallAction.putExtra(Keys.CALL_TYPE, remoteMessage.getData().get("callType"));
+            cancelCallAction.setAction("CANCEL_CALL");
 
+            PendingIntent receiveCallPendingIntent = PendingIntent.getBroadcast(this, 1200, receiveCallAction, PendingIntent.FLAG_UPDATE_CURRENT);
+            PendingIntent cancelCallPendingIntent = PendingIntent.getBroadcast(this, 1201, cancelCallAction, PendingIntent.FLAG_UPDATE_CURRENT);
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+            createChannel();
+            NotificationCompat.Builder notificationBuilder = null;
+            String contentTitle = null;
+            if (remoteMessage.getData() != null) {
+                String callType = remoteMessage.getData().get("callType");
+                if (callType != null) {
+                    if (callType.equals("1")) {
+                        contentTitle = "Incoming Video Call";
+                    }
+                    else {
+                        contentTitle = "Incoming Voice Call";
+                    }
+                }
+
+                notificationBuilder = new NotificationCompat.Builder(this, CHANNEL_ID)
+                        .setContentText("Alpha")
+                        // .setContentText(remoteMessage.getData().get("userName"))
+                        .setContentTitle(contentTitle)
+                        .setSmallIcon(R.drawable.rectangular_rounded_background_green)
+                        .setPriority(NotificationCompat.PRIORITY_HIGH)
+                        .setCategory(NotificationCompat.CATEGORY_CALL)
+                        .addAction(R.drawable.rectangular_rounded_background_green, "Receive Call", receiveCallPendingIntent)
+                        .addAction(R.drawable.rectangular_rounded_background_red, "Cancel Call", cancelCallPendingIntent)
+                        .setAutoCancel(true)
+                        // .setSound(Uri.parse("android.resource://" + this.getPackageName() + "/" + R.raw.voip_ringtone))
+                        .setFullScreenIntent(pendingIntent, true);
+            }
+
+            Notification incomingCallNotification = null;
+            if (notificationBuilder != null) {
+                incomingCallNotification = notificationBuilder.build();
+            }
+            startForeground(120, incomingCallNotification);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+/*        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
         {
             String channelId = "Your_channel_id";
             NotificationChannel channel = new NotificationChannel(
@@ -85,12 +148,26 @@ public class MyFireBaseMessagingService extends FirebaseMessagingService {
 
 
 // notificationId is a unique int for each notification that you must define
-        mNotificationManager.notify(100, builder.build());
+        mNotificationManager.notify(100, builder.build());*/
 
 
     }
-}
 
+    /*
+Create notification channel if OS version is greater than or equal to Oreo
+*/
+    public void createChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel channel = new NotificationChannel(CHANNEL_ID, CHANNEL_NAME, NotificationManager.IMPORTANCE_HIGH);
+            channel.setDescription("Call Notifications");
+            // channel.setSound(Uri.parse("android.resource://" + this.getPackageName() + "/" + R.raw.voip_ringtone),
+            new AudioAttributes.Builder().setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .setLegacyStreamType(AudioManager.STREAM_RING)
+                    .setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION).build();
+            Objects.requireNonNull(this.getSystemService(NotificationManager.class)).createNotificationChannel(channel);
+        }
+    }
+}
 
 /*    String title,message;
     @Override

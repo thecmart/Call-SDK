@@ -6,6 +6,7 @@ public class Keys {
     public static final String TAG = "CallRTCClient";
     public static final String MESSAGE_RECEIVED_TAG = "MESSAGE RECEIVED:";
     public static final String OTHER_USER = "OTHER_USER";
+    public static final String OTHER_USER_NAME = "OTHER_USER_NAME";
     public static final String MY_USER_ID = "MY_USER_ID";
     public static final String INITIATOR = "INITIATOR";
     public static final String ACCEPT_CALL = "accept call";

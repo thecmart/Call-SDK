@@ -2,30 +2,41 @@ package com.callsdk.ui.SendNotificationPack;
 
 public class Data {
 
-    private String Title;
-    private String Message;
+    private String userName;
+    private String userUid;
+    private String callType;
 
-    public Data(String title, String message) {
-        Title = title;
-        Message = message;
+    public Data(String userName, String userUid, String callType) {
+
+        this.userName = userName;
+        this.userUid = userUid;
+        this.callType = callType;
     }
 
     public Data() {
     }
 
-    public String getTitle() {
-        return Title;
+    public String getUserName() {
+        return userName;
     }
 
-    public void setTitle(String title) {
-        Title = title;
+    public void setUserName(String title) {
+        this.userName = title;
     }
 
-    public String getMessage() {
-        return Message;
+    public String getUserUid() {
+        return userUid;
     }
 
-    public void setMessage(String message) {
-        Message = message;
+    public void setUserUid(String message) {
+        this.userUid = message;
+    }
+
+    public String getCallType() {
+        return callType;
+    }
+
+    public void setCallType(String callType) {
+        this.callType = callType;
     }
 }

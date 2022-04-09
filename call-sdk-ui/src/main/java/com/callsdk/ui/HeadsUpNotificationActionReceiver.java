@@ -5,6 +5,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 
+import com.callsdk.ui.SendNotificationPack.MyFireBaseMessagingService;
+
 public class HeadsUpNotificationActionReceiver extends BroadcastReceiver {
 
     @Override
@@ -25,7 +27,7 @@ public class HeadsUpNotificationActionReceiver extends BroadcastReceiver {
 
             Intent it = new Intent(Intent.ACTION_CLOSE_SYSTEM_DIALOGS);
             context.sendBroadcast(it);
-            context.stopService(new Intent(context, HeadsUpNotificationService.class));
+            context.stopService(new Intent(context, MyFireBaseMessagingService.class));
         }
     }
 
@@ -41,7 +43,7 @@ public class HeadsUpNotificationActionReceiver extends BroadcastReceiver {
             openIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             context.startActivity(openIntent);
         } else if (action.equals(Keys.CALL_CANCEL_ACTION)) {
-            context.stopService(new Intent(context, HeadsUpNotificationService.class));
+            context.stopService(new Intent(context, MyFireBaseMessagingService.class));
             Intent it = new Intent(Intent.ACTION_CLOSE_SYSTEM_DIALOGS);
             context.sendBroadcast(it);
         }

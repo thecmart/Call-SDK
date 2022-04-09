@@ -154,7 +154,8 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                     @Override
                     public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                         String usertoken = dataSnapshot.getValue(String.class);
-                        sendNotifications(usertoken, title.getText().toString().trim(), message.getText().toString().trim());
+                        // HERE WE SEND A NOTIFICATION TO THE OTHER PHONE TO START THE CALL
+                        sendNotifications(usertoken, otherUserName.toString(), otherUser, "1");
                     }
 
                     @Override
@@ -262,8 +263,8 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         });
     }
 
-    public void sendNotifications(String usertoken, String title, String message) {
-        Data data = new Data(title, message);
+    public void sendNotifications(String usertoken, String userName, String userUid, String callType) {
+        Data data = new Data(userName, userUid, callType);
         NotificationSender sender = new NotificationSender(data, usertoken);
         apiService.sendNotifcation(sender).enqueue(new Callback<MyResponse>() {
             @Override
