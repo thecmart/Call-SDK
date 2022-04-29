@@ -58,4 +58,22 @@ public class FirebaseMessageSender {
             Log.d(TAG, "setTokenOnFirebase: FAILED because Uid is null");
         }
     }
+
+    public void setEmailInFirebase(String email) {
+        if (FirebaseAuth.getInstance().getCurrentUser().getUid() != null) {
+            FirebaseDatabase.getInstance().getReference("firestream/prod/users").child(FirebaseAuth.getInstance().getCurrentUser().getUid()).child("email").setValue(email);
+        }
+        else {
+            Log.d(TAG, "setEmailOnFirebase: FAILED because Uid is null");
+        }
+    }
+
+    public void setUidInFirebase(String uid) {
+        if (FirebaseAuth.getInstance().getCurrentUser().getUid() != null) {
+            FirebaseDatabase.getInstance().getReference("firestream/prod/users").child(FirebaseAuth.getInstance().getCurrentUser().getUid()).child("uid").setValue(uid);
+        }
+        else {
+            Log.d(TAG, "setUidOnFirebase: FAILED because Uid is null");
+        }
+    }
 }

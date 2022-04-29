@@ -21,6 +21,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import com.callsdk.ui.FirebaseQuearyPack.UserSearchActivity;
 import com.callsdk.ui.SendNotificationPack.APIService;
 import com.callsdk.ui.SendNotificationPack.Client;
 import com.callsdk.ui.SendNotificationPack.Data;
@@ -141,6 +142,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         message = findViewById(R.id.messageId);
         userId = findViewById(R.id.userId);
         Button sendPushNotification = findViewById(R.id.send_push_notification);
+        Button search = findViewById(R.id.search);
 
         apiService = Client.getClient("https://fcm.googleapis.com/").create(APIService.class);
 
@@ -163,6 +165,15 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
                     }
                 });
+            }
+        });
+
+        search.setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(View view) {
+                Intent i = new Intent(ConnectActivity.this, UserSearchActivity.class);
+                startActivity(i);
             }
         });
 
@@ -347,6 +358,8 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         super.onStart();
         FirebaseUser currentUser = mAuth.getCurrentUser();
         updateUI(currentUser);
+        writeEmailToFirebase(currentUser);
+        writeUidToFirebase(currentUser);
         // signInAnonymously();
     }
 
@@ -357,6 +370,32 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             myUserId.setText(myUserIdString);
             myUserName.setText(firebaseUserDataRetrievalInterface.getUserName(user.getUid()));
             updateToken();
+        }
+    }
+
+    private void writeEmailToFirebase(FirebaseUser user) {
+        if (user != null) {
+            if(user.getEmail() != null) {
+                FirebaseMessageSender firebaseMessageSender = new FirebaseMessageSender();
+                firebaseMessageSender.setEmailInFirebase(user.getEmail());
+            } else {
+                Toast.makeText(this, "User Email is Null", Toast.LENGTH_LONG).show();
+            }
+        } else {
+            Toast.makeText(this, "User is Null", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void writeUidToFirebase(FirebaseUser user) {
+        if (user != null) {
+            if(user.getUid() != null) {
+                FirebaseMessageSender firebaseMessageSender = new FirebaseMessageSender();
+                firebaseMessageSender.setUidInFirebase(user.getUid());
+            } else {
+                Toast.makeText(this, "User Email is Null", Toast.LENGTH_LONG).show();
+            }
+        } else {
+            Toast.makeText(this, "User is Null", Toast.LENGTH_LONG).show();
         }
     }
 

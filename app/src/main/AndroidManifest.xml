@@ -40,6 +40,10 @@
             android:label="@string/app_name">
         </activity>
 
+        <activity android:name="com.callsdk.ui.FirebaseQuearyPack.UserSearchActivity"
+            android:label="@string/app_name">
+        </activity>
+
 <!--        <service
             android:name="com.callsdk.ui.FirebaseMessagingService"
             android:permission="TODO"

@@ -18,7 +18,7 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
     private static String otherUserId;
     private SurfaceViewWrapper localVideoView;
     private SurfaceViewWrapper remoteVideoView;
-    // These two variables are used to receive messages from Firbase. I don't know why they are listed as being unused here.
+    // These two variables are used to receive messages from Firebase. I don't know why they are listed as being unused here.
     private SIPMessageReceiverGateway sipMessageReceiverGateway;
     private WebRTCMessageReceiverGateway webRTCMessageReceiverGateway;
     private SIPMessageSenderGateway sipMessageSenderGateway;
