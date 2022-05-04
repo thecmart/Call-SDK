@@ -76,4 +76,13 @@ public class FirebaseMessageSender {
             Log.d(TAG, "setUidOnFirebase: FAILED because Uid is null");
         }
     }
+
+    public void setUsernameInFirebase(String username) {
+        if (FirebaseAuth.getInstance().getCurrentUser().getUid() != null) {
+            FirebaseDatabase.getInstance().getReference("firestream/prod/users").child(FirebaseAuth.getInstance().getCurrentUser().getUid()).child("username").setValue(username);
+        }
+        else {
+            Log.d(TAG, "setUidOnFirebase: FAILED because Uid is null");
+        }
+    }
 }

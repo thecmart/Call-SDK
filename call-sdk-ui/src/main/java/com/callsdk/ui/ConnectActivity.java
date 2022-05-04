@@ -17,10 +17,13 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import com.callsdk.ui.FirebaseQuearyPack.CallUser;
+import com.callsdk.ui.FirebaseQuearyPack.FirebaseQuearyClass;
 import com.callsdk.ui.FirebaseQuearyPack.UserSearchActivity;
 import com.callsdk.ui.SendNotificationPack.APIService;
 import com.callsdk.ui.SendNotificationPack.Client;
@@ -40,10 +43,12 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.Query;
 import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.webrtc.call_sdk_ui.R;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -71,6 +76,8 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     private EditText userId;
     private FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface;
     private APIService apiService;
+    private boolean usernameExists;
+    String usernameDialogBoxText;
 
     // This is the integer to check for permissions.
     private int CAMERA_PERMISSION_CODE = 0;
@@ -113,7 +120,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         if (result.getResultCode() == RESULT_OK) {
             // Successfully signed in
             FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-            updateUI(user);
+            setAllFirebaseAndUIData();
             // ...
         } else {
             // Sign in failed. If response is null the user canceled the
@@ -345,7 +352,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                 .addOnCompleteListener(new OnCompleteListener<Void>() {
                     public void onComplete(@NonNull Task<Void> task) {
                         if (task.isSuccessful()) {
-                            updateUI(null);
+                            updateUI(null, null);
                         }
                         // Do whatever else needs to be done on completion here.
                     }
@@ -356,21 +363,121 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     @Override
     public void onStart() {
         super.onStart();
-        FirebaseUser currentUser = mAuth.getCurrentUser();
-        updateUI(currentUser);
-        writeEmailToFirebase(currentUser);
-        writeUidToFirebase(currentUser);
         // signInAnonymously();
+        setAllFirebaseAndUIData();
+    }
+
+    public void setAllFirebaseAndUIData() {
+        FirebaseUser currentUser = mAuth.getCurrentUser();
+        if (currentUser != null) {
+            updateToken();
+            writeEmailToFirebase(currentUser);
+            writeUidToFirebase(currentUser);
+            checkIfUserHasUsername();
+        }
     }
 
     // This is triggered when the user has logged in.
-    private void updateUI(FirebaseUser user) {
+    private void updateUI(@Nullable FirebaseUser user, @Nullable String username) {
         if (user != null) {
             myUserIdString = user.getUid();
             myUserId.setText(myUserIdString);
-            myUserName.setText(firebaseUserDataRetrievalInterface.getUserName(user.getUid()));
-            updateToken();
+            myUserName.setText(username);
+            // myUserName.setText(firebaseUserDataRetrievalInterface.getUserName(user.getUid()));
         }
+    }
+
+    private void checkIfUserHasUsername() {
+        FirebaseUser currentUser = mAuth.getCurrentUser();
+        String email = currentUser.getEmail();
+        Query query = FirebaseQuearyClass.getInstance().getListOfUsers(email);
+        query.addListenerForSingleValueEvent(valueEventListener);
+    }
+
+    ValueEventListener valueEventListener = new ValueEventListener() {
+        @Override
+        public void onDataChange(@NonNull DataSnapshot snapshot) {
+            List<CallUser> callUsers = new ArrayList<>();
+            if (snapshot.exists()) {
+                for (DataSnapshot dataSnapshot : snapshot.getChildren()) {
+                    CallUser callUser = dataSnapshot.getValue(CallUser.class);
+                    callUsers.add(callUser);
+                }
+                if (callUsers.size() > 1) {
+                    Log.e(TAG, "Error: Cannot have multiple users with the same email address!");
+                    return;
+                }
+                if (callUsers.size() == 0) {
+                    Log.e(TAG, "Error: No user with this email address found!");
+                    return;
+                }
+                CallUser callUser = callUsers.get(0);
+                if (callUser.username == null) {
+                    makeUserGetAUsername();
+                } else {
+                    updateUI(FirebaseAuth.getInstance().getCurrentUser(), callUser.username);
+                }
+            }
+        }
+
+        @Override
+        public void onCancelled(@NonNull DatabaseError error) {
+
+        }
+    };
+
+    private void makeUserGetAUsername() {
+        usernameDialogBoxText = getString(R.string.need_username_body);
+        final EditText usernameEditText = new EditText(this);
+        new AlertDialog.Builder(this)
+                .setTitle(getText(R.string.need_username_title))
+                .setMessage(usernameDialogBoxText)
+                .setView(usernameEditText)
+                .setCancelable(false)
+                .setNeutralButton(R.string.ok,
+                        new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int id) {
+                                if (!checkIfUsernameAlreadyExists(usernameEditText.getText().toString())) {
+                                    writeUsernameToFirebase(mAuth.getCurrentUser(), usernameEditText.getText().toString());
+                                    updateUI(FirebaseAuth.getInstance().getCurrentUser(), usernameEditText.getText().toString());
+                                    dialog.cancel();
+                                } else {
+                                    usernameEditText.setText(R.string.username_taken);
+                                    usernameDialogBoxText = getString(R.string.username_taken);
+                                }
+                            }
+                        })
+                .create()
+                .show();
+    }
+
+    private boolean checkIfUsernameAlreadyExists(String potentialUsername) {
+        FirebaseUser currentUser = mAuth.getCurrentUser();
+        Query query = FirebaseQuearyClass.getInstance().getListOfUserNames(potentialUsername);
+        query.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                List<CallUser> callUsers = new ArrayList<>();
+                if (snapshot.exists()) {
+                    for (DataSnapshot dataSnapshot : snapshot.getChildren()) {
+                        CallUser callUser = dataSnapshot.getValue(CallUser.class);
+                        callUsers.add(callUser);
+                    }
+                    if (callUsers.size() >= 1) {
+                        usernameExists = true;
+                    } else {
+                        usernameExists = false;
+                    }
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+
+            }
+        });
+        return usernameExists;
     }
 
     private void writeEmailToFirebase(FirebaseUser user) {
@@ -399,6 +506,19 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         }
     }
 
+    private void writeUsernameToFirebase(FirebaseUser user, String userName) {
+        if (user != null) {
+            if(user.getUid() != null) {
+                FirebaseMessageSender firebaseMessageSender = new FirebaseMessageSender();
+                firebaseMessageSender.setUsernameInFirebase(userName);
+            } else {
+                Toast.makeText(this, "User Email is Null", Toast.LENGTH_LONG).show();
+            }
+        } else {
+            Toast.makeText(this, "User is Null", Toast.LENGTH_LONG).show();
+        }
+    }
+
     private void signInAnonymously() {
         // [START signin_anonymously]
         mAuth.signInAnonymously()
@@ -409,13 +529,13 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                             // Sign in success, update UI with the signed-in user's information
                             Log.d(TAG, "signInAnonymously:success");
                             FirebaseUser user = mAuth.getCurrentUser();
-                            updateUI(user);
+                            // updateUI(user);
                         } else {
                             // If sign in fails, display a message to the user.
                             Log.w(TAG, "signInAnonymously:failure", task.getException());
                             Toast.makeText(ConnectActivity.this, "Authentication failed.",
                                     Toast.LENGTH_SHORT).show();
-                            updateUI(null);
+                            // updateUI(null);
                         }
                     }
                 });

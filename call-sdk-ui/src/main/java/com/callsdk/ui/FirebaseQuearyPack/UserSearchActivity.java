@@ -7,6 +7,7 @@ import android.widget.EditText;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.firebase.database.DataSnapshot;
@@ -37,6 +38,8 @@ public class UserSearchActivity extends AppCompatActivity {
         recyclerView = findViewById(R.id.recycler_view);
         callUsers = new ArrayList<>();
         userListAdapter = new UserListAdapter(this, callUsers);
+        recyclerView.setHasFixedSize(true);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(userListAdapter);
 
         FirebaseQuearyClass.getInstance();

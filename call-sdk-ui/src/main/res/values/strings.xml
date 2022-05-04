@@ -34,6 +34,9 @@
     <string name="call_locally_declined">You have declined the call.</string>
     <string name="call_accepted">The call was accepted by the other user.</string>
     <string name="colon"> : </string>
+    <string name="need_username_title">You need a User Name</string>
+    <string name="need_username_body">Please enter your preferred User Name here:</string>
+    <string name="username_taken">"That username is already taken, please select a new one."</string>
 
     <string name="pref_speakerphone_key">speakerphone_preference</string>
     <string name="pref_speakerphone_title">Speakerphone.</string>

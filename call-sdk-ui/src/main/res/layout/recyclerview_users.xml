@@ -28,6 +28,7 @@
                 android:text="User Email"
                 android:textAppearance="@style/Base.TextAppearance.AppCompat.Medium" />
         </LinearLayout>
+
     </androidx.cardview.widget.CardView>
 
 </RelativeLayout>

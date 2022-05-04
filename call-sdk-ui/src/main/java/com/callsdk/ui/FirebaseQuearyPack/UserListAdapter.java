@@ -27,7 +27,7 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.UserVi
     @NonNull
     @Override
     public UserViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(context).inflate(R.layout.recyclerview_users, parent, false);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.recyclerview_users, parent, false);
         return new UserListAdapter.UserViewHolder(view);
     }
 
@@ -54,7 +54,5 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.UserVi
             textViewUsername = itemView.findViewById(R.id.text_view_username);
             textViewUserEmail = itemView.findViewById(R.id.text_view_user_email);
         }
-
-
     }
 }
