@@ -186,6 +186,14 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
         mAuth = FirebaseAuth.getInstance();
 
+        String otherUserSelected = getIntent().getStringExtra(Keys.USER_SELECTED);
+        if (otherUserSelected != null) {
+            String userToBeCalled = getIntent().getStringExtra("user_to_be_called");
+            String nameToBeCalled = getIntent().getStringExtra("name_to_be_called");
+            callUserEditText.setText(userToBeCalled);
+            otherUserName.setText(nameToBeCalled);
+        }
+
         // This code is run if you are in a call and you or the other user hangs up.
         String hangup = getIntent().getStringExtra(Keys.HANGUP);
         if (hangup != null) {
@@ -226,8 +234,8 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         // Here the other user's name is extracted from the interface and presented here.
         firebaseUserDataRetrievalInterface = Config.getFirebaseUserDataRetrievalInterface();
         otherUser = firebaseUserDataRetrievalInterface.getOtherUser();
-        callUserEditText.setText(otherUser);
-        otherUserName.setText(firebaseUserDataRetrievalInterface.getUserName(otherUser));
+        // callUserEditText.setText(otherUser);
+        // otherUserName.setText(firebaseUserDataRetrievalInterface.getUserName(otherUser));
 
         // This is a test to send the push notification.
         userId.setText(otherUser);

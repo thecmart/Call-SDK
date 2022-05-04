@@ -1,6 +1,7 @@
 package com.callsdk.ui.FirebaseQuearyPack;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -9,6 +10,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.callsdk.ui.ConnectActivity;
+import com.callsdk.ui.Keys;
 import com.webrtc.call_sdk_ui.R;
 
 import java.util.List;
@@ -34,8 +37,9 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.UserVi
     @Override
     public void onBindViewHolder (@NonNull UserListAdapter.UserViewHolder holder, int position) {
         CallUser callUser = callUsers.get(position);
-        // holder.textViewUsername.setText(callUser.username);
+        holder.textViewUserName.setText(callUser.username);
         holder.textViewUserEmail.setText(callUser.email);
+        holder.textViewUserUID.setText(callUser.uid);
     }
 
     @Override
@@ -45,14 +49,29 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.UserVi
 
     class UserViewHolder extends RecyclerView.ViewHolder {
 
-        TextView textViewUsername;
+        TextView textViewUserName;
         TextView textViewUserEmail;
+        TextView textViewUserUID;
+        View view;
 
         public UserViewHolder(@NonNull View itemView) {
             super(itemView);
+            view = itemView;
 
-            textViewUsername = itemView.findViewById(R.id.text_view_username);
+            textViewUserName = itemView.findViewById(R.id.text_view_user_name);
             textViewUserEmail = itemView.findViewById(R.id.text_view_user_email);
+            textViewUserUID = itemView.findViewById(R.id.text_view_user_UID);
+
+            view.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    Intent i = new Intent(context, ConnectActivity.class);
+                    i.putExtra(Keys.USER_SELECTED, Keys.USER_SELECTED);
+                    i.putExtra("user_to_be_called", textViewUserUID.getText().toString());
+                    i.putExtra("name_to_be_called", textViewUserName.getText().toString());
+                    context.startActivity(i);
+                }
+            });
         }
     }
 }

@@ -15,7 +15,7 @@
             android:padding="7dp">
 
             <TextView
-                android:id="@+id/text_view_username"
+                android:id="@+id/text_view_user_name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="User Name"
@@ -26,6 +26,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="User Email"
+                android:textAppearance="@style/Base.TextAppearance.AppCompat.Medium" />
+
+            <TextView
+                android:id="@+id/text_view_user_UID"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="User UID"
                 android:textAppearance="@style/Base.TextAppearance.AppCompat.Medium" />
         </LinearLayout>
 

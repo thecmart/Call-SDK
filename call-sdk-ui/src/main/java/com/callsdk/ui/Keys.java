@@ -25,6 +25,7 @@ public class Keys {
     public static final String REQUEST_SWITCH_TO_VIDEO_CALL = "REQUEST_SWITCH_TO_VIDEO_CALL";
     public static final String REQUEST_VIDEO_CALL_DENIED = "REQUEST_VIDEO_CALL_DENIED";
     public static final String REQUEST_VIDEO_CALL_CANCELLED = "REQUEST_VIDEO_CALL_CANCELLED";
+    public static final String USER_SELECTED = "USER_SELECTED";
 
     public static final String START_CALL = "start call";
     public static final String NOTIFY_OTHER_USER_READY = "notify other user ready";
