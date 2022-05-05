@@ -67,7 +67,6 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     private TextView textViewModel;
     private TextView myUserId;
     private TextView myUserName;
-    private String otherUser;
     private String myUserIdString;
     private EditText callUserEditText;
     private Integer callType = 1;
@@ -164,7 +163,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                     public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                         String usertoken = dataSnapshot.getValue(String.class);
                         // HERE WE SEND A NOTIFICATION TO THE OTHER PHONE TO START THE CALL
-                        sendNotifications(usertoken, otherUserName.toString(), otherUser, "1");
+                        sendNotifications(usertoken, otherUserName.toString(), userId.getText().toString(), "1");
                     }
 
                     @Override
@@ -192,11 +191,17 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             String nameToBeCalled = getIntent().getStringExtra("name_to_be_called");
             callUserEditText.setText(userToBeCalled);
             otherUserName.setText(nameToBeCalled);
+            CallManager.setOtherUserId(userToBeCalled);
+            // This is a test to send the push notification.
+            userId.setText(userToBeCalled);
         }
 
         // This code is run if you are in a call and you or the other user hangs up.
         String hangup = getIntent().getStringExtra(Keys.HANGUP);
         if (hangup != null) {
+
+            callUserEditText.setText(CallManager.getInstance().getOtherUserId());
+
             if (hangup.equals(Keys.REMOTE_HANGUP))
                 Toast.makeText(this, getString(R.string.call_remotely_ended), Toast.LENGTH_LONG).show();
 
@@ -233,16 +238,9 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
         // Here the other user's name is extracted from the interface and presented here.
         firebaseUserDataRetrievalInterface = Config.getFirebaseUserDataRetrievalInterface();
-        otherUser = firebaseUserDataRetrievalInterface.getOtherUser();
-        // callUserEditText.setText(otherUser);
-        // otherUserName.setText(firebaseUserDataRetrievalInterface.getUserName(otherUser));
-
-        // This is a test to send the push notification.
-        userId.setText(otherUser);
 
         // The CallManager must be instantiated.
         CallManager.getInstance();
-        CallManager.setOtherUserId(otherUser);
         CallManager.getInstance().setCurrentActivity(this);
 
         // Buttons are set.
