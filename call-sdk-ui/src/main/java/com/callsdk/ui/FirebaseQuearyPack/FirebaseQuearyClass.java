@@ -29,4 +29,6 @@ public class FirebaseQuearyClass {
     public Query getListOfUserNames(String searchString) {
         return userDatabase.orderByChild("username").equalTo(searchString);
     }
+
+
 }

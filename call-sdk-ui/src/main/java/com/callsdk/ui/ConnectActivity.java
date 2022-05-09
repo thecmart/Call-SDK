@@ -63,7 +63,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     private static final String TAG = "ConnectActivity";
     private Boolean initiator;
     private FirebaseAuth mAuth;
-    private TextView otherUserName;
+    private TextView otherUserNameEditText;
     private TextView textViewModel;
     private TextView myUserId;
     private TextView myUserName;
@@ -136,7 +136,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         setContentView(R.layout.activity_connect);
 
         callUserEditText = findViewById(R.id.user_to_be_called);
-        otherUserName = findViewById(R.id.other_user_name);
+        otherUserNameEditText = findViewById(R.id.other_user_name);
         textViewModel = findViewById(R.id.model);
         myUserId = findViewById(R.id.your_user_id);
         myUserName = findViewById(R.id.your_user_name);
@@ -163,7 +163,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                     public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                         String usertoken = dataSnapshot.getValue(String.class);
                         // HERE WE SEND A NOTIFICATION TO THE OTHER PHONE TO START THE CALL
-                        sendNotifications(usertoken, otherUserName.toString(), userId.getText().toString(), "1");
+                        sendNotifications(usertoken, otherUserNameEditText.toString(), userId.getText().toString(), "1");
                     }
 
                     @Override
@@ -190,7 +190,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             String userToBeCalled = getIntent().getStringExtra("user_to_be_called");
             String nameToBeCalled = getIntent().getStringExtra("name_to_be_called");
             callUserEditText.setText(userToBeCalled);
-            otherUserName.setText(nameToBeCalled);
+            otherUserNameEditText.setText(nameToBeCalled);
             CallManager.setOtherUserId(userToBeCalled);
             // This is a test to send the push notification.
             userId.setText(userToBeCalled);
@@ -201,6 +201,8 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         if (hangup != null) {
 
             callUserEditText.setText(CallManager.getInstance().getOtherUserId());
+            getUserNameForUID(CallManager.getInstance().getOtherUserId());
+            checkIfUserHasUsername();
 
             if (hangup.equals(Keys.REMOTE_HANGUP))
                 Toast.makeText(this, getString(R.string.call_remotely_ended), Toast.LENGTH_LONG).show();
@@ -285,6 +287,25 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                 Log.d(Keys.TAG, msg);
             }
         });
+    }
+
+    public void getUserNameForUID (String userUid) {
+        FirebaseDatabase.getInstance().getReference().child("firestream/prod/users").child(userUid).child("username").addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                String userName = dataSnapshot.getValue(String.class);
+                setOtherUserName(userName);
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+                setOtherUserName(null);
+            }
+        });
+    }
+
+    public void setOtherUserName(@Nullable String userName) {
+        otherUserNameEditText.setText(userName);
     }
 
     public void sendNotifications(String usertoken, String userName, String userUid, String callType) {
