@@ -143,6 +143,7 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
         Map<String, Object> map = new HashMap<>();
         map.put(Keys.OTHER_USER, otherUserId);
         map.put(Keys.CALL_TYPE, callType);
+        setOtherUserId(otherUserId);
         activityMessageInterface.messageFromCallManager(InternalMessageType.Start_Call, map);
     }
 
