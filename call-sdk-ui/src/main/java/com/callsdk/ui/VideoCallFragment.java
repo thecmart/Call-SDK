@@ -127,11 +127,13 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         ((CallActivity) getActivity()).executeCreateCallModel();
 
         // The name of the other user is displayed on the screen here.
-        if (otherUserId != null) {
+
+        usernameTextView.setText(CallManager.getInstance().getOtherCallUser().username);
+/*        if (otherUserId != null) {
             FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface = Config.getFirebaseUserDataRetrievalInterface();
             String otherUserName = firebaseUserDataRetrievalInterface.getUserName(otherUserId);
             usernameTextView.setText(otherUserName);
-        }
+        }*/
 
         startTimer();
         // Now we actually return the view as this method has to do.

@@ -1,5 +1,7 @@
 package com.callsdk.ui;
 
+import com.callsdk.ui.FirebaseQuearyPack.CallUser;
+
 import java.util.HashMap;
 
 public class SIPMessageReceiverGateway implements SIPMessageReceiverInterface {
@@ -31,6 +33,16 @@ public class SIPMessageReceiverGateway implements SIPMessageReceiverInterface {
         else
         {
             callType = (Integer) startCallMessage.get("call-type");
+        }
+        Object callUser = startCallMessage.get("myUserObject");
+        if (callUser instanceof HashMap) {
+            HashMap<String, Object> callUserHashMap = (HashMap<String, Object>) callUser;
+            CallUser otherUserCallUserObject = new CallUser();
+            otherUserCallUserObject.uid = (String) callUserHashMap.get("uid");
+            otherUserCallUserObject.email = (String) callUserHashMap.get("email");
+            otherUserCallUserObject.username = (String) callUserHashMap.get("username");
+            CallManager.getInstance();
+            CallManager.setOtherCallUser(otherUserCallUserObject);
         }
         sipMessageReceiverGatewayInterface.onStartCallMessageReceived(otherUserId, callType);
     }

@@ -20,6 +20,7 @@ public class SIPMessageSenderGateway {
         data.put("type", "message");
         data.put("call-type", callType);
         data.put("myUserId", Fire.stream().currentUserId());
+        data.put("myUserObject", CallManager.getInstance().getMyCallUserObject());
         data.put("signaling-type", Keys.START_CALL);
         firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
     }

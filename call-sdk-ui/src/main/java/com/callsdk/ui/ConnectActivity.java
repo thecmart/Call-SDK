@@ -187,8 +187,9 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
         String otherUserSelected = getIntent().getStringExtra(Keys.USER_SELECTED);
         if (otherUserSelected != null) {
-            String userToBeCalled = getIntent().getStringExtra("user_to_be_called");
-            String nameToBeCalled = getIntent().getStringExtra("name_to_be_called");
+
+            String userToBeCalled = CallManager.getInstance().getOtherCallUser().uid;
+            String nameToBeCalled = CallManager.getInstance().getOtherCallUser().username;
             callUserEditText.setText(userToBeCalled);
             otherUserNameEditText.setText(nameToBeCalled);
             CallManager.setOtherUserId(userToBeCalled);
@@ -401,16 +402,32 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             writeEmailToFirebase(currentUser);
             writeUidToFirebase(currentUser);
             checkIfUserHasUsername();
+            getThisUserCallUserObject();
         }
     }
 
+    public void getThisUserCallUserObject() {
+        String thisUserUid = mAuth.getUid();
+        FirebaseDatabase.getInstance().getReference().child("firestream/prod/users").child(thisUserUid).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                CallUser callUser = dataSnapshot.getValue(CallUser.class);
+                CallManager.getInstance().setMyCallUserObject(callUser);
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+                Log.d(TAG, "onCancelled: Error: CallUser object is null!");
+            }
+        });
+    }
+    
     // This is triggered when the user has logged in.
     private void updateUI(@Nullable FirebaseUser user, @Nullable String username) {
         if (user != null) {
             myUserIdString = user.getUid();
             myUserId.setText(myUserIdString);
             myUserName.setText(username);
-            // myUserName.setText(firebaseUserDataRetrievalInterface.getUserName(user.getUid()));
         }
     }
 

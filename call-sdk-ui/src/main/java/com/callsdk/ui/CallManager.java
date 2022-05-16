@@ -5,6 +5,8 @@ import static com.callsdk.ui.VideoCallFragment.TAG;
 import android.content.Context;
 import android.util.Log;
 
+import com.callsdk.ui.FirebaseQuearyPack.CallUser;
+
 import org.webrtc.EglBase;
 import org.webrtc.SessionDescription;
 
@@ -16,6 +18,8 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
     public CallDelegate callDelegate;
     private static CallManager instance;
     private static String otherUserId;
+    private static CallUser otherCallUser;
+    private static CallUser myCallUserObject;
     private SurfaceViewWrapper localVideoView;
     private SurfaceViewWrapper remoteVideoView;
     // These two variables are used to receive messages from Firebase. I don't know why they are listed as being unused here.
@@ -62,6 +66,14 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
         }
     }
 
+    public void setMyCallUserObject(CallUser callUser) {
+        myCallUserObject = callUser;
+    }
+
+    public CallUser getMyCallUserObject() {
+        return myCallUserObject;
+    }
+
     // This connects the Video and Audio call fragment to the CallManager.
     public void setCallDelegate(CallDelegate callDelegate) {
         this.callDelegate = callDelegate;
@@ -87,6 +99,14 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
 
     public String getOtherUserId() {
         return otherUserId;
+    }
+
+    public static void setOtherCallUser(CallUser callUser) {
+        CallManager.otherCallUser = callUser;
+    }
+
+    public CallUser getOtherCallUser() {
+        return otherCallUser;
     }
 
     // IDK what this is but the views in the VideoCallFragment need it to be initialised.

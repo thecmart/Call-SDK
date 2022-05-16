@@ -42,17 +42,18 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       ConstraintLayout senderLayout = findViewById(R.id.constraint_layout_cancel_dialing);
       TextView usernameTextView = findViewById(R.id.usernameTextView);
 
-      timeTextView = findViewById(R.id.time_Text_View);
       // This is how long the ringing goes on for before the call is dropped.
+      timeTextView = findViewById(R.id.time_Text_View);
       timeoutTime = Config.getInstance().getRingTimeoutTime();
 
+      // Here we take all of the data from the intent and from the Call Manager
+      this.otherUserId = CallManager.getInstance().getOtherCallUser().uid;
       Intent intent = getIntent();
-      String otherUserId = intent.getStringExtra(Keys.OTHER_USER);
-      this.otherUserId = otherUserId;
       Integer callType = Integer.valueOf(intent.getIntExtra(Keys.CALL_TYPE, 1));
       this.callType = callType;
       Boolean initiator = intent.getBooleanExtra(Keys.INITIATOR, true);
       this.initiator = initiator;
+      usernameTextView.setText(CallManager.getInstance().getOtherCallUser().username);
 
       // There are different views based on if you are the one making the call or the one receiving it.
       if (initiator) {
@@ -64,11 +65,11 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       }
 
       // The other user's data is added to the screen here
-      if (otherUserId != null) {
+/*      if (otherUserId != null) {
          FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface = Config.getFirebaseUserDataRetrievalInterface();
          String otherUserName = firebaseUserDataRetrievalInterface.getUserName(otherUserId);
          usernameTextView.setText(otherUserName);
-      }
+      }*/
 
       // Now the buttons are added.
       acceptRequestButton.setOnClickListener(new View.OnClickListener() {
@@ -77,14 +78,14 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
             CallManager.getInstance().acceptCall();
             timer.cancel();
             Boolean initiator = false;
-             Intent intent = new Intent(RingingActivity.this, CallActivity.class);
-             // Call Type 1 means it is a video call, 2 would mean an audio call. I hardcoded this as a 1 just to make the call work for now.
-             intent.putExtra(Keys.CALL_TYPE, callType);
-             intent.putExtra(Keys.INITIATOR, initiator);
-             intent.putExtra(Keys.MY_USER_ID, Fire.stream().currentUserId());
-             intent.putExtra(Keys.OTHER_USER, otherUserId);
-             Log.d(Keys.TAG, "start call as receiver triggered" );
-             startActivity(intent);
+            Intent intent = new Intent(RingingActivity.this, CallActivity.class);
+            // Call Type 1 means it is a video call, 2 would mean an audio call. I hardcoded this as a 1 just to make the call work for now.
+            intent.putExtra(Keys.CALL_TYPE, callType);
+            intent.putExtra(Keys.INITIATOR, initiator);
+            intent.putExtra(Keys.MY_USER_ID, Fire.stream().currentUserId());
+            intent.putExtra(Keys.OTHER_USER, otherUserId);
+            Log.d(Keys.TAG, "start call as receiver triggered");
+            startActivity(intent);
          }
       });
 

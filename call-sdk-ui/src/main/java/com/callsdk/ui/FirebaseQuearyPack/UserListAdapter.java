@@ -10,6 +10,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.callsdk.ui.CallManager;
 import com.callsdk.ui.ConnectActivity;
 import com.callsdk.ui.Keys;
 import com.webrtc.call_sdk_ui.R;
@@ -40,6 +41,7 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.UserVi
         holder.textViewUserName.setText(callUser.username);
         holder.textViewUserEmail.setText(callUser.email);
         holder.textViewUserUID.setText(callUser.uid);
+        holder.position = position;
     }
 
     @Override
@@ -53,6 +55,7 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.UserVi
         TextView textViewUserEmail;
         TextView textViewUserUID;
         View view;
+        int position;
 
         public UserViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -65,6 +68,7 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.UserVi
             view.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
+                    CallManager.getInstance().setOtherCallUser(callUsers.get(position));
                     Intent i = new Intent(context, ConnectActivity.class);
                     i.putExtra(Keys.USER_SELECTED, Keys.USER_SELECTED);
                     i.putExtra("user_to_be_called", textViewUserUID.getText().toString());

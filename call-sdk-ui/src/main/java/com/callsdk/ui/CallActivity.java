@@ -48,7 +48,7 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
         setContentView(R.layout.new_activity_call);
         Integer callType = intent.getIntExtra(com.callsdk.ui.Keys.CALL_TYPE, 3);
         this.callType = callType;
-        String otherUserId = intent.getStringExtra(com.callsdk.ui.Keys.OTHER_USER);
+        String otherUserId = CallManager.getInstance().getOtherCallUser().uid;
         this.otherUserId = otherUserId;
         Boolean initiator = intent.getBooleanExtra(com.callsdk.ui.Keys.INITIATOR, false);
         this.initiator = initiator;
