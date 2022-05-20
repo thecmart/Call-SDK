@@ -76,6 +76,8 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     private FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface;
     private APIService apiService;
     private boolean usernameExists;
+    private Button loginButton;
+    private Button logoutButton;
     String usernameDialogBoxText;
 
     // This is the integer to check for permissions.
@@ -140,8 +142,8 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         textViewModel = findViewById(R.id.model);
         myUserId = findViewById(R.id.your_user_id);
         myUserName = findViewById(R.id.your_user_name);
-        Button setIdButton = findViewById(R.id.loginButton);
-        Button logoutButton = findViewById(R.id.logoutButton);
+        loginButton = findViewById(R.id.loginButton);
+        logoutButton = findViewById(R.id.logoutButton);
         Button startVideoCallButton = findViewById(R.id.start_video_call);
         Button startAudioCallButton = findViewById(R.id.start_audio_call);
         title = findViewById(R.id.titleId);
@@ -149,6 +151,9 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         userId = findViewById(R.id.userId);
         Button sendPushNotification = findViewById(R.id.send_push_notification);
         Button search = findViewById(R.id.search);
+
+        loginButton.setVisibility(View.GONE);
+        logoutButton.setVisibility(View.GONE);
 
         apiService = Client.getClient("https://fcm.googleapis.com/").create(APIService.class);
 
@@ -250,7 +255,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         startAudioCallButton.setOnClickListener(connectListenerAudioCall);
         startVideoCallButton.setOnClickListener(connectListenerVideoCall);
 
-        setIdButton.setOnClickListener(new View.OnClickListener() {
+        loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 createSignInIntent();
@@ -428,6 +433,22 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             myUserIdString = user.getUid();
             myUserId.setText(myUserIdString);
             myUserName.setText(username);
+            toggleLoginButtons(true);
+        } else {
+            myUserIdString = null;
+            myUserId.setText("");
+            myUserName.setText("");
+            toggleLoginButtons(false);
+        }
+    }
+
+    private void toggleLoginButtons(Boolean loggedIn) {
+        if (loggedIn) {
+           loginButton.setVisibility(View.GONE);
+           logoutButton.setVisibility(View.VISIBLE);
+        } else {
+            loginButton.setVisibility(View.VISIBLE);
+            logoutButton.setVisibility(View.GONE);
         }
     }
 
