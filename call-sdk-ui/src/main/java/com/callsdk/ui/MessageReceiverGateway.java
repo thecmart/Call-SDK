@@ -1,14 +1,16 @@
 package com.callsdk.ui;
 
 import java.util.HashMap;
+import java.util.Map;
 
-public interface SIPMessageReceiverInterface {
+public interface MessageReceiverGateway {
 
     // This interface transfers all of the messages from the FirebaseMessageReceiver to the
     // SIPMessageReceiverGateway. SIP means Session Information Protocol. These are all of the
     // messages that involve the call being set up and managed.
+    void setMessageReceiverGatewayListener(MessageReceiverGatewayListener messageReceiverGatewayListener);
 
-    void startCallFromOtherUserMessageReceived(HashMap<String, Object> startCallMessage);
+    void startCallFromOtherUserMessageReceived(Map<String, Object> message);
 
     void otherUserReadyMessageReceived(HashMap<String, Object> otherUserReadyMessage);
 

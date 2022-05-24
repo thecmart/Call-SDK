@@ -2,8 +2,10 @@ package com.webRTC.webrtc_new;
 
 import android.app.Application;
 
+import com.callsdk.ui.CallManager;
 import com.callsdk.ui.Config;
 import com.callsdk.ui.DummyFirebaseUserInterfaceClass;
+import com.callsdk.ui.SIPMessageReceiverGateway;
 import com.google.firebase.FirebaseApp;
 
 import firestream.chat.namespace.Fire;
@@ -33,5 +35,7 @@ public class MainApplication extends Application {
         Config.setDefaultProfilePlaceholder(R.drawable.icn_100_profile);
         // This is the STUN Server that is used to generate the ICE candidates.
         Config.setStunServer("stun:stun.l.google.com:19302");
+
+        CallManager.getInstance().setMessageReceiverGateway(new SIPMessageReceiverGateway());
     }
 }

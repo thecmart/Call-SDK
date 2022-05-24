@@ -13,17 +13,17 @@ import org.webrtc.SessionDescription;
 import java.util.HashMap;
 import java.util.Map;
 
-public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMessageReceiverGatewayInterface {
+public class CallManager implements MessageReceiverGatewayListener, WebRTCMessageReceiverGatewayInterface {
 
     public CallDelegate callDelegate;
-    private static CallManager instance;
+    private static final CallManager instance = new CallManager();
     private static String otherUserId;
     private static CallUser otherCallUser;
     private static CallUser myCallUserObject;
     private SurfaceViewWrapper localVideoView;
     private SurfaceViewWrapper remoteVideoView;
     // These two variables are used to receive messages from Firebase. I don't know why they are listed as being unused here.
-    private SIPMessageReceiverGateway sipMessageReceiverGateway;
+    protected MessageReceiverGateway sipMessageReceiverGateway;
     private WebRTCMessageReceiverGateway webRTCMessageReceiverGateway;
     private SIPMessageSenderGateway sipMessageSenderGateway;
     private WebRTCMessageSenderGateway webRTCMessageSenderGateway;
@@ -32,12 +32,13 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
 
     // This Call Manager is a singleton.
     public static CallManager getInstance() {
-        if (instance == null) {
-            instance = new CallManager();
-        }
         return instance;
     }
 
+    public void setMessageReceiverGateway(MessageReceiverGateway gateway) {
+        sipMessageReceiverGateway = gateway;
+        gateway.setMessageReceiverGatewayListener(this);
+    }
     // The Call Manager is started when the Connect Activity starts. The firebase signalling has to
     // be start immediately so the app can listen for messages.
     public CallManager() {
@@ -86,7 +87,8 @@ public class CallManager implements SIPMessageReceiverGatewayInterface, WebRTCMe
 
     // See my description on the firebase signaling.
     private void setFirebaseSignaling() {
-        this.sipMessageReceiverGateway = new SIPMessageReceiverGateway(this);
+        this.sipMessageReceiverGateway = new SIPMessageReceiverGateway();
+        sipMessageReceiverGateway.setMessageReceiverGatewayListener(this);
         this.webRTCMessageReceiverGateway = new WebRTCMessageReceiverGateway(this);
         this.sipMessageSenderGateway = new SIPMessageSenderGateway();
         this.webRTCMessageSenderGateway = new WebRTCMessageSenderGateway();
