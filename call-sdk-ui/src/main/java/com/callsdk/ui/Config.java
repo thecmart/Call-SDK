@@ -7,7 +7,7 @@ public class Config {
     public static Config instance;
     public static long RING_TIMEOUT_TIME;
     public static long CALL_TIMEOUT_TIME;
-    public static FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface;
+    public static FirebaseUserDataRetrievalInterface firebaseUserDataRetrieval;
     public static int defaultProfilePlaceholder = R.drawable.icn_100_profile;
     public static String stunServer;
 
@@ -58,11 +58,11 @@ public class Config {
 
     // This is the interface that connects it with the client's user database, so that this app can retrieve the user's name and avatar image url.
 
-    public static void setFirebaseUserDataRetrievalInterface(FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface) {
-        Config.firebaseUserDataRetrievalInterface = firebaseUserDataRetrievalInterface;
+    public static void setFirebaseUserDataRetrieval(FirebaseUserDataRetrievalInterface firebaseUserDataRetrieval) {
+        Config.firebaseUserDataRetrieval = firebaseUserDataRetrieval;
     }
 
-    public static FirebaseUserDataRetrievalInterface getFirebaseUserDataRetrievalInterface () {
-        return Config.firebaseUserDataRetrievalInterface;
+    public static FirebaseUserDataRetrievalInterface getFirebaseUserDataRetrieval() {
+        return Config.firebaseUserDataRetrieval;
     }
 }

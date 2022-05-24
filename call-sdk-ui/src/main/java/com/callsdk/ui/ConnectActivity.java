@@ -245,7 +245,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         textViewModel.setText(Build.MODEL);
 
         // Here the other user's name is extracted from the interface and presented here.
-        firebaseUserDataRetrievalInterface = Config.getFirebaseUserDataRetrievalInterface();
+        firebaseUserDataRetrievalInterface = Config.getFirebaseUserDataRetrieval();
 
         // The CallManager must be instantiated.
         CallManager.getInstance();

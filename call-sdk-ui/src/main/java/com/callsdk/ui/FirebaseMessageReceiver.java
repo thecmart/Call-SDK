@@ -13,9 +13,9 @@ import sdk.guru.common.RX;
 
 public class FirebaseMessageReceiver {
 
-    public Disposable senderDisposable;
-    private WebRTCMessageReceiverInterface webRTCMessageReceiverInterface;
-    private MessageReceiverGateway messageReceiverGateway;
+    public Disposable sender;
+    private WebRTCMessageReceiverInterface webRTCMessageReceiver;
+    private MessageReceiverGateway messageReceiver;
     private static FirebaseMessageReceiver instance;
 
     // We only need one instance of the listener.
@@ -28,7 +28,7 @@ public class FirebaseMessageReceiver {
 
     // The listener is created immediately upon the user logging in to firebase.
     public FirebaseMessageReceiver() {
-        senderDisposable = Fire.stream().getSendableEvents().getMessages().pastAndNewEvents().observeOn(RX.main()).subscribe(messageEvent -> {
+        sender = Fire.stream().getSendableEvents().getMessages().pastAndNewEvents().observeOn(RX.main()).subscribe(messageEvent -> {
             if (messageEvent.isAdded()) {
 //                messageEvent.get().getBodyString("signaling-type");
                 Map<String, Object> message = messageEvent.get().getBody().get();
@@ -43,73 +43,73 @@ public class FirebaseMessageReceiver {
             }
         });
 
-        Fire.stream().manage(senderDisposable);
+        Fire.stream().manage(sender);
     }
 
     // Connect the interfaces to the gateways. There is the WebRTC gateway and the SIP message gateway.
     public void connectWebRTCInterfaceEvents(WebRTCMessageReceiverInterface webRTCMessageReceiverInterface) {
-        this.webRTCMessageReceiverInterface = webRTCMessageReceiverInterface;
+        this.webRTCMessageReceiver = webRTCMessageReceiverInterface;
     }
 
     public void connectSIPInterfaceEvents(MessageReceiverGateway messageReceiverGateway) {
-        this.messageReceiverGateway = messageReceiverGateway;
+        this.messageReceiver = messageReceiverGateway;
     }
 
 
     // Here the message is processed. It is sent to the appropriate gateway.
     public void onMessageReceived (HashMap<String, Object> message, String signalingType) {
 
-        if (signalingType.equals(Keys.ICE) && webRTCMessageReceiverInterface != null) {
+        if (signalingType.equals(Keys.ICE) && webRTCMessageReceiver != null) {
             Log.d(TAG, "Ice candidate message received");
-            webRTCMessageReceiverInterface.iceCandidateReceived(message);
+            webRTCMessageReceiver.iceCandidateReceived(message);
         }
-        else if (signalingType.equals(Keys.OFFER_SDP) && webRTCMessageReceiverInterface != null) {
+        else if (signalingType.equals(Keys.OFFER_SDP) && webRTCMessageReceiver != null) {
             Log.d(TAG, "Offer sdp message received");
-            webRTCMessageReceiverInterface.offerSDPReceived(message);
+            webRTCMessageReceiver.offerSDPReceived(message);
         }
-        else if (signalingType.equals(Keys.ANSWER_SDP) && webRTCMessageReceiverInterface != null) {
+        else if (signalingType.equals(Keys.ANSWER_SDP) && webRTCMessageReceiver != null) {
             Log.d(TAG, "Answer sdp message received");
-            webRTCMessageReceiverInterface.answerSDPReceived(message);
+            webRTCMessageReceiver.answerSDPReceived(message);
         }
-        else if (signalingType.equals(Keys.START_CALL) && messageReceiverGateway != null) {
+        else if (signalingType.equals(Keys.START_CALL) && messageReceiver != null) {
             Log.d(TAG, "Start call from other user message received");
-            messageReceiverGateway.startCallFromOtherUserMessageReceived(message);
+            messageReceiver.startCallFromOtherUserMessageReceived(message);
         }
-        else if (signalingType.equals(Keys.NOTIFY_OTHER_USER_READY) && messageReceiverGateway != null) {
+        else if (signalingType.equals(Keys.NOTIFY_OTHER_USER_READY) && messageReceiver != null) {
             Log.d(TAG, "Other user ready message received");
-            messageReceiverGateway.otherUserReadyMessageReceived(message);
+            messageReceiver.otherUserReadyMessageReceived(message);
         }
-        else if (signalingType.equals(Keys.HANGUP) && messageReceiverGateway != null) {
+        else if (signalingType.equals(Keys.HANGUP) && messageReceiver != null) {
             Log.d(TAG, "Remote hangup triggered");
-            messageReceiverGateway.hangupMessageReceived(message);
+            messageReceiver.hangupMessageReceived(message);
         }
-        else if (signalingType.equals(Keys.ACCEPT_CALL) && messageReceiverGateway != null) {
+        else if (signalingType.equals(Keys.ACCEPT_CALL) && messageReceiver != null) {
             Log.d(TAG, "Call accepted by other user");
-            messageReceiverGateway.acceptCallMessageReceived(message);
+            messageReceiver.acceptCallMessageReceived(message);
         }
-        else if (signalingType.equals(Keys.DECLINE_CALL) && messageReceiverGateway != null) {
+        else if (signalingType.equals(Keys.DECLINE_CALL) && messageReceiver != null) {
             Log.d(TAG, "Call declined by other user");
-            messageReceiverGateway.declineCallMessageReceived(message);
+            messageReceiver.declineCallMessageReceived(message);
         }
-        else if (signalingType.equals(Keys.DISCONNECT_WITH_ERROR) && messageReceiverGateway != null) {
+        else if (signalingType.equals(Keys.DISCONNECT_WITH_ERROR) && messageReceiver != null) {
             Log.d(TAG, "Other user disconnected with error");
-            messageReceiverGateway.disconnectWithErrorMessageReceived(message);
+            messageReceiver.disconnectWithErrorMessageReceived(message);
         }
-        else if (signalingType.equals(Keys.CALL_CANCELLED) && messageReceiverGateway != null) {
+        else if (signalingType.equals(Keys.CALL_CANCELLED) && messageReceiver != null) {
             Log.d(TAG, "Call cancelled by other user");
-            messageReceiverGateway.callCancelled(message);
+            messageReceiver.callCancelled(message);
         }
-        else if (signalingType.equals(Keys.REQUEST_SWITCH_TO_VIDEO_CALL) && messageReceiverGateway != null) {
+        else if (signalingType.equals(Keys.REQUEST_SWITCH_TO_VIDEO_CALL) && messageReceiver != null) {
             Log.d(TAG, "Request to switch to video call received");
-            messageReceiverGateway.requestToSwitchToVideoCallReceived(message);
+            messageReceiver.requestToSwitchToVideoCallReceived(message);
         }
-        else if (signalingType.equals(Keys.REQUEST_VIDEO_CALL_DENIED) && messageReceiverGateway != null) {
+        else if (signalingType.equals(Keys.REQUEST_VIDEO_CALL_DENIED) && messageReceiver != null) {
             Log.d(TAG, "Request to switch to video call denied");
-            messageReceiverGateway.requestToVideoCallDenied(message);
+            messageReceiver.requestToVideoCallDenied(message);
         }
-        else if (signalingType.equals(Keys.REQUEST_VIDEO_CALL_CANCELLED) && messageReceiverGateway != null) {
+        else if (signalingType.equals(Keys.REQUEST_VIDEO_CALL_CANCELLED) && messageReceiver != null) {
             Log.d(TAG, "Request to switch to video call cancelled");
-            messageReceiverGateway.requestToVideoCallCancelled(message);
+            messageReceiver.requestToVideoCallCancelled(message);
         }
         else {
             Log.d(TAG, "Unknown signaling type: " + signalingType );

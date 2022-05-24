@@ -23,12 +23,12 @@ public class CallManager implements MessageReceiverGatewayListener, WebRTCMessag
     private SurfaceViewWrapper localVideoView;
     private SurfaceViewWrapper remoteVideoView;
     // These two variables are used to receive messages from Firebase. I don't know why they are listed as being unused here.
-    protected MessageReceiverGateway sipMessageReceiverGateway;
-    private WebRTCMessageReceiverGateway webRTCMessageReceiverGateway;
-    private SIPMessageSenderGateway sipMessageSenderGateway;
-    private WebRTCMessageSenderGateway webRTCMessageSenderGateway;
+    protected MessageReceiverGateway sipMessageReceiver;
+    private WebRTCMessageReceiverGateway webRTCMessageReceiver;
+    private SIPMessageSenderGateway sipMessageSender;
+    private WebRTCMessageSenderGateway webRTCMessageSender;
     private WebRTC webRTC;
-    private ActivityMessageInterface activityMessageInterface;
+    private ActivityMessageInterface activityMessenger;
 
     // This Call Manager is a singleton.
     public static CallManager getInstance() {
@@ -36,7 +36,7 @@ public class CallManager implements MessageReceiverGatewayListener, WebRTCMessag
     }
 
     public void setMessageReceiverGateway(MessageReceiverGateway gateway) {
-        sipMessageReceiverGateway = gateway;
+        sipMessageReceiver = gateway;
         gateway.setMessageReceiverGatewayListener(this);
     }
     // The Call Manager is started when the Connect Activity starts. The firebase signalling has to
@@ -47,8 +47,8 @@ public class CallManager implements MessageReceiverGatewayListener, WebRTCMessag
     }
 
     // This method is called by every activity that is launched so that messages from the CallManager can send messages to said activity.
-    public void setCurrentActivity(ActivityMessageInterface activityMessageInterface) {
-        this.activityMessageInterface = activityMessageInterface;
+    public void setCurrentActivity(ActivityMessageInterface activityMessenger) {
+        this.activityMessenger = activityMessenger;
     }
 
     // This is triggered from the CallModel.
@@ -87,11 +87,11 @@ public class CallManager implements MessageReceiverGatewayListener, WebRTCMessag
 
     // See my description on the firebase signaling.
     private void setFirebaseSignaling() {
-        this.sipMessageReceiverGateway = new SIPMessageReceiverGateway();
-        sipMessageReceiverGateway.setMessageReceiverGatewayListener(this);
-        this.webRTCMessageReceiverGateway = new WebRTCMessageReceiverGateway(this);
-        this.sipMessageSenderGateway = new SIPMessageSenderGateway();
-        this.webRTCMessageSenderGateway = new WebRTCMessageSenderGateway();
+        this.sipMessageReceiver = new SIPMessageReceiverGateway();
+        sipMessageReceiver.setMessageReceiverGatewayListener(this);
+        this.webRTCMessageReceiver = new WebRTCMessageReceiverGateway(this);
+        this.sipMessageSender = new SIPMessageSenderGateway();
+        this.webRTCMessageSender = new WebRTCMessageSenderGateway();
     }
 
     // Presently there is only one other user and the ID of him is stored here.
@@ -121,39 +121,39 @@ public class CallManager implements MessageReceiverGatewayListener, WebRTCMessag
 
     // This is triggered from the Connect Activity when the user wants to start a call.
     public void sendMessageToStartCall(Integer callType) {
-        sipMessageSenderGateway.sendMessageToStartCall(callType);
+        sipMessageSender.sendMessageToStartCall(callType);
     }
 
     public void acceptCall() {
-        sipMessageSenderGateway.acceptCall();
+        sipMessageSender.acceptCall();
     }
 
     public void declineCall() {
-        sipMessageSenderGateway.declineCall();
+        sipMessageSender.declineCall();
     }
 
     public void sendRequestToSwitchToVideoCall() {
-        sipMessageSenderGateway.sendRequestToSwitchToVideoCall();
+        sipMessageSender.sendRequestToSwitchToVideoCall();
     }
 
     public void videoCallRequestDeclined() {
-        sipMessageSenderGateway.videoCallRequestDeclined();
+        sipMessageSender.videoCallRequestDeclined();
     }
 
     public void cancelRequestForVideoCall() {
-        sipMessageSenderGateway.cancelRequestForVideoCall();
+        sipMessageSender.cancelRequestForVideoCall();
     }
 
     public void notifyOtherUserReady() {
-        sipMessageSenderGateway.notifyOtherUserReady();
+        sipMessageSender.notifyOtherUserReady();
     }
 
     public void hangup() {
-        sipMessageSenderGateway.hangup();
+        sipMessageSender.hangup();
     }
 
     public void cancelCall() {
-        sipMessageSenderGateway.cancelCall();
+        sipMessageSender.cancelCall();
     }
 
     // END OF SIP Message Receiver Gateway Interface Methods.
@@ -166,12 +166,12 @@ public class CallManager implements MessageReceiverGatewayListener, WebRTCMessag
         map.put(Keys.OTHER_USER, otherUserId);
         map.put(Keys.CALL_TYPE, callType);
         setOtherUserId(otherUserId);
-        activityMessageInterface.messageFromCallManager(InternalMessageType.Start_Call, map);
+        activityMessenger.messageFromCallManager(InternalMessageType.Start_Call, map);
     }
 
     @Override
     public void onOtherUserReadyMessageReceived() {
-        activityMessageInterface.messageFromCallManager(InternalMessageType.Other_User_Ready, null);
+        activityMessenger.messageFromCallManager(InternalMessageType.Other_User_Ready, null);
     }
 
     @Override
@@ -182,27 +182,27 @@ public class CallManager implements MessageReceiverGatewayListener, WebRTCMessag
 
     @Override
     public void onAcceptCallMessageReceived() {
-        activityMessageInterface.messageFromCallManager(InternalMessageType.Call_Accepted, null);
+        activityMessenger.messageFromCallManager(InternalMessageType.Call_Accepted, null);
     }
 
     @Override
     public void onDeclineCallMessageReceived() {
-        activityMessageInterface.messageFromCallManager(InternalMessageType.Call_Declined, null);
+        activityMessenger.messageFromCallManager(InternalMessageType.Call_Declined, null);
     }
 
     @Override
     public void onRequestToSwitchToVideoCallMessageReceived() {
-        activityMessageInterface.messageFromCallManager(InternalMessageType.Request_To_Switch_To_Video_Call, null);
+        activityMessenger.messageFromCallManager(InternalMessageType.Request_To_Switch_To_Video_Call, null);
     }
 
     @Override
     public void onRequestToSwitchToVideoCallDenied() {
-        activityMessageInterface.messageFromCallManager(InternalMessageType.Request_To_Video_Call_Denied, null);
+        activityMessenger.messageFromCallManager(InternalMessageType.Request_To_Video_Call_Denied, null);
     }
 
     @Override
     public void onRequestToSwitchToVideoCallCancelled() {
-        activityMessageInterface.messageFromCallManager(InternalMessageType.Request_To_Video_Call_Cancelled, null);
+        activityMessenger.messageFromCallManager(InternalMessageType.Request_To_Video_Call_Cancelled, null);
     }
 
     // END Messages to Activity.
@@ -212,7 +212,7 @@ public class CallManager implements MessageReceiverGatewayListener, WebRTCMessag
     @Override
     public void onDisconnectWithErrorMessageReceived() {
         webRTC.remoteHangup();
-        activityMessageInterface.messageFromCallManager(InternalMessageType.Disconnect_With_Remote_Error, null);
+        activityMessenger.messageFromCallManager(InternalMessageType.Disconnect_With_Remote_Error, null);
     }
 
     @Override
@@ -220,7 +220,7 @@ public class CallManager implements MessageReceiverGatewayListener, WebRTCMessag
         if (webRTC != null) {
             webRTC.remoteHangup();
         }
-        activityMessageInterface.messageFromCallManager(InternalMessageType.Call_Cancelled, null);
+        activityMessenger.messageFromCallManager(InternalMessageType.Call_Cancelled, null);
     }
 
     // END Call Ending methods.
@@ -228,15 +228,15 @@ public class CallManager implements MessageReceiverGatewayListener, WebRTCMessag
     // WebRTC Message Receiver Gateway Interface Methods
 
     public void sendIceCandidates(Map<String, Object> ice) {
-        webRTCMessageSenderGateway.sendIceCandidates(ice);
+        webRTCMessageSender.sendIceCandidates(ice);
     }
 
     public void sendOfferSDP(SessionDescription sdp) {
-        webRTCMessageSenderGateway.sendOffer(sdp);
+        webRTCMessageSender.sendOffer(sdp);
     }
 
     public void sendAnswerSDP(SessionDescription sdp) {
-        webRTCMessageSenderGateway.sendAnswer(sdp);
+        webRTCMessageSender.sendAnswer(sdp);
     }
 
     // END of WebRTC Message Receiver Gateway Interface Methods
@@ -244,13 +244,13 @@ public class CallManager implements MessageReceiverGatewayListener, WebRTCMessag
     // Triggered if the other caller ends the call.
     public void remoteHangupTriggered() {
         webRTC.remoteHangup();
-        activityMessageInterface.messageFromCallManager(InternalMessageType.Remote_Hangup, null);
+        activityMessenger.messageFromCallManager(InternalMessageType.Remote_Hangup, null);
     }
 
     // Triggered if you end the call.
     public void localHangupTriggered() {
         webRTC.localHangup();
-        activityMessageInterface.messageFromCallManager(InternalMessageType.Local_Hangup, null);
+        activityMessenger.messageFromCallManager(InternalMessageType.Local_Hangup, null);
     }
 
     // This is a transfer of the ICE candidates from the firebase messaging class to the WebRTC class.
@@ -283,12 +283,12 @@ public class CallManager implements MessageReceiverGatewayListener, WebRTCMessag
         Log.d("ERROR", message);
         Map<String, Object> map = new HashMap<>();
         map.put(Keys.ERROR_MESSAGE, map);
-        activityMessageInterface.messageFromCallManager(InternalMessageType.Disconnect_With_Remote_Error, map);
+        activityMessenger.messageFromCallManager(InternalMessageType.Disconnect_With_Remote_Error, map);
     }
 
     // This is triggered if there is an error in the startup process and the call has to be aborted.
     public void disconnectWithError() {
-        sipMessageSenderGateway.disconnectWithError();
-        activityMessageInterface.messageFromCallManager(InternalMessageType.Disconnect_With_Local_Error, null);
+        sipMessageSender.disconnectWithError();
+        activityMessenger.messageFromCallManager(InternalMessageType.Disconnect_With_Local_Error, null);
     }
 }

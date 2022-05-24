@@ -30,7 +30,7 @@ public class MainApplication extends Application {
         // The number of milliseconds a call will go on for before it times out.
         Config.setCallTimeoutTime(3600000);
         // Here is the dummy class that is used in place of the actual user registry class that a client would have.
-        Config.setFirebaseUserDataRetrievalInterface(DummyFirebaseUserInterfaceClass.getInstance());
+        Config.setFirebaseUserDataRetrieval(DummyFirebaseUserInterfaceClass.getInstance());
         // This is the default avatar image placeholder.
         Config.setDefaultProfilePlaceholder(R.drawable.icn_100_profile);
         // This is the STUN Server that is used to generate the ICE candidates.
