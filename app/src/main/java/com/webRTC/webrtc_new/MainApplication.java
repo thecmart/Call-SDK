@@ -2,10 +2,10 @@ package com.webRTC.webrtc_new;
 
 import android.app.Application;
 
-import com.callsdk.ui.CallManager;
-import com.callsdk.ui.Config;
-import com.callsdk.ui.DummyFirebaseUserInterfaceClass;
-import com.callsdk.ui.SIPMessageReceiverGateway;
+import com.callsdk.ui.actualCore.CallManager;
+import com.callsdk.ui.actualCore.Config;
+import com.callsdk.ui.actualCore.DummyFirebaseUserInterfaceClass;
+import com.callsdk.ui.SIPMessagingPack.SIPMessageReceiverGateway;
 import com.google.firebase.FirebaseApp;
 
 import firestream.chat.namespace.Fire;

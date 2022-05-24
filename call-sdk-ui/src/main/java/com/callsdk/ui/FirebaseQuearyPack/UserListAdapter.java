@@ -10,9 +10,9 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.callsdk.ui.CallManager;
-import com.callsdk.ui.ConnectActivity;
-import com.callsdk.ui.Keys;
+import com.callsdk.ui.actualCore.CallManager;
+import com.callsdk.ui.actualUI.ConnectActivity;
+import com.callsdk.ui.actualCore.Keys;
 import com.webrtc.call_sdk_ui.R;
 
 import java.util.List;

@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="com.callsdk.ui.ConnectActivity">
+    tools:context="com.callsdk.ui.actualUI.ConnectActivity">
 
     <TextView
         android:id="@+id/enter_room_number_text"

@@ -16,9 +16,9 @@ import android.os.Vibrator;
 
 import androidx.core.app.NotificationCompat;
 
-import com.callsdk.ui.ConnectActivity;
-import com.callsdk.ui.HeadsUpNotificationActionReceiver;
-import com.callsdk.ui.Keys;
+import com.callsdk.ui.actualUI.ConnectActivity;
+import com.callsdk.ui.Notifications.HeadsUpNotificationActionReceiver;
+import com.callsdk.ui.actualCore.Keys;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 import com.webrtc.call_sdk_ui.R;

@@ -4,9 +4,9 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
-import com.callsdk.ui.FirebaseMessageSender;
-import com.callsdk.ui.FirebaseMessagingService;
-import com.callsdk.ui.Keys;
+import com.callsdk.ui.FirebasePack.FirebaseMessageSender;
+import com.callsdk.ui.FirebasePack.FirebaseMessagingService;
+import com.callsdk.ui.actualCore.Keys;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;
