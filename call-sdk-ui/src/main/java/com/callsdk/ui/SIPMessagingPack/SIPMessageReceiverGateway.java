@@ -3,6 +3,7 @@ package com.callsdk.ui.SIPMessagingPack;
 import com.callsdk.ui.actualCore.CallManager;
 import com.callsdk.ui.FirebasePack.FirebaseMessageReceiver;
 import com.callsdk.ui.FirebaseQuearyPack.CallUser;
+import com.callsdk.ui.actualCore.Keys;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -12,7 +13,7 @@ public class SIPMessageReceiverGateway implements MessageReceiverGateway {
     FirebaseMessageReceiver firebaseMessageReceiver;
 
 
-    MessageReceiverGatewayListener messageReceiverGatewayListener;
+    SIPMessageReceiverGatewayListener SIPMessageReceiverGatewayListener;
 
     // TODO: 1
 //     public SIPMessageReceiverGateway(SIPMessageReceiverGatewayInterface sipMessageReceiverGatewayInterface) {
@@ -24,8 +25,8 @@ public class SIPMessageReceiverGateway implements MessageReceiverGateway {
         firebaseMessageReceiver.connectSIPInterfaceEvents(this);
     }
 
-    public void setMessageReceiverGatewayListener(MessageReceiverGatewayListener messageReceiverGatewayListener) {
-        this.messageReceiverGatewayListener = messageReceiverGatewayListener;
+    public void setMessageReceiverGatewayListener(SIPMessageReceiverGatewayListener SIPMessageReceiverGatewayListener) {
+        this.SIPMessageReceiverGatewayListener = SIPMessageReceiverGatewayListener;
     }
 
 
@@ -37,37 +38,37 @@ public class SIPMessageReceiverGateway implements MessageReceiverGateway {
     @Override
     public void startCallFromOtherUserMessageReceived(Map<String, Object> startCallMessage) {
         Integer callType;
-        String otherUserId = (String) startCallMessage.get("myUserId");
-        Object callTypeObject = startCallMessage.get("call-type");
+        String otherUserId = (String) startCallMessage.get(Keys.MY_USER_ID_KEY);
+        Object callTypeObject = startCallMessage.get(Keys.CALL_DASH_TYPE);
         if (callTypeObject instanceof Long) {
             Long f = (Long) callTypeObject;
              callType = f.intValue();
         }
         else
         {
-            callType = (Integer) startCallMessage.get("call-type");
+            callType = (Integer) startCallMessage.get(Keys.CALL_DASH_TYPE);
         }
-        Object callUser = startCallMessage.get("myUserObject");
+        Object callUser = startCallMessage.get(Keys.MY_USER_OBJECT);
         if (callUser instanceof HashMap) {
             HashMap<String, Object> callUserHashMap = (HashMap<String, Object>) callUser;
             CallUser otherUserCallUserObject = new CallUser();
-            otherUserCallUserObject.uid = (String) callUserHashMap.get("uid");
-            otherUserCallUserObject.email = (String) callUserHashMap.get("email");
-            otherUserCallUserObject.username = (String) callUserHashMap.get("username");
+            otherUserCallUserObject.uid = (String) callUserHashMap.get(Keys.UID);
+            otherUserCallUserObject.email = (String) callUserHashMap.get(Keys.EMAIL);
+            otherUserCallUserObject.username = (String) callUserHashMap.get(Keys.USERNAME);
             CallManager.getInstance();
             CallManager.setOtherCallUser(otherUserCallUserObject);
         }
-        messageReceiverGatewayListener.onStartCallMessageReceived(otherUserId, callType);
+        SIPMessageReceiverGatewayListener.onStartCallMessageReceived(otherUserId, callType);
     }
 
     @Override
     public void otherUserReadyMessageReceived(HashMap<String, Object> otherUserReadyMessage) {
-        messageReceiverGatewayListener.onOtherUserReadyMessageReceived();
+        SIPMessageReceiverGatewayListener.onOtherUserReadyMessageReceived();
     }
 
     @Override
     public void hangupMessageReceived(HashMap<String, Object> hangupMessageReceived) {
-        messageReceiverGatewayListener.onHangupMessageReceived();
+        SIPMessageReceiverGatewayListener.onHangupMessageReceived();
     }
 
     @Override
@@ -86,36 +87,36 @@ public class SIPMessageReceiverGateway implements MessageReceiverGateway {
             callType = (Integer) acceptCallMessage.get("call-type");
         }*/
 
-        messageReceiverGatewayListener.onAcceptCallMessageReceived();
+        SIPMessageReceiverGatewayListener.onAcceptCallMessageReceived();
     }
 
     @Override
     public void declineCallMessageReceived(HashMap<String, Object> declineCallMessage) {
-        messageReceiverGatewayListener.onDeclineCallMessageReceived();
+        SIPMessageReceiverGatewayListener.onDeclineCallMessageReceived();
     }
 
     @Override
     public void disconnectWithErrorMessageReceived(HashMap<String, Object> declineCallMessage) {
-        messageReceiverGatewayListener.onDisconnectWithErrorMessageReceived();
+        SIPMessageReceiverGatewayListener.onDisconnectWithErrorMessageReceived();
     }
 
     @Override
     public void callCancelled(HashMap<String, Object> cancelCallMessage) {
-        messageReceiverGatewayListener.onCancelCallMessageReceived();
+        SIPMessageReceiverGatewayListener.onCancelCallMessageReceived();
     }
 
     @Override
     public void requestToSwitchToVideoCallReceived(HashMap<String, Object> requestForVideoCallMessage) {
-        messageReceiverGatewayListener.onRequestToSwitchToVideoCallMessageReceived();
+        SIPMessageReceiverGatewayListener.onRequestToSwitchToVideoCallMessageReceived();
     }
 
     @Override
     public void requestToVideoCallDenied(HashMap<String, Object> requestForVideoCallDeniedMessage) {
-        messageReceiverGatewayListener.onRequestToSwitchToVideoCallDenied();
+        SIPMessageReceiverGatewayListener.onRequestToSwitchToVideoCallDenied();
     }
 
     @Override
     public void requestToVideoCallCancelled(HashMap<String, Object> requestForVideoCallCancelled) {
-        messageReceiverGatewayListener.onRequestToSwitchToVideoCallCancelled();
+        SIPMessageReceiverGatewayListener.onRequestToSwitchToVideoCallCancelled();
     }
 }

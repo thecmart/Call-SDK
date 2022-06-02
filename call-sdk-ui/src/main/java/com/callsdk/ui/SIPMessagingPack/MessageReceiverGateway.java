@@ -8,7 +8,7 @@ public interface MessageReceiverGateway {
     // This interface transfers all of the messages from the FirebaseMessageReceiver to the
     // SIPMessageReceiverGateway. SIP means Session Information Protocol. These are all of the
     // messages that involve the call being set up and managed.
-    void setMessageReceiverGatewayListener(MessageReceiverGatewayListener messageReceiverGatewayListener);
+    void setMessageReceiverGatewayListener(SIPMessageReceiverGatewayListener SIPMessageReceiverGatewayListener);
 
     void startCallFromOtherUserMessageReceived(Map<String, Object> message);
 

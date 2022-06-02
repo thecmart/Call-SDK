@@ -43,6 +43,8 @@
     <string name="pref_speakerphone_dlg">Speakerphone.</string>
     <string name="pref_speakerphone_default">auto</string>
 
+    <string name="firestream_prod_users">firestream/prod/users</string>
+
     <string name="channel_error_title">Connection error</string>
     <string name="ok">OK</string>
 
@@ -57,6 +59,7 @@
     <string name="favorites">Favorites</string>
     <string name="no_favorites">No favorites</string>
     <string name="title_activity_ringing">RingingActivity</string>
+
     <!-- Strings used for fragments for navigation -->
     <string name="first_fragment_label">First Fragment</string>
     <string name="second_fragment_label">Second Fragment</string>
@@ -66,4 +69,55 @@
     <string name="hello_first_fragment">Hello first fragment</string>
     <string name="hello_second_fragment">Hello second fragment. Arg: %1$s</string>
 
+    <!-- Actual Core -->
+    <string name="remote_hangup_triggered">Remote hangup triggered</string>
+    <string name="capturer_is_not_camera">Will not switch camera, video capturer is not a camera</string>
+
+    <!-- Actual UI -->
+    <string name="start_call_receiver">Start call as receiver triggered</string>
+    <string name="FCM_fail">Fetching FCM registration token failed</string>
+    <string name="token_colon">TOKEN: </string>
+    <string name="failed_colon">Failed: </string>
+    <string name="call_user_is_null">onCancelled: Error: CallUser object is null!</string>
+    <string name="error_multiple_users">Error: Cannot have multiple users with the same email address!</string>
+    <string name="no_email_found">Error: No user with this email address found!</string>
+    <string name="email_is_null">User Email is Null</string>
+    <string name="user_is_null">User is Null</string>
+    <string name="signin_anonymously_success">signInAnonymously:success</string>
+    <string name="signin_anonymously_failure">signInAnonymously:failure</string>
+    <string name="authentication_failed">Authentication failed.</string>
+    <string name="offer_received">Offer to start call message received. Switching to RingingActivity</string>
+
+    <string name="start_call_receiver_triggered">start call as receiver triggered</string>
+    <string name="other_user_ready">Other user ready message received</string>
+    <string name="target_is_null">Dropping frame in wrapper because target is null.</string>
+    <string name="set_swapped_feeds">setSwappedFeeds: </string>
+    <string name="no_signaling_type_present">No signaling-type present in message!</string>
+
+    <string name="ice_candidate_received">Ice candidate message received</string>
+    <string name="offer_sdp_received">Offer sdp message received</string>
+    <string name="answer_sdp_received">Answer sdp message received</string>
+    <string name="start_call_message_received">Start call from other user message received</string>
+    <string name="other_user_ready_message_received">Other user ready message received</string>
+    <string name="remote_hangup">Remote hangup triggered</string>
+    <string name="other_user_call_accepted">Call accepted by other user</string>
+    <string name="other_user_call_declined">Call declined by other user</string>
+    <string name="error_other_user_disconnected">Other user disconnected with error</string>
+    <string name="other_user_call_cancelled">Call cancelled by other user</string>
+    <string name="request_switch_to_video">Request to switch to video call received</string>
+    <string name="request_switch_video_denied">Request to switch to video call denied</string>
+    <string name="request_switch_video_cancelled">Request to switch to video call cancelled</string>
+    <string name="unknown_signalling_type">Unknown signaling type: </string>
+
+    <string name="failed_to_send">Failed to send </string>
+    <string name="message_to_other_user"> message to other user. Error: </string>
+    <string name="no_error_message"> message to other user. No error message given.</string>
+    <string name="failed_uid_is_null">setTokenOnFirebase: FAILED because Uid is null</string>
+    <string name="fcm_registration_token_fail">Fetching FCM registration token failed</string>
+    <string name="token_not_updated_registration_is_null">Token not updated on firebase because user is null</string>
+
+    <string name="incoming_video_call">Incoming Video Call</string>
+    <string name="incoming_voice_call">Incoming Voice Call</string>
+
+    <string name="webrtc_high_profile_enabled">WebRTC-H264HighProfile/Enabled/</string>
 </resources>

@@ -14,6 +14,7 @@ import android.os.Vibrator;
 
 import androidx.core.app.NotificationCompat;
 
+import com.callsdk.ui.actualCore.Keys;
 import com.callsdk.ui.actualUI.ConnectActivity;
 import com.google.firebase.messaging.RemoteMessage;
 import com.webrtc.call_sdk_ui.R;
@@ -46,7 +47,7 @@ public class FirebaseMessagingService extends com.google.firebase.messaging.Fire
 
         int resourceImage = R.drawable.icon;
 
-        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "CHANNEL_ID");
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, Keys.CHANNEL_ID);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
 //            builder.setSmallIcon(R.drawable.icontrans);
             builder.setSmallIcon(resourceImage);
@@ -76,10 +77,10 @@ public class FirebaseMessagingService extends com.google.firebase.messaging.Fire
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
         {
-            String channelId = "Your_channel_id";
+            String channelId = Keys.YOUR_CHANNEL_ID;
             NotificationChannel channel = new NotificationChannel(
                     channelId,
-                    "Channel human readable title",
+                    Keys.CHANNEL_READABLE_TITLE,
                     NotificationManager.IMPORTANCE_HIGH);
             mNotificationManager.createNotificationChannel(channel);
             builder.setChannelId(channelId);

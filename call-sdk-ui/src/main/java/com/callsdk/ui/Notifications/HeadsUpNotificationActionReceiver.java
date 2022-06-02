@@ -34,12 +34,12 @@ public class HeadsUpNotificationActionReceiver extends BroadcastReceiver {
     }
 
     private void performClickAction(Context context, String action, Bundle data) throws ClassNotFoundException {
-        if (action.equals(Keys.CALL_RECEIVE_ACTION) && data != null && data.get("type").equals("voip")) {
+        if (action.equals(Keys.CALL_RECEIVE_ACTION) && data != null && data.get(Keys.TYPE).equals(Keys.VOIP)) {
             Intent openIntent = null;
             openIntent = new Intent(context, CallActivity.class);
             openIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             context.startActivity(openIntent);
-        } else if (action.equals(Keys.CALL_RECEIVE_ACTION) && data != null && data.get("type").equals("video")) {
+        } else if (action.equals(Keys.CALL_RECEIVE_ACTION) && data != null && data.get(Keys.TYPE).equals(Keys.VIDEO)) {
             Intent openIntent = null;
             openIntent = new Intent(context, CallActivity.class);
             openIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

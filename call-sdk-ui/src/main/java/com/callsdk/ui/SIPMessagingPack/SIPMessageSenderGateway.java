@@ -21,76 +21,76 @@ public class SIPMessageSenderGateway {
 
     public void sendMessageToStartCall(Integer callType) {
         Map<String, Object> data = new HashMap<>();
-        data.put("type", "message");
-        data.put("call-type", callType);
-        data.put("myUserId", Fire.stream().currentUserId());
-        data.put("myUserObject", CallManager.getInstance().getMyCallUserObject());
-        data.put("signaling-type", Keys.START_CALL);
+        data.put(Keys.TYPE, Keys.MESSAGE);
+        data.put(Keys.CALL_DASH_TYPE, callType);
+        data.put(Keys.MY_USER_ID_KEY, Fire.stream().currentUserId());
+        data.put(Keys.MY_USER_OBJECT, CallManager.getInstance().getMyCallUserObject());
+        data.put(Keys.SIGNALING_TYPE, Keys.START_CALL);
         firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
     }
 
     public void notifyOtherUserReady() {
         Map<String, Object> data = new HashMap<>();
-        data.put("signaling-type", Keys.NOTIFY_OTHER_USER_READY);
-        data.put("call", Fire.stream().currentUserId());
-        data.put("type", "message");
+        data.put(Keys.SIGNALING_TYPE, Keys.NOTIFY_OTHER_USER_READY);
+        data.put(Keys.CALL, Fire.stream().currentUserId());
+        data.put(Keys.TYPE, Keys.MESSAGE);
         firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
     }
 
     public void hangup() {
         Map<String, Object> data = new HashMap<>();
-        data.put("signaling-type", Keys.HANGUP);
-        data.put("call", null);
-        data.put("type", "message");
+        data.put(Keys.SIGNALING_TYPE, Keys.HANGUP);
+        data.put(Keys.CALL, null);
+        data.put(Keys.TYPE, Keys.MESSAGE);
         firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
     }
 
     public void acceptCall() {
         Map<String, Object> data = new HashMap<>();
-        data.put("type", "message");
-        data.put("signaling-type", Keys.ACCEPT_CALL);
+        data.put(Keys.TYPE, Keys.MESSAGE);
+        data.put(Keys.SIGNALING_TYPE, Keys.ACCEPT_CALL);
         firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
     }
 
     public void declineCall() {
         Map<String, Object> data = new HashMap<>();
-        data.put("type", "message");
-        data.put("signaling-type", Keys.DECLINE_CALL);
+        data.put(Keys.TYPE, Keys.MESSAGE);
+        data.put(Keys.SIGNALING_TYPE, Keys.DECLINE_CALL);
         firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
     }
 
     public void disconnectWithError() {
         Map<String, Object> data = new HashMap<>();
-        data.put("type", "message");
-        data.put("signaling-type", Keys.DISCONNECT_WITH_ERROR);
+        data.put(Keys.TYPE, Keys.MESSAGE);
+        data.put(Keys.SIGNALING_TYPE, Keys.DISCONNECT_WITH_ERROR);
         firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
     }
 
     public void cancelCall() {
         Map<String, Object> data = new HashMap<>();
-        data.put("type", "message");
-        data.put("signaling-type", Keys.CALL_CANCELLED);
+        data.put(Keys.TYPE, Keys.MESSAGE);
+        data.put(Keys.SIGNALING_TYPE, Keys.CALL_CANCELLED);
         firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
     }
 
     public void sendRequestToSwitchToVideoCall() {
         Map<String, Object> data = new HashMap<>();
-        data.put("type", "message");
-        data.put("signaling-type", Keys.REQUEST_SWITCH_TO_VIDEO_CALL);
+        data.put(Keys.TYPE, Keys.MESSAGE);
+        data.put(Keys.SIGNALING_TYPE, Keys.REQUEST_SWITCH_TO_VIDEO_CALL);
         firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
     }
 
     public void videoCallRequestDeclined() {
         Map<String, Object> data = new HashMap<>();
-        data.put("type", "message");
-        data.put("signaling-type", Keys.REQUEST_VIDEO_CALL_DENIED);
+        data.put(Keys.TYPE, Keys.MESSAGE);
+        data.put(Keys.SIGNALING_TYPE, Keys.REQUEST_VIDEO_CALL_DENIED);
         firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
     }
 
     public void cancelRequestForVideoCall() {
         Map<String, Object> data = new HashMap<>();
-        data.put("type", "message");
-        data.put("signaling-type", Keys.REQUEST_VIDEO_CALL_CANCELLED);
+        data.put(Keys.TYPE, Keys.MESSAGE);
+        data.put(Keys.SIGNALING_TYPE, Keys.REQUEST_VIDEO_CALL_CANCELLED);
         firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
     }
 }

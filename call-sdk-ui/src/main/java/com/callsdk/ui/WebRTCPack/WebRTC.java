@@ -3,10 +3,12 @@ package com.callsdk.ui.WebRTCPack;
 import android.content.Context;
 import android.util.Log;
 
-import com.callsdk.ui.actualUI.SurfaceViewWrapper;
 import com.callsdk.ui.actualCore.CallManager;
 import com.callsdk.ui.actualCore.CameraSwitcher;
 import com.callsdk.ui.actualCore.Config;
+import com.callsdk.ui.actualCore.Keys;
+import com.callsdk.ui.actualUI.SurfaceViewWrapper;
+import com.webrtc.call_sdk_ui.R;
 
 import org.webrtc.AudioSource;
 import org.webrtc.AudioTrack;
@@ -61,7 +63,7 @@ public class WebRTC {
         // Initialize peer connection factory.
         PeerConnectionFactory.InitializationOptions initializationOptions = PeerConnectionFactory.InitializationOptions.builder(context)
                 .setEnableInternalTracer(true)
-                .setFieldTrials("WebRTC-H264HighProfile/Enabled/")
+                .setFieldTrials(Config.getContext().getString(R.string.webrtc_high_profile_enabled))
                 .createInitializationOptions();
         PeerConnectionFactory.initialize(initializationOptions);
 
@@ -94,7 +96,7 @@ public class WebRTC {
             videoCapturer.initialize(surfaceTextureHelper, context, videoSource.getCapturerObserver());
             videoCapturer.startCapture(1240, 720, 30);
 
-            localVideoTrack = factory.createVideoTrack(Fire.stream().currentUserId() + "video", videoSource);
+            localVideoTrack = factory.createVideoTrack(Fire.stream().currentUserId() + Keys.VIDEO, videoSource);
             localVideoTrack.addSink(localVideoView);
         }
 
@@ -107,9 +109,9 @@ public class WebRTC {
             @Override
             public void onIceCandidate(IceCandidate iceCandidate) {
                 Map<String, Object> ice = new HashMap<>();
-                ice.put("label", iceCandidate.sdpMLineIndex);
-                ice.put("id", iceCandidate.sdpMid);
-                ice.put("sdp", iceCandidate.sdp);
+                ice.put(Keys.LABEL, iceCandidate.sdpMLineIndex);
+                ice.put(Keys.ID, iceCandidate.sdpMid);
+                ice.put(Keys.SDP, iceCandidate.sdp);
                 CallManager.getInstance().sendIceCandidates(ice);
             }
 
@@ -134,7 +136,7 @@ public class WebRTC {
         // Create audio track.
         MediaConstraints audioConstraints = new MediaConstraints();
         AudioSource audioSource = factory.createAudioSource(audioConstraints);
-        localAudioTrack = factory.createAudioTrack(Fire.stream().currentUserId() + "audio", audioSource);
+        localAudioTrack = factory.createAudioTrack(Fire.stream().currentUserId() + Keys.AUDIO, audioSource);
         peerConnection.setAudioRecording(true);
         peerConnection.setAudioPlayout(true);
 
@@ -157,12 +159,12 @@ public class WebRTC {
     private void doCall() {
 
         MediaConstraints mediaConstraints = new MediaConstraints();
-        mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveAudio", "true"));
+        mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair(Keys.OFFER_RECEIVE_AUDIO, Keys.TRUE));
         if (callType == 1) {
-            mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveVideo", "true"));
+            mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair(Keys.OFFER_RECEIVE_VIDEO, Keys.TRUE));
         }
         else {
-            mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveVideo", "false"));
+            mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair(Keys.OFFER_RECEIVE_VIDEO, Keys.FALSE));
         }
         peerConnection.createOffer(new SimpleSdpObserver() {
 
@@ -175,7 +177,7 @@ public class WebRTC {
 
             @Override
             public void onCreateFailure(String s) {
-                Log.d("OFFER", s);
+                Log.d(Keys.OFFER, s);
             }
         }, mediaConstraints);
     }
@@ -221,8 +223,8 @@ public class WebRTC {
     public void offerReceived(String sdp) {
         // In response to receiving an offer SDP, the offer SDP is added to the session description and the answer SDP is created and sent to the caller.
         MediaConstraints mediaConstraints = new MediaConstraints();
-        mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveAudio", "true"));
-        mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveVideo", "true"));
+        mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair(Keys.OFFER_RECEIVE_AUDIO, Keys.TRUE));
+        mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair(Keys.OFFER_RECEIVE_VIDEO, Keys.TRUE));
         peerConnection.setRemoteDescription(new SimpleSdpObserver(), new SessionDescription(SessionDescription.Type.OFFER, sdp));
         peerConnection.createAnswer(new SimpleSdpObserver() {
             @Override
@@ -240,8 +242,8 @@ public class WebRTC {
 
     // Here the ICE candidates that are received are sent the the peer connection.
     public void iceCandidateReceived(HashMap<String, Object> currentIceCandidate) {
-        Log.d("WEBRTCD", "Ice added");
-        peerConnection.addIceCandidate(new IceCandidate((String) currentIceCandidate.get("id"), Integer.parseInt(currentIceCandidate.get("label") + ""), (String) currentIceCandidate.get("sdp")));
+        Log.d(Keys.WEBRTCD, Keys.ICE_ADDED);
+        peerConnection.addIceCandidate(new IceCandidate((String) currentIceCandidate.get(Keys.ID), Integer.parseInt(currentIceCandidate.get(Keys.LABEL) + ""), (String) currentIceCandidate.get(Keys.SDP)));
     }
 
     // Triggered if the other caller ends the call.

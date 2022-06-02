@@ -7,14 +7,15 @@ import android.util.Log;
 
 import com.callsdk.ui.FirebaseQuearyPack.CallUser;
 import com.callsdk.ui.SIPMessagingPack.MessageReceiverGateway;
-import com.callsdk.ui.SIPMessagingPack.MessageReceiverGatewayListener;
+import com.callsdk.ui.SIPMessagingPack.SIPMessageReceiverGatewayListener;
 import com.callsdk.ui.SIPMessagingPack.SIPMessageReceiverGateway;
 import com.callsdk.ui.SIPMessagingPack.SIPMessageSenderGateway;
-import com.callsdk.ui.actualUI.SurfaceViewWrapper;
-import com.callsdk.ui.WebRTCPack.WebRTC;
 import com.callsdk.ui.WebRTCMessagingPack.WebRTCMessageReceiverGateway;
 import com.callsdk.ui.WebRTCMessagingPack.WebRTCMessageReceiverGatewayInterface;
 import com.callsdk.ui.WebRTCMessagingPack.WebRTCMessageSenderGateway;
+import com.callsdk.ui.WebRTCPack.WebRTC;
+import com.callsdk.ui.actualUI.SurfaceViewWrapper;
+import com.webrtc.call_sdk_ui.R;
 
 import org.webrtc.EglBase;
 import org.webrtc.SessionDescription;
@@ -22,7 +23,7 @@ import org.webrtc.SessionDescription;
 import java.util.HashMap;
 import java.util.Map;
 
-public class CallManager implements MessageReceiverGatewayListener, WebRTCMessageReceiverGatewayInterface {
+public class CallManager implements SIPMessageReceiverGatewayListener, WebRTCMessageReceiverGatewayInterface {
 
     public CallDelegate callDelegate;
     private static final CallManager instance = new CallManager();
@@ -44,7 +45,7 @@ public class CallManager implements MessageReceiverGatewayListener, WebRTCMessag
         return instance;
     }
 
-    public void setMessageReceiverGateway(MessageReceiverGateway gateway) {
+    public void setSIPMessageReceiverGateway(MessageReceiverGateway gateway) {
         sipMessageReceiver = gateway;
         gateway.setMessageReceiverGatewayListener(this);
     }
@@ -185,7 +186,8 @@ public class CallManager implements MessageReceiverGatewayListener, WebRTCMessag
 
     @Override
     public void onHangupMessageReceived() {
-        Log.d(TAG, "Remote hangup triggered");
+        // "Remote hangup triggered"
+        Log.d(TAG, Config.getContext().getString(R.string.remote_hangup_triggered));
         remoteHangupTriggered();
     }
 
@@ -289,7 +291,7 @@ public class CallManager implements MessageReceiverGatewayListener, WebRTCMessag
 
     // This method is not currently used but was created in case the other phone has a critical error that forces it to crash.
     public void disconnectWithOtherPhoneErrorMessage(String message) {
-        Log.d("ERROR", message);
+        Log.d(Keys.ERROR, message);
         Map<String, Object> map = new HashMap<>();
         map.put(Keys.ERROR_MESSAGE, map);
         activityMessenger.messageFromCallManager(InternalMessageType.Disconnect_With_Remote_Error, map);

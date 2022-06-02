@@ -2,6 +2,8 @@ package com.callsdk.ui.actualCore;
 
 import android.util.Log;
 
+import com.webrtc.call_sdk_ui.R;
+
 import org.webrtc.CameraVideoCapturer;
 import org.webrtc.VideoCapturer;
 
@@ -16,7 +18,7 @@ public class CameraSwitcher {
             cameraVideoCapturer.switchCamera(null);
         }
         else {
-            Log.d(Keys.TAG, "Will not switch camera, video capturer is not a camera");
+            Log.d(Keys.TAG, Config.getContext().getString(R.string.capturer_is_not_camera));
         }
     }
 }

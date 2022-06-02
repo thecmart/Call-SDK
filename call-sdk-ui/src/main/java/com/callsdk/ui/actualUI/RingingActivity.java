@@ -90,7 +90,7 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
             intent.putExtra(Keys.INITIATOR, initiator);
             intent.putExtra(Keys.MY_USER_ID, Fire.stream().currentUserId());
             intent.putExtra(Keys.OTHER_USER, otherUserId);
-            Log.d(Keys.TAG, "start call as receiver triggered");
+            Log.d(Keys.TAG, getString(R.string.start_call_receiver_triggered));
             startActivity(intent);
          }
       });
@@ -157,7 +157,7 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          startActivity(intent);
       }
       else if (internalMessageTypeEnum == InternalMessageType.Other_User_Ready) {
-         Log.d(Keys.TAG, "Other user ready message received");
+         Log.d(Keys.TAG, getString(R.string.other_user_ready));
          timer.cancel();
          initiator = true;
          Intent intent = new Intent(RingingActivity.this, CallActivity.class);

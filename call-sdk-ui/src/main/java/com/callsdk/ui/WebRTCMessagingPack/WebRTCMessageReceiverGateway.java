@@ -1,6 +1,7 @@
 package com.callsdk.ui.WebRTCMessagingPack;
 
 import com.callsdk.ui.FirebasePack.FirebaseMessageReceiver;
+import com.callsdk.ui.actualCore.Keys;
 
 import java.util.HashMap;
 
@@ -29,13 +30,13 @@ public class WebRTCMessageReceiverGateway implements WebRTCMessageReceiverInterf
 
     @Override
     public void offerSDPReceived(HashMap<String, Object> offerSDP) {
-        String sdp = (String) (offerSDP.get("desc"));
+        String sdp = (String) (offerSDP.get(Keys.DESC));
         webRTCMessageReceiverGateway.onOfferSDPReceived(sdp);
     }
 
     @Override
     public void answerSDPReceived(HashMap<String, Object> answerSDP) {
-        String sdp = (String) (answerSDP.get("desc"));
+        String sdp = (String) (answerSDP.get(Keys.DESC));
         webRTCMessageReceiverGateway.onAnswerSDPReceived(sdp);
     }
 }

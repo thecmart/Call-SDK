@@ -6,11 +6,13 @@ import androidx.annotation.NonNull;
 
 import com.callsdk.ui.FirebasePack.FirebaseMessageSender;
 import com.callsdk.ui.FirebasePack.FirebaseMessagingService;
+import com.callsdk.ui.actualCore.Config;
 import com.callsdk.ui.actualCore.Keys;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.messaging.FirebaseMessaging;
+import com.webrtc.call_sdk_ui.R;
 
 public class MyFirebaseIdService extends FirebaseMessagingService {
 
@@ -22,7 +24,7 @@ public class MyFirebaseIdService extends FirebaseMessagingService {
             @Override
             public void onComplete(@NonNull Task<String> task) {
                 if (!task.isSuccessful()) {
-                    Log.w(Keys.TAG, "Fetching FCM registration token failed", task.getException());
+                    Log.w(Keys.TAG, Config.getContext().getString(R.string.fcm_registration_token_fail), task.getException());
                     return;
                 }
 
@@ -36,11 +38,11 @@ public class MyFirebaseIdService extends FirebaseMessagingService {
                     firebaseMessageSender.setTokenOnFirebase(tokenObject);
 
                     // Log and toast
-                    String msg = "TOKEN: " + token;
+                    String msg = Config.getContext().getString(R.string.token_colon)+ token;
                     Log.d(Keys.TAG, msg);
                 }
                 else {
-                    Log.d(Keys.TAG, "Token not updated on firebase because user is null");
+                    Log.d(Keys.TAG, Config.getContext().getString(R.string.token_not_updated_registration_is_null));
                 }
             }
         });

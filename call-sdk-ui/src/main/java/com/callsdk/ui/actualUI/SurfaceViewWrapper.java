@@ -2,6 +2,9 @@ package com.callsdk.ui.actualUI;
 
 import static com.callsdk.ui.actualCore.Keys.TAG;
 
+import com.callsdk.ui.actualCore.Config;
+import com.webrtc.call_sdk_ui.R;
+
 import org.webrtc.Logging;
 import org.webrtc.VideoFrame;
 import org.webrtc.VideoSink;
@@ -16,7 +19,7 @@ public class SurfaceViewWrapper implements VideoSink {
     public void onFrame(VideoFrame videoFrame) {
 
         if (target == null) {
-            Logging.d(TAG, "Dropping frame in wrapper because target is null.");
+            Logging.d(TAG, Config.getContext().getString(R.string.target_is_null));
             return;
         }
 

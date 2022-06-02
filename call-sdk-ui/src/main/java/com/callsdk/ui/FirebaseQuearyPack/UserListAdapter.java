@@ -71,8 +71,8 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.UserVi
                     CallManager.getInstance().setOtherCallUser(callUsers.get(position));
                     Intent i = new Intent(context, ConnectActivity.class);
                     i.putExtra(Keys.USER_SELECTED, Keys.USER_SELECTED);
-                    i.putExtra("user_to_be_called", textViewUserUID.getText().toString());
-                    i.putExtra("name_to_be_called", textViewUserName.getText().toString());
+                    i.putExtra(Keys.USER_TO_BE_CALLED, textViewUserUID.getText().toString());
+                    i.putExtra(Keys.NAME_TO_BE_CALLED, textViewUserName.getText().toString());
                     context.startActivity(i);
                 }
             });

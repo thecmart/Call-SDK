@@ -16,6 +16,7 @@ import android.os.Vibrator;
 
 import androidx.core.app.NotificationCompat;
 
+import com.callsdk.ui.actualCore.Config;
 import com.callsdk.ui.actualUI.ConnectActivity;
 import com.callsdk.ui.Notifications.HeadsUpNotificationActionReceiver;
 import com.callsdk.ui.actualCore.Keys;
@@ -29,8 +30,8 @@ public class MyFireBaseMessagingService extends FirebaseMessagingService {
 
 
     NotificationManager mNotificationManager;
-    private String CHANNEL_ID = "VoipChannel";
-    private String CHANNEL_NAME = "Voip Channel";
+    private String VOIP_CHANNEL_ID = Keys.VOIP_CHANNEL_ID;
+    private String VOIP_CHANNEL_NAME = Keys.VOIP_CHANNEL_NAME;
 
     @Override
     public void onMessageReceived(RemoteMessage remoteMessage) {
@@ -82,17 +83,17 @@ public class MyFireBaseMessagingService extends FirebaseMessagingService {
         try {
             Intent receiveCallAction = new Intent(this, HeadsUpNotificationActionReceiver.class);
             receiveCallAction.putExtra(Keys.CALL_RESPONSE_ACTION_KEY, Keys.CALL_RECEIVE_ACTION);
-            receiveCallAction.putExtra(Keys.OTHER_USER, remoteMessage.getData().get("userUid"));
-            receiveCallAction.putExtra(Keys.OTHER_USER_NAME, remoteMessage.getData().get("userName"));
-            receiveCallAction.putExtra(Keys.CALL_TYPE, remoteMessage.getData().get("callType"));
-            receiveCallAction.setAction("RECEIVE_CALL");
+            receiveCallAction.putExtra(Keys.OTHER_USER, remoteMessage.getData().get(Keys.USER_UID));
+            receiveCallAction.putExtra(Keys.OTHER_USER_NAME, remoteMessage.getData().get(Keys.USER_NAME));
+            receiveCallAction.putExtra(Keys.CALL_TYPE, remoteMessage.getData().get(Keys.CALL_TYPE_KEY));
+            receiveCallAction.setAction(Keys.RECEIVE_CALL);
 
             Intent cancelCallAction = new Intent(this, HeadsUpNotificationActionReceiver.class);
             cancelCallAction.putExtra(Keys.CALL_RESPONSE_ACTION_KEY, Keys.CALL_CANCEL_ACTION);
-            cancelCallAction.putExtra(Keys.OTHER_USER, remoteMessage.getData().get("userUid"));
-            cancelCallAction.putExtra(Keys.OTHER_USER_NAME, remoteMessage.getData().get("userName"));
-            cancelCallAction.putExtra(Keys.CALL_TYPE, remoteMessage.getData().get("callType"));
-            cancelCallAction.setAction("CANCEL_CALL");
+            cancelCallAction.putExtra(Keys.OTHER_USER, remoteMessage.getData().get(Keys.USER_UID));
+            cancelCallAction.putExtra(Keys.OTHER_USER_NAME, remoteMessage.getData().get(Keys.USER_NAME));
+            cancelCallAction.putExtra(Keys.CALL_TYPE, remoteMessage.getData().get(Keys.CALL_TYPE_KEY));
+            cancelCallAction.setAction(Keys.CANCEL_CALL);
 
             PendingIntent receiveCallPendingIntent = PendingIntent.getBroadcast(this, 1200, receiveCallAction, PendingIntent.FLAG_UPDATE_CURRENT);
             PendingIntent cancelCallPendingIntent = PendingIntent.getBroadcast(this, 1201, cancelCallAction, PendingIntent.FLAG_UPDATE_CURRENT);
@@ -101,25 +102,26 @@ public class MyFireBaseMessagingService extends FirebaseMessagingService {
             NotificationCompat.Builder notificationBuilder = null;
             String contentTitle = null;
             if (remoteMessage.getData() != null) {
-                String callType = remoteMessage.getData().get("callType");
+                String callType = remoteMessage.getData().get(Keys.CALL_TYPE_KEY);
                 if (callType != null) {
+                    // TODO must fix the callType numbering issue
                     if (callType.equals("1")) {
-                        contentTitle = "Incoming Video Call";
+                        contentTitle = Config.getContext().getString(R.string.incoming_video_call);
                     }
                     else {
-                        contentTitle = "Incoming Voice Call";
+                        contentTitle = Config.getContext().getString(R.string.incoming_voice_call);
                     }
                 }
 
-                notificationBuilder = new NotificationCompat.Builder(this, CHANNEL_ID)
+                notificationBuilder = new NotificationCompat.Builder(this, VOIP_CHANNEL_ID)
                         .setContentText("Alpha")
                         // .setContentText(remoteMessage.getData().get("userName"))
                         .setContentTitle(contentTitle)
                         .setSmallIcon(R.drawable.rectangular_rounded_background_green)
                         .setPriority(NotificationCompat.PRIORITY_HIGH)
                         .setCategory(NotificationCompat.CATEGORY_CALL)
-                        .addAction(R.drawable.rectangular_rounded_background_green, "Receive Call", receiveCallPendingIntent)
-                        .addAction(R.drawable.rectangular_rounded_background_red, "Cancel Call", cancelCallPendingIntent)
+                        .addAction(R.drawable.rectangular_rounded_background_green, Keys.RECEIVE_CALL, receiveCallPendingIntent)
+                        .addAction(R.drawable.rectangular_rounded_background_red, Keys.CANCEL_CALL, cancelCallPendingIntent)
                         .setAutoCancel(true)
                         // .setSound(Uri.parse("android.resource://" + this.getPackageName() + "/" + R.raw.voip_ringtone))
                         .setFullScreenIntent(pendingIntent, true);
@@ -158,8 +160,8 @@ Create notification channel if OS version is greater than or equal to Oreo
 */
     public void createChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            NotificationChannel channel = new NotificationChannel(CHANNEL_ID, CHANNEL_NAME, NotificationManager.IMPORTANCE_HIGH);
-            channel.setDescription("Call Notifications");
+            NotificationChannel channel = new NotificationChannel(VOIP_CHANNEL_ID, VOIP_CHANNEL_NAME, NotificationManager.IMPORTANCE_HIGH);
+            channel.setDescription(Keys.CALL_NOTIFICATIONS);
             // channel.setSound(Uri.parse("android.resource://" + this.getPackageName() + "/" + R.raw.voip_ringtone),
             new AudioAttributes.Builder().setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                     .setLegacyStreamType(AudioManager.STREAM_RING)

@@ -162,7 +162,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         loginButton.setVisibility(View.GONE);
         logoutButton.setVisibility(View.GONE);
 
-        apiService = Client.getClient("https://fcm.googleapis.com/").create(APIService.class);
+        apiService = Client.getClient(Keys.GOOGLE_APIS).create(APIService.class);
 
         // https://fcm.googleapis.com/
         // https://fcm.googleapis.com/fcm/send/
@@ -170,11 +170,12 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
             @Override
             public void onClick(View view) {
-                FirebaseDatabase.getInstance().getReference().child("Tokens").child(userId.getText().toString().trim()).child("token").addListenerForSingleValueEvent(new ValueEventListener() {
+                FirebaseDatabase.getInstance().getReference().child(Keys.TOKENS).child(userId.getText().toString().trim()).child(Keys.TOKEN).addListenerForSingleValueEvent(new ValueEventListener() {
                     @Override
                     public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                         String usertoken = dataSnapshot.getValue(String.class);
                         // HERE WE SEND A NOTIFICATION TO THE OTHER PHONE TO START THE CALL
+                        // TODO: Change the way the Call Type coding works.
                         sendNotifications(usertoken, otherUserNameEditText.toString(), userId.getText().toString(), "1");
                     }
 
@@ -284,7 +285,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             @Override
             public void onComplete(@NonNull Task<String> task) {
                 if (!task.isSuccessful()) {
-                    Log.w(Keys.TAG, "Fetching FCM registration token failed", task.getException());
+                    Log.w(Keys.TAG, getString(R.string.FCM_fail), task.getException());
                     return;
                 }
 
@@ -296,14 +297,14 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                 firebaseMessageSender.setTokenOnFirebase(tokenObject);
 
                 // Log and toast
-                String msg = "TOKEN: " + token;
+                String msg = getString(R.string.token_colon) + token;
                 Log.d(Keys.TAG, msg);
             }
         });
     }
 
     public void getUserNameForUID (String userUid) {
-        FirebaseDatabase.getInstance().getReference().child("firestream/prod/users").child(userUid).child("username").addListenerForSingleValueEvent(new ValueEventListener() {
+        FirebaseDatabase.getInstance().getReference().child(Keys.FIRESTREAM_PROD_USERS).child(userUid).child(Keys.USERNAME).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 String userName = dataSnapshot.getValue(String.class);
@@ -329,7 +330,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             public void onResponse(Call<MyResponse> call, Response<MyResponse> response) {
                 if (response.code() == 200) {
                     if (response.body().success != 1) {
-                        Toast.makeText(ConnectActivity.this, "Failed ", Toast.LENGTH_LONG);
+                        Toast.makeText(ConnectActivity.this, getString(R.string.failed_colon), Toast.LENGTH_LONG);
                     }
                 }
             }
@@ -359,7 +360,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             intent.putExtra(Keys.INITIATOR, initiator);
             intent.putExtra(Keys.MY_USER_ID, myUserIdString);
             intent.putExtra(Keys.OTHER_USER, callUserEditText.getText().toString());
-            Log.d(TAG, "start call as receiver triggered" );
+            Log.d(TAG, getString(R.string.start_call_receiver));
             startActivity(intent);
         }
     };
@@ -380,7 +381,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             intent.putExtra(Keys.INITIATOR, initiator);
             intent.putExtra(Keys.MY_USER_ID, myUserIdString);
             intent.putExtra(Keys.OTHER_USER, callUserEditText.getText().toString());
-            Log.d(TAG, "start call as receiver triggered" );
+            Log.d(TAG, getString(R.string.start_call_receiver));
             startActivity(intent);
         }
     };
@@ -420,7 +421,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
     public void getThisUserCallUserObject() {
         String thisUserUid = mAuth.getUid();
-        FirebaseDatabase.getInstance().getReference().child("firestream/prod/users").child(thisUserUid).addListenerForSingleValueEvent(new ValueEventListener() {
+        FirebaseDatabase.getInstance().getReference().child(Keys.FIRESTREAM_PROD_USERS).child(thisUserUid).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 CallUser callUser = dataSnapshot.getValue(CallUser.class);
@@ -429,7 +430,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
             @Override
             public void onCancelled(@NonNull DatabaseError databaseError) {
-                Log.d(TAG, "onCancelled: Error: CallUser object is null!");
+                Log.d(TAG, getString(R.string.call_user_is_null));
             }
         });
     }
@@ -476,11 +477,11 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                     callUsers.add(callUser);
                 }
                 if (callUsers.size() > 1) {
-                    Log.e(TAG, "Error: Cannot have multiple users with the same email address!");
+                    Log.e(TAG, getString(R.string.error_multiple_users));
                     return;
                 }
                 if (callUsers.size() == 0) {
-                    Log.e(TAG, "Error: No user with this email address found!");
+                    Log.e(TAG, getString(R.string.no_email_found));
                     return;
                 }
                 CallUser callUser = callUsers.get(0);
@@ -558,10 +559,10 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                 FirebaseMessageSender firebaseMessageSender = new FirebaseMessageSender();
                 firebaseMessageSender.setEmailInFirebase(user.getEmail());
             } else {
-                Toast.makeText(this, "User Email is Null", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, getString(R.string.email_is_null), Toast.LENGTH_LONG).show();
             }
         } else {
-            Toast.makeText(this, "User is Null", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, getString(R.string.user_is_null), Toast.LENGTH_LONG).show();
         }
     }
 
@@ -571,10 +572,10 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                 FirebaseMessageSender firebaseMessageSender = new FirebaseMessageSender();
                 firebaseMessageSender.setUidInFirebase(user.getUid());
             } else {
-                Toast.makeText(this, "User Email is Null", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, getString(R.string.email_is_null), Toast.LENGTH_LONG).show();
             }
         } else {
-            Toast.makeText(this, "User is Null", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, getString(R.string.user_is_null), Toast.LENGTH_LONG).show();
         }
     }
 
@@ -584,10 +585,10 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                 FirebaseMessageSender firebaseMessageSender = new FirebaseMessageSender();
                 firebaseMessageSender.setUsernameInFirebase(userName);
             } else {
-                Toast.makeText(this, "User Email is Null", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, getString(R.string.email_is_null), Toast.LENGTH_LONG).show();
             }
         } else {
-            Toast.makeText(this, "User is Null", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, getString(R.string.user_is_null), Toast.LENGTH_LONG).show();
         }
     }
 
@@ -599,13 +600,13 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                     public void onComplete(@NonNull Task<AuthResult> task) {
                         if (task.isSuccessful()) {
                             // Sign in success, update UI with the signed-in user's information
-                            Log.d(TAG, "signInAnonymously:success");
+                            Log.d(TAG, getString(R.string.signin_anonymously_success));
                             FirebaseUser user = mAuth.getCurrentUser();
                             // updateUI(user);
                         } else {
                             // If sign in fails, display a message to the user.
-                            Log.w(TAG, "signInAnonymously:failure", task.getException());
-                            Toast.makeText(ConnectActivity.this, "Authentication failed.",
+                            Log.w(TAG, getString(R.string.signin_anonymously_failure), task.getException());
+                            Toast.makeText(ConnectActivity.this, getString(R.string.authentication_failed),
                                     Toast.LENGTH_SHORT).show();
                             // updateUI(null);
                         }
@@ -682,7 +683,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             intent.putExtra(Keys.INITIATOR, initiator);
             intent.putExtra(Keys.MY_USER_ID, myUserIdString);
             intent.putExtra(Keys.OTHER_USER, otherUser);
-            Log.d(TAG, "offer to start call message received. Switching to RingingActivity" );
+            Log.d(TAG, getString(R.string.offer_received) );
             startActivity(intent);
         }
     }

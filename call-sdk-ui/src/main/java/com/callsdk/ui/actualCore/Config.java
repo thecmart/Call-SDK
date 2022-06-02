@@ -1,5 +1,7 @@
 package com.callsdk.ui.actualCore;
 
+import android.content.Context;
+
 import com.callsdk.ui.FirebasePack.FirebaseUserDataRetrievalInterface;
 import com.webrtc.call_sdk_ui.R;
 
@@ -8,6 +10,16 @@ public class Config {
     public static Config instance;
     public static long RING_TIMEOUT_TIME;
     public static long CALL_TIMEOUT_TIME;
+
+    public static Context getContext() {
+        return context;
+    }
+
+    public static void setContext(Context context) {
+        Config.context = context;
+    }
+
+    public static Context context;
     public static FirebaseUserDataRetrievalInterface firebaseUserDataRetrieval;
     public static int defaultProfilePlaceholder = R.drawable.icn_100_profile;
     public static String stunServer;

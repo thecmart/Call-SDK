@@ -270,7 +270,7 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
     // If the user wants to put the video of the other caller into the small window and have his/her
     // video in the large window, or reverse that setup.
     private void setSwappedFeeds(boolean isSwappedFeeds) {
-        Logging.d(TAG, "setSwappedFeeds: " + isSwappedFeeds);
+        Logging.d(TAG, Config.getContext().getString(R.string.set_swapped_feeds) + isSwappedFeeds);
         this.isSwappedFeeds = isSwappedFeeds;
         largeSurfaceViewWrapper.setTarget(isSwappedFeeds ? pipRenderer : fullscreenRenderer);
         smallSurfaceViewWrapper.setTarget(isSwappedFeeds ? fullscreenRenderer : pipRenderer);
