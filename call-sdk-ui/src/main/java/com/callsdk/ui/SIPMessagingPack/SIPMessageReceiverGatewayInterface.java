@@ -3,7 +3,7 @@ package com.callsdk.ui.SIPMessagingPack;
 import java.util.HashMap;
 import java.util.Map;
 
-public interface MessageReceiverGateway {
+public interface SIPMessageReceiverGatewayInterface {
 
     // This interface transfers all of the messages from the FirebaseMessageReceiver to the
     // SIPMessageReceiverGateway. SIP means Session Information Protocol. These are all of the

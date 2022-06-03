@@ -3,7 +3,8 @@ package com.webRTC.webrtc_new;
 import android.app.Application;
 import android.content.Context;
 
-import com.callsdk.ui.SIPMessagingPack.SIPMessageReceiverGateway;
+import com.callsdk.sip.SIPMessageReceiverGateway;
+import com.callsdk.sip.SIPMessageSenderGateway;
 import com.callsdk.ui.actualCore.CallManager;
 import com.callsdk.ui.actualCore.Config;
 import com.callsdk.ui.actualCore.DummyFirebaseUserInterfaceClass;
@@ -38,6 +39,7 @@ public class MainApplication extends Application {
         Config.setStunServer("stun:stun.l.google.com:19302");
 
         CallManager.getInstance().setSIPMessageReceiverGateway(new SIPMessageReceiverGateway());
+        CallManager.getInstance().setSIPMessageSenderGatewayInterface(new SIPMessageSenderGateway());
 
         Context context = this;
         Config.setContext(context);

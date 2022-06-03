@@ -4,7 +4,7 @@ import static com.callsdk.ui.actualUI.VideoCallFragment.TAG;
 
 import android.util.Log;
 
-import com.callsdk.ui.SIPMessagingPack.MessageReceiverGateway;
+import com.callsdk.ui.SIPMessagingPack.SIPMessageReceiverGatewayInterface;
 import com.callsdk.ui.WebRTCMessagingPack.WebRTCMessageReceiverInterface;
 import com.callsdk.ui.actualCore.Config;
 import com.callsdk.ui.actualCore.Keys;
@@ -21,7 +21,7 @@ public class FirebaseMessageReceiver {
 
     public Disposable sender;
     private WebRTCMessageReceiverInterface webRTCMessageReceiver;
-    private MessageReceiverGateway messageReceiver;
+    private SIPMessageReceiverGatewayInterface messageReceiver;
     private static FirebaseMessageReceiver instance;
 
     // We only need one instance of the listener.
@@ -57,7 +57,7 @@ public class FirebaseMessageReceiver {
         this.webRTCMessageReceiver = webRTCMessageReceiverInterface;
     }
 
-    public void connectSIPInterfaceEvents(MessageReceiverGateway messageReceiverGateway) {
+    public void connectSIPInterfaceEvents(SIPMessageReceiverGatewayInterface messageReceiverGateway) {
         this.messageReceiver = messageReceiverGateway;
     }
 
