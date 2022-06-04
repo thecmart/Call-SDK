@@ -9,9 +9,9 @@ import com.callsdk.ui.FirebaseQuearyPack.CallUser;
 import com.callsdk.ui.SIPMessagingPack.SIPMessageReceiverGatewayInterface;
 import com.callsdk.ui.SIPMessagingPack.SIPMessageReceiverGatewayListener;
 import com.callsdk.ui.SIPMessagingPack.SIPMessageSenderGatewayInterface;
-import com.callsdk.ui.WebRTCMessagingPack.WebRTCMessageReceiverGateway;
 import com.callsdk.ui.WebRTCMessagingPack.WebRTCMessageReceiverGatewayInterface;
-import com.callsdk.ui.WebRTCMessagingPack.WebRTCMessageSenderGateway;
+import com.callsdk.ui.WebRTCMessagingPack.WebRTCMessageReceiverGatewayListener;
+import com.callsdk.ui.WebRTCMessagingPack.WebRTCMessageSenderGatewayInterface;
 import com.callsdk.ui.WebRTCPack.WebRTC;
 import com.callsdk.ui.actualUI.SurfaceViewWrapper;
 import com.webrtc.call_sdk_ui.R;
@@ -22,7 +22,7 @@ import org.webrtc.SessionDescription;
 import java.util.HashMap;
 import java.util.Map;
 
-public class CallManager implements SIPMessageReceiverGatewayListener, WebRTCMessageReceiverGatewayInterface {
+public class CallManager implements SIPMessageReceiverGatewayListener, WebRTCMessageReceiverGatewayListener {
 
     public CallDelegate callDelegate;
     private static final CallManager instance = new CallManager();
@@ -33,9 +33,9 @@ public class CallManager implements SIPMessageReceiverGatewayListener, WebRTCMes
     private SurfaceViewWrapper remoteVideoView;
     // These two variables are used to receive messages from Firebase. I don't know why they are listed as being unused here.
     protected SIPMessageReceiverGatewayInterface sipMessageReceiver;
-    private WebRTCMessageReceiverGateway webRTCMessageReceiver;
+    protected WebRTCMessageReceiverGatewayInterface webRTCMessageReceiver;
     protected SIPMessageSenderGatewayInterface sipMessageSender;
-    private WebRTCMessageSenderGateway webRTCMessageSender;
+    protected WebRTCMessageSenderGatewayInterface webRTCMessageSender;
     private WebRTC webRTC;
     private ActivityMessageInterface activityMessenger;
 
@@ -51,6 +51,15 @@ public class CallManager implements SIPMessageReceiverGatewayListener, WebRTCMes
 
     public void setSIPMessageSenderGatewayInterface(SIPMessageSenderGatewayInterface gateway) {
         sipMessageSender = gateway;
+    }
+
+    public void setWebRTCMessageReceiverGateway(WebRTCMessageReceiverGatewayInterface gateway) {
+        webRTCMessageReceiver = gateway;
+        gateway.setMessageReceiverGatewayListener(this);
+    }
+
+    public void setWebRTCMessageSenderGatewayInterface(WebRTCMessageSenderGatewayInterface gateway) {
+        webRTCMessageSender = gateway;
     }
 
     // The Call Manager is started when the Connect Activity starts. The firebase signalling has to
@@ -101,9 +110,6 @@ public class CallManager implements SIPMessageReceiverGatewayListener, WebRTCMes
 
     // See my description on the firebase signaling.
     private void setFirebaseSignaling() {
-        // this.sipMessageReceiver = new SIPMessageReceiverGateway();
-        this.webRTCMessageReceiver = new WebRTCMessageReceiverGateway(this);
-        this.webRTCMessageSender = new WebRTCMessageSenderGateway();
     }
 
     // Presently there is only one other user and the ID of him is stored here.

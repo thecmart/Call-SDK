@@ -8,6 +8,8 @@ import com.callsdk.sip.SIPMessageSenderGateway;
 import com.callsdk.ui.actualCore.CallManager;
 import com.callsdk.ui.actualCore.Config;
 import com.callsdk.ui.actualCore.DummyFirebaseUserInterfaceClass;
+import com.callsdk.webrtc.WebRTCMessageReceiverGateway;
+import com.callsdk.webrtc.WebRTCMessageSenderGateway;
 import com.google.firebase.FirebaseApp;
 
 import firestream.chat.namespace.Fire;
@@ -40,6 +42,9 @@ public class MainApplication extends Application {
 
         CallManager.getInstance().setSIPMessageReceiverGateway(new SIPMessageReceiverGateway());
         CallManager.getInstance().setSIPMessageSenderGatewayInterface(new SIPMessageSenderGateway());
+
+        CallManager.getInstance().setWebRTCMessageReceiverGateway(new WebRTCMessageReceiverGateway());
+        CallManager.getInstance().setWebRTCMessageSenderGatewayInterface(new WebRTCMessageSenderGateway());
 
         Context context = this;
         Config.setContext(context);

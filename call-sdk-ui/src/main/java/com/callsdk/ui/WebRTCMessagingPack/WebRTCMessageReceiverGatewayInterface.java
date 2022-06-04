@@ -4,11 +4,13 @@ import java.util.HashMap;
 
 public interface WebRTCMessageReceiverGatewayInterface {
 
-    // Here the WebRTC messages are transmitted from the WebRTC message receiver gateway to the CallManager.
+    // Here the WebRTC messages are transmitted from the Firebase message Receiver to the WebRTC message receiver gateway.
 
-    void onIceCandidateReceived(HashMap<String, Object> currentIceCandidate);
+    void setMessageReceiverGatewayListener(WebRTCMessageReceiverGatewayListener webRTCMessageReceiverGatewayListener);
 
-    void onOfferSDPReceived(String sdp);
+    void iceCandidateReceived(HashMap<String, Object> ice);
 
-    void onAnswerSDPReceived(String sdp);
+    void offerSDPReceived(HashMap<String, Object> offerSDP);
+
+    void answerSDPReceived(HashMap<String, Object> answerSDP);
 }

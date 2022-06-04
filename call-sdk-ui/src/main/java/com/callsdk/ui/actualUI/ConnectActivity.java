@@ -22,22 +22,22 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
-import com.callsdk.ui.actualCore.ActivityMessageInterface;
-import com.callsdk.ui.actualCore.CallManager;
-import com.callsdk.ui.actualCore.Config;
 import com.callsdk.ui.FirebasePack.FirebaseMessageSender;
+import com.callsdk.ui.FirebasePack.FirebaseUserDataRetrievalInterface;
 import com.callsdk.ui.FirebaseQuearyPack.CallUser;
 import com.callsdk.ui.FirebaseQuearyPack.FirebaseQuearyClass;
 import com.callsdk.ui.FirebaseQuearyPack.UserSearchActivity;
-import com.callsdk.ui.FirebasePack.FirebaseUserDataRetrievalInterface;
-import com.callsdk.ui.actualCore.InternalMessageType;
-import com.callsdk.ui.actualCore.Keys;
 import com.callsdk.ui.SendNotificationPack.APIService;
 import com.callsdk.ui.SendNotificationPack.Client;
 import com.callsdk.ui.SendNotificationPack.Data;
 import com.callsdk.ui.SendNotificationPack.MyResponse;
 import com.callsdk.ui.SendNotificationPack.NotificationSender;
 import com.callsdk.ui.SendNotificationPack.Token;
+import com.callsdk.ui.actualCore.ActivityMessageInterface;
+import com.callsdk.ui.actualCore.CallManager;
+import com.callsdk.ui.actualCore.Config;
+import com.callsdk.ui.actualCore.InternalMessageType;
+import com.callsdk.ui.actualCore.Keys;
 import com.firebase.ui.auth.AuthUI;
 import com.firebase.ui.auth.FirebaseAuthUIActivityResultContract;
 import com.firebase.ui.auth.IdpResponse;
@@ -347,42 +347,56 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     private final OnClickListener connectListenerVideoCall = new OnClickListener() {
         @Override
         public void onClick(View view) {
-            callType = 1;
 
-            CallManager.setOtherUserId(callUserEditText.getText().toString());
-            CallManager.getInstance().sendMessageToStartCall(callType);
+            if (!callUserEditText.getText().toString().isEmpty()) {
+                callType = 1;
 
-            initiator = true;
+                CallManager.setOtherUserId(callUserEditText.getText().toString());
+                CallManager.getInstance().sendMessageToStartCall(callType);
 
-            Intent intent = new Intent(ConnectActivity.this, RingingActivity.class);
-            // Call Type 1 means it is a video call, 2 would mean an audio call.
-            intent.putExtra(Keys.CALL_TYPE, callType);
-            intent.putExtra(Keys.INITIATOR, initiator);
-            intent.putExtra(Keys.MY_USER_ID, myUserIdString);
-            intent.putExtra(Keys.OTHER_USER, callUserEditText.getText().toString());
-            Log.d(TAG, getString(R.string.start_call_receiver));
-            startActivity(intent);
+                initiator = true;
+
+                Intent intent = new Intent(ConnectActivity.this, RingingActivity.class);
+                // Call Type 1 means it is a video call, 2 would mean an audio call.
+                intent.putExtra(Keys.CALL_TYPE, callType);
+                intent.putExtra(Keys.INITIATOR, initiator);
+                intent.putExtra(Keys.MY_USER_ID, myUserIdString);
+                intent.putExtra(Keys.OTHER_USER, callUserEditText.getText().toString());
+                Log.d(TAG, getString(R.string.start_call_receiver));
+                startActivity(intent);
+            } else {
+                showToast(getString(R.string.must_select_user_to_call));
+            }
         }
     };
+
+    private void showToast(String message) {
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+    }
 
     private final OnClickListener connectListenerAudioCall = new OnClickListener() {
         @Override
         public void onClick(View view) {
-            callType = 2;
 
-            CallManager.setOtherUserId(callUserEditText.getText().toString());
-            CallManager.getInstance().sendMessageToStartCall(callType);
+            if (!callUserEditText.getText().toString().isEmpty()) {
+                callType = 2;
 
-            initiator = true;
+                CallManager.setOtherUserId(callUserEditText.getText().toString());
+                CallManager.getInstance().sendMessageToStartCall(callType);
 
-            Intent intent = new Intent(ConnectActivity.this, RingingActivity.class);
-            // Call Type 1 means it is a video call, 2 would mean an audio call.
-            intent.putExtra(Keys.CALL_TYPE, callType);
-            intent.putExtra(Keys.INITIATOR, initiator);
-            intent.putExtra(Keys.MY_USER_ID, myUserIdString);
-            intent.putExtra(Keys.OTHER_USER, callUserEditText.getText().toString());
-            Log.d(TAG, getString(R.string.start_call_receiver));
-            startActivity(intent);
+                initiator = true;
+
+                Intent intent = new Intent(ConnectActivity.this, RingingActivity.class);
+                // Call Type 1 means it is a video call, 2 would mean an audio call.
+                intent.putExtra(Keys.CALL_TYPE, callType);
+                intent.putExtra(Keys.INITIATOR, initiator);
+                intent.putExtra(Keys.MY_USER_ID, myUserIdString);
+                intent.putExtra(Keys.OTHER_USER, callUserEditText.getText().toString());
+                Log.d(TAG, getString(R.string.start_call_receiver));
+                startActivity(intent);
+            } else {
+                showToast(getString(R.string.must_select_user_to_call));
+            }
         }
     };
 
