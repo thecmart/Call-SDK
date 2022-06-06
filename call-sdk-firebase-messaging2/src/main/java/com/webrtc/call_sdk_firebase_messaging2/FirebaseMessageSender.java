@@ -1,12 +1,12 @@
-package com.callsdk.ui.FirebasePack;
-
-import static com.callsdk.ui.actualUI.VideoCallFragment.TAG;
+package com.webrtc.call_sdk_firebase_messaging2;
 
 import android.util.Log;
 
+import com.callsdk.ui.FirebaseMessaging.FirebaseMessageSenderInterface;
 import com.callsdk.ui.SendNotificationPack.Token;
 import com.callsdk.ui.actualCore.Config;
 import com.callsdk.ui.actualCore.Keys;
+import com.callsdk.ui.actualUI.VideoCallFragment;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.FirebaseDatabase;
 import com.webrtc.call_sdk_ui.R;
@@ -18,7 +18,7 @@ import firestream.chat.namespace.Fire;
 import io.reactivex.functions.Action;
 import io.reactivex.functions.Consumer;
 
-public class FirebaseMessageSender {
+public class FirebaseMessageSender implements FirebaseMessageSenderInterface {
 
     // This method sends any kind of message to the firebase account of the other user. The message
     // is in the form of a map which describes the message type and the actual message.
@@ -46,10 +46,10 @@ public class FirebaseMessageSender {
     // Sometimes there is no error message, so there are two options here. One for when there is and one for when there is not.
     private void handleErrorFromSending (String messageType, Throwable throwable) {
         if (throwable.getMessage() != null) {
-            Log.d(TAG, Config.getContext().getString(R.string.failed_to_send) + messageType + Config.getContext().getString(R.string.message_to_other_user) + throwable.getMessage());
+            Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.failed_to_send) + messageType + Config.getContext().getString(R.string.message_to_other_user) + throwable.getMessage());
         }
         else {
-            Log.d(TAG, Config.getContext().getString(R.string.failed_to_send) + messageType + Config.getContext().getString(R.string.no_error_message));
+            Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.failed_to_send) + messageType + Config.getContext().getString(R.string.no_error_message));
         }
     }
 
@@ -58,7 +58,7 @@ public class FirebaseMessageSender {
             FirebaseDatabase.getInstance().getReference(Keys.TOKENS).child(FirebaseAuth.getInstance().getCurrentUser().getUid()).setValue(token);
         }
         else {
-            Log.d(TAG, Config.getContext().getString(R.string.failed_uid_is_null));
+            Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.failed_uid_is_null));
         }
     }
 
@@ -67,7 +67,7 @@ public class FirebaseMessageSender {
             FirebaseDatabase.getInstance().getReference(Config.getContext().getString(R.string.firestream_prod_users)).child(FirebaseAuth.getInstance().getCurrentUser().getUid()).child(Keys.EMAIL).setValue(email);
         }
         else {
-            Log.d(TAG, Config.getContext().getString(R.string.failed_uid_is_null));
+            Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.failed_uid_is_null));
         }
     }
 
@@ -76,7 +76,7 @@ public class FirebaseMessageSender {
             FirebaseDatabase.getInstance().getReference(Keys.FIRESTREAM_PROD_USERS).child(FirebaseAuth.getInstance().getCurrentUser().getUid()).child(Keys.UID).setValue(uid);
         }
         else {
-            Log.d(TAG, Config.getContext().getString(R.string.failed_uid_is_null));
+            Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.failed_uid_is_null));
         }
     }
 
@@ -85,7 +85,7 @@ public class FirebaseMessageSender {
             FirebaseDatabase.getInstance().getReference(Keys.FIRESTREAM_PROD_USERS).child(FirebaseAuth.getInstance().getCurrentUser().getUid()).child(Keys.USERNAME).setValue(username);
         }
         else {
-            Log.d(TAG, Config.getContext().getString(R.string.failed_uid_is_null));
+            Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.failed_uid_is_null));
         }
     }
 }

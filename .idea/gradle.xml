@@ -13,6 +13,7 @@
             <option value="$PROJECT_DIR$" />
             <option value="$PROJECT_DIR$/app" />
             <option value="$PROJECT_DIR$/call-sdk-core" />
+            <option value="$PROJECT_DIR$/call-sdk-firebase-messaging2" />
             <option value="$PROJECT_DIR$/call-sdk-sip" />
             <option value="$PROJECT_DIR$/call-sdk-ui" />
             <option value="$PROJECT_DIR$/call-sdk-webrtc" />

@@ -11,6 +11,7 @@ import com.callsdk.ui.actualCore.DummyFirebaseUserInterfaceClass;
 import com.callsdk.webrtc.WebRTCMessageReceiverGateway;
 import com.callsdk.webrtc.WebRTCMessageSenderGateway;
 import com.google.firebase.FirebaseApp;
+import com.webrtc.call_sdk_firebase_messaging2.FirebaseMessageSender;
 
 import firestream.chat.namespace.Fire;
 import firestream.chat.realtime.RealtimeService;
@@ -45,6 +46,9 @@ public class MainApplication extends Application {
 
         CallManager.getInstance().setWebRTCMessageReceiverGateway(new WebRTCMessageReceiverGateway());
         CallManager.getInstance().setWebRTCMessageSenderGatewayInterface(new WebRTCMessageSenderGateway());
+
+        CallManager.getInstance().setFirebaseMessageSenderInterface(new FirebaseMessageSender() {
+        });
 
         Context context = this;
         Config.setContext(context);

@@ -5,6 +5,7 @@ import static com.callsdk.ui.actualUI.VideoCallFragment.TAG;
 import android.content.Context;
 import android.util.Log;
 
+import com.callsdk.ui.FirebaseMessaging.FirebaseMessageSenderInterface;
 import com.callsdk.ui.FirebaseQuearyPack.CallUser;
 import com.callsdk.ui.SIPMessagingPack.SIPMessageReceiverGatewayInterface;
 import com.callsdk.ui.SIPMessagingPack.SIPMessageReceiverGatewayListener;
@@ -38,10 +39,19 @@ public class CallManager implements SIPMessageReceiverGatewayListener, WebRTCMes
     protected WebRTCMessageSenderGatewayInterface webRTCMessageSender;
     private WebRTC webRTC;
     private ActivityMessageInterface activityMessenger;
+    protected FirebaseMessageSenderInterface firebaseMessageSenderInterface;
 
     // This Call Manager is a singleton.
     public static CallManager getInstance() {
         return instance;
+    }
+
+    public void setFirebaseMessageSenderInterface(FirebaseMessageSenderInterface firebaseMessageSenderInterface) {
+        this.firebaseMessageSenderInterface = firebaseMessageSenderInterface;
+    }
+
+    public FirebaseMessageSenderInterface getFirebaseMessageSenderInterface () {
+        return firebaseMessageSenderInterface;
     }
 
     public void setSIPMessageReceiverGateway(SIPMessageReceiverGatewayInterface gateway) {

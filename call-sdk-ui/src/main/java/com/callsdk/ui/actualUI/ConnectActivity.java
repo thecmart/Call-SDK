@@ -22,7 +22,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
-import com.callsdk.ui.FirebasePack.FirebaseMessageSender;
+import com.callsdk.ui.FirebaseMessaging.FirebaseMessageSenderInterface;
 import com.callsdk.ui.FirebasePack.FirebaseUserDataRetrievalInterface;
 import com.callsdk.ui.FirebaseQuearyPack.CallUser;
 import com.callsdk.ui.FirebaseQuearyPack.FirebaseQuearyClass;
@@ -85,6 +85,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     private boolean usernameExists;
     private Button loginButton;
     private Button logoutButton;
+    private FirebaseMessageSenderInterface firebaseMessageSenderInterface;
     String usernameDialogBoxText;
 
     // This is the integer to check for permissions.
@@ -163,6 +164,8 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         logoutButton.setVisibility(View.GONE);
 
         apiService = Client.getClient(Keys.GOOGLE_APIS).create(APIService.class);
+
+        this.firebaseMessageSenderInterface = CallManager.getInstance().getFirebaseMessageSenderInterface();
 
         // https://fcm.googleapis.com/
         // https://fcm.googleapis.com/fcm/send/
@@ -293,8 +296,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                 String token = task.getResult();
                 Token tokenObject = new Token(token);
                 // NEED TO REWRITE THIS AT SOME POINT!!!
-                FirebaseMessageSender firebaseMessageSender = new FirebaseMessageSender();
-                firebaseMessageSender.setTokenOnFirebase(tokenObject);
+                firebaseMessageSenderInterface.setTokenOnFirebase(tokenObject);
 
                 // Log and toast
                 String msg = getString(R.string.token_colon) + token;
@@ -570,8 +572,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     private void writeEmailToFirebase(FirebaseUser user) {
         if (user != null) {
             if(user.getEmail() != null) {
-                FirebaseMessageSender firebaseMessageSender = new FirebaseMessageSender();
-                firebaseMessageSender.setEmailInFirebase(user.getEmail());
+                firebaseMessageSenderInterface.setEmailInFirebase(user.getEmail());
             } else {
                 Toast.makeText(this, getString(R.string.email_is_null), Toast.LENGTH_LONG).show();
             }
@@ -583,8 +584,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     private void writeUidToFirebase(FirebaseUser user) {
         if (user != null) {
             if(user.getUid() != null) {
-                FirebaseMessageSender firebaseMessageSender = new FirebaseMessageSender();
-                firebaseMessageSender.setUidInFirebase(user.getUid());
+                firebaseMessageSenderInterface.setUidInFirebase(user.getUid());
             } else {
                 Toast.makeText(this, getString(R.string.email_is_null), Toast.LENGTH_LONG).show();
             }
@@ -596,8 +596,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     private void writeUsernameToFirebase(FirebaseUser user, String userName) {
         if (user != null) {
             if(user.getUid() != null) {
-                FirebaseMessageSender firebaseMessageSender = new FirebaseMessageSender();
-                firebaseMessageSender.setUsernameInFirebase(userName);
+                firebaseMessageSenderInterface.setUsernameInFirebase(userName);
             } else {
                 Toast.makeText(this, getString(R.string.email_is_null), Toast.LENGTH_LONG).show();
             }
