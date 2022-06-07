@@ -160,7 +160,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         Button sendPushNotification = findViewById(R.id.send_push_notification);
         Button search = findViewById(R.id.search);
 
-        loginButton.setVisibility(View.GONE);
+        loginButton.setVisibility(View.VISIBLE);
         logoutButton.setVisibility(View.GONE);
 
         apiService = Client.getClient(Keys.GOOGLE_APIS).create(APIService.class);
