@@ -2,11 +2,11 @@ package com.webrtc.call_sdk_firebase_messaging2;
 
 import android.util.Log;
 
-import com.callsdk.ui.SIPMessagingPack.SIPMessageReceiverGatewayInterface;
-import com.callsdk.ui.WebRTCMessagingPack.WebRTCMessageReceiverGatewayInterface;
-import com.callsdk.ui.actualCore.Config;
-import com.callsdk.ui.actualCore.Keys;
-import com.callsdk.ui.actualUI.VideoCallFragment;
+import com.callsdk.SIPMessagingPack.SIPMessageReceiverGatewayInterface;
+import com.callsdk.WebRTCMessagingPack.WebRTCMessageReceiverGatewayInterface;
+import com.callsdk.actualCore.Config;
+import com.callsdk.actualCore.Keys;
+import com.callsdk.actualUI.VideoCallFragment;
 import com.webrtc.call_sdk_ui.R;
 
 import java.util.HashMap;

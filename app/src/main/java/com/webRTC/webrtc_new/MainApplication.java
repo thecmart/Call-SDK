@@ -5,9 +5,9 @@ import android.content.Context;
 
 import com.callsdk.sip.SIPMessageReceiverGateway;
 import com.callsdk.sip.SIPMessageSenderGateway;
-import com.callsdk.ui.actualCore.CallManager;
-import com.callsdk.ui.actualCore.Config;
-import com.callsdk.ui.actualCore.DummyFirebaseUserInterfaceClass;
+import com.callsdk.actualCore.CallManager;
+import com.callsdk.actualCore.Config;
+import com.callsdk.actualCore.DummyFirebaseUserInterfaceClass;
 import com.callsdk.webrtc.WebRTCMessageReceiverGateway;
 import com.callsdk.webrtc.WebRTCMessageSenderGateway;
 import com.google.firebase.FirebaseApp;

@@ -1,9 +1,9 @@
 package com.callsdk.sip;
 
 import com.webrtc.call_sdk_firebase_messaging2.FirebaseMessageSender;
-import com.callsdk.ui.SIPMessagingPack.SIPMessageSenderGatewayInterface;
-import com.callsdk.ui.actualCore.CallManager;
-import com.callsdk.ui.actualCore.Keys;
+import com.callsdk.SIPMessagingPack.SIPMessageSenderGatewayInterface;
+import com.callsdk.actualCore.CallManager;
+import com.callsdk.actualCore.Keys;
 
 import java.util.HashMap;
 import java.util.Map;

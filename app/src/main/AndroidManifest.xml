@@ -23,7 +23,7 @@
         android:supportsRtl="true"
         android:name=".MainApplication"
         android:theme="@style/Theme.WebRTCNew">
-        <activity android:name="com.callsdk.ui.actualUI.ConnectActivity"
+        <activity android:name="com.callsdk.actualUI.ConnectActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -32,20 +32,20 @@
             </intent-filter>
         </activity>
 
-        <activity android:name="com.callsdk.ui.actualUI.RingingActivity"
+        <activity android:name="com.callsdk.actualUI.RingingActivity"
             android:label="Ringing Activity">
         </activity>
 
-        <activity android:name="com.callsdk.ui.actualUI.CallActivity"
+        <activity android:name="com.callsdk.actualUI.CallActivity"
             android:label="@string/app_name">
         </activity>
 
-        <activity android:name="com.callsdk.ui.FirebaseQuearyPack.UserSearchActivity"
+        <activity android:name="com.callsdk.FirebaseQuearyPack.UserSearchActivity"
             android:label="@string/app_name">
         </activity>
 
 <!--        <service
-            android:name="com.callsdk.ui.FirebasePack.FirebaseMessagingService"
+            android:name="com.callsdk.FirebasePack.FirebaseMessagingService"
             android:permission="TODO"
             android:exported="true"
             tools:ignore="ExportedService">
@@ -54,16 +54,16 @@
             </intent-filter>
         </service>-->
 
-        <activity android:name="com.callsdk.ui.actualUI.AudioCallFragment"
+        <activity android:name="com.callsdk.actualUI.AudioCallFragment"
             android:label="Audio Call">
         </activity>
 
-        <activity android:name="com.callsdk.ui.actualUI.VideoCallFragment"
+        <activity android:name="com.callsdk.actualUI.VideoCallFragment"
             android:label="Video Call">
         </activity>
 
         <service
-            android:name="com.callsdk.ui.SendNotificationPack.MyFireBaseMessagingService"
+            android:name="com.callsdk.SendNotificationPack.MyFireBaseMessagingService"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
@@ -71,7 +71,7 @@
             </intent-filter>
         </service>
         <service
-            android:name="com.callsdk.ui.SendNotificationPack.MyFirebaseIdService"
+            android:name="com.callsdk.SendNotificationPack.MyFirebaseIdService"
             android:enabled="true"
             android:exported="true">
             <intent-filter>

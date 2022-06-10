@@ -1,16 +1,16 @@
 package com.callsdk.webrtc;
 
 import com.webrtc.call_sdk_firebase_messaging2.FirebaseMessageReceiver;
-import com.callsdk.ui.WebRTCMessagingPack.WebRTCMessageReceiverGatewayListener;
-import com.callsdk.ui.WebRTCMessagingPack.WebRTCMessageReceiverGatewayInterface;
-import com.callsdk.ui.actualCore.Keys;
+import com.callsdk.WebRTCMessagingPack.WebRTCMessageReceiverGatewayListener;
+import com.callsdk.WebRTCMessagingPack.WebRTCMessageReceiverGatewayInterface;
+import com.callsdk.actualCore.Keys;
 
 import java.util.HashMap;
 
 public class WebRTCMessageReceiverGateway implements WebRTCMessageReceiverGatewayInterface {
 
     private FirebaseMessageReceiver firebaseMessageReceiver;
-    com.callsdk.ui.WebRTCMessagingPack.WebRTCMessageReceiverGatewayListener webRTCMessageReceiverGatewayListener;
+    com.callsdk.WebRTCMessagingPack.WebRTCMessageReceiverGatewayListener webRTCMessageReceiverGatewayListener;
 
     // Here the messages that have to do with the internal WebRTC code
     public WebRTCMessageReceiverGateway () {

@@ -1,0 +1,18 @@
+package com.callsdk.actualCore;
+
+public enum InternalMessageType {
+
+    // These are all of the internal message types.
+    Call_Accepted,
+    Call_Declined,
+    Call_Cancelled,
+    Remote_Hangup,
+    Local_Hangup,
+    Disconnect_With_Remote_Error,
+    Disconnect_With_Local_Error,
+    Start_Call,
+    Other_User_Ready,
+    Request_To_Switch_To_Video_Call,
+    Request_To_Video_Call_Denied,
+    Request_To_Video_Call_Cancelled,
+}

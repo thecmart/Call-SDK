@@ -1,0 +1,124 @@
+<resources>
+    <string name="app_name">WebRTC-New</string>
+    <string name="main_screen_enter_room_number_text">Enter the room number:</string>
+    <string name="room_number">Room Number</string>
+    <string name="username">User Name</string>
+    <string name="video_call">Video Call</string>
+    <string name="audio_call">Audio Call</string>
+    <string name="audio_call_username_text">User Name</string>
+    <string name="call_duration">Call Duration</string>
+    <string name="call_type">call_type</string>
+    <string name="incoming_call">Incoming Call</string>
+    <string name="calling">Calling...</string>
+    <string name="call_timed_out">Call timed out.</string>
+    <string name="outgoing_request_video">Requesting the other party to start video call...</string>
+    <string name="incoming_request_video">The other party is requesting to switch to a video call.</string>
+    <string name="permissions_not_granted">Permissions not granted</string>
+    <string name="permissions_not_granted_text">You have not granted the required permissions for this app to work.</string>
+    <string name="need_permissions_title">Permissions Needed</string>
+    <string name="need_permissions_body">This app requires several permissions in order to function. Please grant the following permissions so that the app can run.</string>
+    <string name="cancel_request">Cancel Request</string>
+    <string name="accept_request">Accept Request</string>
+    <string name="decline_request">Decline Request</string>
+    <string name="request_declined_message">Your request for a video call was declined.</string>
+    <string name="request_cancelled_message">The request for a video call was cancelled by the other party.</string>
+    <string name="internal_error">There was an internal error. The call could not be started.</string>
+    <string name="cancel_call">Cancel Call</string>
+    <string name="call_cancelled_by_you">You have cancelled the call.</string>
+    <string name="call_locally_ended">You have ended the call.</string>
+    <string name="call_remotely_ended">The call was ended by other user.</string>
+    <string name="call_ended_by_other_user_because_of_error">The call was ended by other user due to an internal error.</string>
+    <string name="call_ended_because_of_error">The call was ended due to an internal error.</string>
+    <string name="call_cancelled_by_other_user">The other user has cancelled the call.</string>
+    <string name="call_remotely_declined">The call was declined by the other user.</string>
+    <string name="call_locally_declined">You have declined the call.</string>
+    <string name="call_accepted">The call was accepted by the other user.</string>
+    <string name="colon"> : </string>
+    <string name="need_username_title">You need a User Name</string>
+    <string name="need_username_body">Please enter your preferred User Name here:</string>
+    <string name="username_taken">"That username is already taken, please select a new one."</string>
+
+    <string name="pref_speakerphone_key">speakerphone_preference</string>
+    <string name="pref_speakerphone_title">Speakerphone.</string>
+    <string name="pref_speakerphone_dlg">Speakerphone.</string>
+    <string name="pref_speakerphone_default">auto</string>
+
+    <string name="firestream_prod_users">firestream/prod/users</string>
+
+    <string name="channel_error_title">Connection error</string>
+    <string name="ok">OK</string>
+
+    <string name="room_description">
+        Please enter a room name. Room names are shared with everyone, so think
+        of something unique and send it to a friend.
+    </string>
+    <string name="connect_description">Connect to the room</string>
+    <string name="add_favorite_description">Add favorite</string>
+    <string name="format_description">%1$dx%2$d @ %3$d fps</string>
+    <string name="this_user_id">This User Id</string>
+    <string name="favorites">Favorites</string>
+    <string name="no_favorites">No favorites</string>
+    <string name="title_activity_ringing">RingingActivity</string>
+
+    <!-- Strings used for fragments for navigation -->
+    <string name="first_fragment_label">First Fragment</string>
+    <string name="second_fragment_label">Second Fragment</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+
+    <string name="hello_first_fragment">Hello first fragment</string>
+    <string name="hello_second_fragment">Hello second fragment. Arg: %1$s</string>
+
+    <!-- Actual Core -->
+    <string name="remote_hangup_triggered">Remote hangup triggered</string>
+    <string name="capturer_is_not_camera">Will not switch camera, video capturer is not a camera</string>
+
+    <!-- Actual UI -->
+    <string name="start_call_receiver">Start call as receiver triggered</string>
+    <string name="FCM_fail">Fetching FCM registration token failed</string>
+    <string name="token_colon">TOKEN: </string>
+    <string name="failed_colon">Failed: </string>
+    <string name="call_user_is_null">onCancelled: Error: CallUser object is null!</string>
+    <string name="error_multiple_users">Error: Cannot have multiple users with the same email address!</string>
+    <string name="no_email_found">Error: No user with this email address found!</string>
+    <string name="email_is_null">User Email is Null</string>
+    <string name="user_is_null">User is Null</string>
+    <string name="signin_anonymously_success">signInAnonymously:success</string>
+    <string name="signin_anonymously_failure">signInAnonymously:failure</string>
+    <string name="authentication_failed">Authentication failed.</string>
+    <string name="offer_received">Offer to start call message received. Switching to RingingActivity</string>
+
+    <string name="start_call_receiver_triggered">start call as receiver triggered</string>
+    <string name="other_user_ready">Other user ready message received</string>
+    <string name="target_is_null">Dropping frame in wrapper because target is null.</string>
+    <string name="set_swapped_feeds">setSwappedFeeds: </string>
+    <string name="no_signaling_type_present">No signaling-type present in message!</string>
+
+    <string name="ice_candidate_received">Ice candidate message received</string>
+    <string name="offer_sdp_received">Offer sdp message received</string>
+    <string name="answer_sdp_received">Answer sdp message received</string>
+    <string name="start_call_message_received">Start call from other user message received</string>
+    <string name="other_user_ready_message_received">Other user ready message received</string>
+    <string name="remote_hangup">Remote hangup triggered</string>
+    <string name="other_user_call_accepted">Call accepted by other user</string>
+    <string name="other_user_call_declined">Call declined by other user</string>
+    <string name="error_other_user_disconnected">Other user disconnected with error</string>
+    <string name="other_user_call_cancelled">Call cancelled by other user</string>
+    <string name="request_switch_to_video">Request to switch to video call received</string>
+    <string name="request_switch_video_denied">Request to switch to video call denied</string>
+    <string name="request_switch_video_cancelled">Request to switch to video call cancelled</string>
+    <string name="unknown_signalling_type">Unknown signaling type: </string>
+
+    <string name="failed_to_send">Failed to send </string>
+    <string name="message_to_other_user"> message to other user. Error: </string>
+    <string name="no_error_message"> message to other user. No error message given.</string>
+    <string name="failed_uid_is_null">setTokenOnFirebase: FAILED because Uid is null</string>
+    <string name="fcm_registration_token_fail">Fetching FCM registration token failed</string>
+    <string name="token_not_updated_registration_is_null">Token not updated on firebase because user is null</string>
+
+    <string name="incoming_video_call">Incoming Video Call</string>
+    <string name="incoming_voice_call">Incoming Voice Call</string>
+
+    <string name="webrtc_high_profile_enabled">WebRTC-H264HighProfile/Enabled/</string>
+    <string name="must_select_user_to_call">You must select a user to call before you can make a call.</string>
+</resources>

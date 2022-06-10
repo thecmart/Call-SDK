@@ -1,11 +1,11 @@
 package com.callsdk.sip;
 
 import com.webrtc.call_sdk_firebase_messaging2.FirebaseMessageReceiver;
-import com.callsdk.ui.FirebaseQuearyPack.CallUser;
-import com.callsdk.ui.SIPMessagingPack.SIPMessageReceiverGatewayInterface;
-import com.callsdk.ui.SIPMessagingPack.SIPMessageReceiverGatewayListener;
-import com.callsdk.ui.actualCore.CallManager;
-import com.callsdk.ui.actualCore.Keys;
+import com.callsdk.FirebaseQuearyPack.CallUser;
+import com.callsdk.SIPMessagingPack.SIPMessageReceiverGatewayInterface;
+import com.callsdk.SIPMessagingPack.SIPMessageReceiverGatewayListener;
+import com.callsdk.actualCore.CallManager;
+import com.callsdk.actualCore.Keys;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -15,7 +15,7 @@ public class SIPMessageReceiverGateway implements SIPMessageReceiverGatewayInter
     FirebaseMessageReceiver firebaseMessageReceiver;
 
 
-    com.callsdk.ui.SIPMessagingPack.SIPMessageReceiverGatewayListener SIPMessageReceiverGatewayListener;
+    com.callsdk.SIPMessagingPack.SIPMessageReceiverGatewayListener SIPMessageReceiverGatewayListener;
 
     // TODO: 1
 //     public SIPMessageReceiverGateway(SIPMessageReceiverGatewayInterface sipMessageReceiverGatewayInterface) {
