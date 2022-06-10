@@ -2,7 +2,6 @@ package com.callsdk.actualCore;
 
 import android.content.Context;
 
-import com.callsdk.FirebasePack.FirebaseUserDataRetrievalInterface;
 import com.webrtc.call_sdk_core.R;
 
 public class Config {

@@ -45,7 +45,7 @@
         </activity>
 
 <!--        <service
-            android:name="com.callsdk.FirebasePack.FirebaseMessagingService"
+            android:name="com.callsdk.NotificationPack.FirebaseMessagingService"
             android:permission="TODO"
             android:exported="true"
             tools:ignore="ExportedService">
@@ -63,7 +63,7 @@
         </activity>
 
         <service
-            android:name="com.callsdk.SendNotificationPack.MyFireBaseMessagingService"
+            android:name="com.callsdk.NotificationPack.MyFireBaseMessagingService"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
@@ -71,7 +71,7 @@
             </intent-filter>
         </service>
         <service
-            android:name="com.callsdk.SendNotificationPack.MyFirebaseIdService"
+            android:name="com.callsdk.NotificationPack.MyFirebaseIdService"
             android:enabled="true"
             android:exported="true">
             <intent-filter>

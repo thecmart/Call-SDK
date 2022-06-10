@@ -2,8 +2,8 @@ package com.webrtc.call_sdk_firebase_messaging2;
 
 import android.util.Log;
 
-import com.callsdk.FirebaseMessaging.FirebaseMessageSenderInterface;
-import com.callsdk.SendNotificationPack.Token;
+import com.callsdk.FirebaseMessagingSenderPack.FirebaseMessageSenderInterface;
+import com.callsdk.NotificationPack.Token;
 import com.callsdk.actualCore.Config;
 import com.callsdk.actualCore.Keys;
 import com.callsdk.actualUI.VideoCallFragment;

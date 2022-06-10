@@ -1,4 +1,4 @@
-package com.callsdk.FirebasePack;
+package com.callsdk.NotificationPack;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -55,8 +55,6 @@ public class FirebaseMessagingService extends com.google.firebase.messaging.Fire
 //            builder.setSmallIcon(R.drawable.icon_kritikar);
             builder.setSmallIcon(resourceImage);
         }
-
-
 
         Intent resultIntent = new Intent(this, ConnectActivity.class);
         PendingIntent pendingIntent = PendingIntent.getActivity(this, 1, resultIntent, PendingIntent.FLAG_UPDATE_CURRENT);

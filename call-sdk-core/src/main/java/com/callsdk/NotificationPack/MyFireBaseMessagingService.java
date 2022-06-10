@@ -1,4 +1,4 @@
-package com.callsdk.SendNotificationPack;
+package com.callsdk.NotificationPack;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -18,7 +18,6 @@ import androidx.core.app.NotificationCompat;
 
 import com.callsdk.actualCore.Config;
 import com.callsdk.actualUI.ConnectActivity;
-import com.callsdk.Notifications.HeadsUpNotificationActionReceiver;
 import com.callsdk.actualCore.Keys;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;

@@ -1,6 +1,6 @@
-package com.callsdk.FirebaseMessaging;
+package com.callsdk.FirebaseMessagingSenderPack;
 
-import com.callsdk.SendNotificationPack.Token;
+import com.callsdk.NotificationPack.Token;
 
 import java.util.Map;
 

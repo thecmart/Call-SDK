@@ -1,4 +1,4 @@
-package com.callsdk.SendNotificationPack;
+package com.callsdk.NotificationPack;
 
 import retrofit2.Call;
 import retrofit2.http.Body;

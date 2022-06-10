@@ -5,8 +5,6 @@ import static com.callsdk.actualCore.Keys.TAG;
 import android.os.Build;
 import android.util.Log;
 
-import com.callsdk.FirebasePack.FirebaseUserDataRetrievalInterface;
-
 public class DummyFirebaseUserInterfaceClass implements FirebaseUserDataRetrievalInterface {
 
     // This class is used in place of the actual database of a user who is using the app.

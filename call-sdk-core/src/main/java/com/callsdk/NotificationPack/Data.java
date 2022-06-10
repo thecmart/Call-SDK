@@ -1,4 +1,4 @@
-package com.callsdk.SendNotificationPack;
+package com.callsdk.NotificationPack;
 
 public class Data {
 

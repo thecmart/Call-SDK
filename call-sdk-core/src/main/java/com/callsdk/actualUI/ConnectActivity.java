@@ -22,20 +22,18 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
-import com.callsdk.FirebaseMessaging.FirebaseMessageSenderInterface;
-import com.callsdk.FirebasePack.FirebaseUserDataRetrievalInterface;
+import com.callsdk.FirebaseMessagingSenderPack.FirebaseMessageSenderInterface;
 import com.callsdk.FirebaseQuearyPack.CallUser;
 import com.callsdk.FirebaseQuearyPack.FirebaseQuearyClass;
 import com.callsdk.FirebaseQuearyPack.UserSearchActivity;
-import com.callsdk.SendNotificationPack.APIService;
-import com.callsdk.SendNotificationPack.Client;
-import com.callsdk.SendNotificationPack.Data;
-import com.callsdk.SendNotificationPack.MyResponse;
-import com.callsdk.SendNotificationPack.NotificationSender;
-import com.callsdk.SendNotificationPack.Token;
+import com.callsdk.NotificationPack.APIService;
+import com.callsdk.NotificationPack.Client;
+import com.callsdk.NotificationPack.Data;
+import com.callsdk.NotificationPack.MyResponse;
+import com.callsdk.NotificationPack.NotificationSender;
+import com.callsdk.NotificationPack.Token;
 import com.callsdk.actualCore.ActivityMessageInterface;
 import com.callsdk.actualCore.CallManager;
-import com.callsdk.actualCore.Config;
 import com.callsdk.actualCore.InternalMessageType;
 import com.callsdk.actualCore.Keys;
 import com.firebase.ui.auth.AuthUI;
@@ -80,7 +78,6 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     private EditText title;
     private EditText message;
     private EditText userId;
-    private FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface;
     private APIService apiService;
     private boolean usernameExists;
     private Button loginButton;
@@ -254,9 +251,6 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         }
 
         textViewModel.setText(Build.MODEL);
-
-        // Here the other user's name is extracted from the interface and presented here.
-        firebaseUserDataRetrievalInterface = Config.getFirebaseUserDataRetrieval();
 
         // The CallManager must be instantiated.
         CallManager.getInstance();

@@ -1,11 +1,10 @@
-package com.callsdk.SendNotificationPack;
+package com.callsdk.NotificationPack;
 
 import android.util.Log;
 
 import androidx.annotation.NonNull;
 
-import com.callsdk.FirebaseMessaging.FirebaseMessageSenderInterface;
-import com.callsdk.FirebasePack.FirebaseMessagingService;
+import com.callsdk.FirebaseMessagingSenderPack.FirebaseMessageSenderInterface;
 import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.Config;
 import com.callsdk.actualCore.Keys;

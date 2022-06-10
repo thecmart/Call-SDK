@@ -1,11 +1,10 @@
-package com.callsdk.Notifications;
+package com.callsdk.NotificationPack;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 
-import com.callsdk.SendNotificationPack.MyFireBaseMessagingService;
 import com.callsdk.actualCore.Keys;
 import com.callsdk.actualUI.CallActivity;
 

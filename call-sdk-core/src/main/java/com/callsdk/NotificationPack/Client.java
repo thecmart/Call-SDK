@@ -1,4 +1,4 @@
-package com.callsdk.SendNotificationPack;
+package com.callsdk.NotificationPack;
 
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
