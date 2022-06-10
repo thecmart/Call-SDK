@@ -7,11 +7,10 @@ import com.callsdk.sip.SIPMessageReceiverGateway;
 import com.callsdk.sip.SIPMessageSenderGateway;
 import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.Config;
-import com.callsdk.actualCore.DummyFirebaseUserInterfaceClass;
 import com.callsdk.webrtc.WebRTCMessageReceiverGateway;
 import com.callsdk.webrtc.WebRTCMessageSenderGateway;
 import com.google.firebase.FirebaseApp;
-import com.webrtc.call_sdk_firebase_messaging2.FirebaseMessageSender;
+import com.webrtc.call_sdk_firebase_messaging.FirebaseMessageSender;
 
 import firestream.chat.namespace.Fire;
 import firestream.chat.realtime.RealtimeService;
@@ -34,8 +33,6 @@ public class MainApplication extends Application {
         Config.setRingTimeoutTime(120000);
         // The number of milliseconds a call will go on for before it times out.
         Config.setCallTimeoutTime(3600000);
-        // Here is the dummy class that is used in place of the actual user registry class that a client would have.
-        Config.setFirebaseUserDataRetrieval(DummyFirebaseUserInterfaceClass.getInstance());
         // This is the default avatar image placeholder.
         Config.setDefaultProfilePlaceholder(R.drawable.icn_100_profile);
         // This is the STUN Server that is used to generate the ICE candidates.

@@ -1,6 +1,6 @@
 package com.callsdk.sip;
 
-import com.webrtc.call_sdk_firebase_messaging2.FirebaseMessageReceiver;
+import com.webrtc.call_sdk_firebase_messaging.FirebaseMessageReceiver;
 import com.callsdk.FirebaseQuearyPack.CallUser;
 import com.callsdk.SIPMessagingPack.SIPMessageReceiverGatewayInterface;
 import com.callsdk.SIPMessagingPack.SIPMessageReceiverGatewayListener;

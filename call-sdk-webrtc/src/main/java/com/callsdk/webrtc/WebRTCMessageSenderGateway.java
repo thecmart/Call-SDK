@@ -2,7 +2,7 @@ package com.callsdk.webrtc;
 
 import com.callsdk.WebRTCMessagingPack.WebRTCMessageSenderGatewayInterface;
 import com.callsdk.actualCore.CallManager;
-import com.webrtc.call_sdk_firebase_messaging2.FirebaseMessageSender;
+import com.webrtc.call_sdk_firebase_messaging.FirebaseMessageSender;
 import com.callsdk.actualCore.Keys;
 
 import org.webrtc.SessionDescription;

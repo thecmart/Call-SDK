@@ -5,4 +5,4 @@ include ':call-sdk-ui'
 include ':call-sdk-core'
 include ':app'
 rootProject.name = "WebRTC-New"
-include ':call-sdk-firebase-messaging2'
+include ':call-sdk-firebase-messaging'
