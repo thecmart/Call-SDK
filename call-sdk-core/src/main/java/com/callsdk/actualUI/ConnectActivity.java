@@ -23,19 +23,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import com.callsdk.FirebaseMessagingSenderPack.FirebaseMessageSenderInterface;
-import com.callsdk.FirebaseQuearyPack.CallUser;
-import com.callsdk.FirebaseQuearyPack.FirebaseQuearyClass;
-import com.callsdk.FirebaseQuearyPack.UserSearchActivity;
-import com.callsdk.NotificationPack.APIService;
-import com.callsdk.NotificationPack.Client;
-import com.callsdk.NotificationPack.Data;
-import com.callsdk.NotificationPack.MyResponse;
-import com.callsdk.NotificationPack.NotificationSender;
-import com.callsdk.NotificationPack.Token;
+import com.callsdk.FirebaseQueryPack.CallUser;
+import com.callsdk.FirebaseQueryPack.UserSearchActivity;
+import com.callsdk.NotificationPack.CallNotificationHandlerInterface;
 import com.callsdk.actualCore.ActivityMessageInterface;
 import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.InternalMessageType;
 import com.callsdk.actualCore.Keys;
+import com.callsdk.call_sdk_core.R;
 import com.firebase.ui.auth.AuthUI;
 import com.firebase.ui.auth.FirebaseAuthUIActivityResultContract;
 import com.firebase.ui.auth.IdpResponse;
@@ -47,20 +42,16 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.Query;
 import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.messaging.FirebaseMessaging;
-import com.webrtc.call_sdk_core.R;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
 
 
 public class ConnectActivity extends AppCompatActivity implements ActivityMessageInterface {
@@ -78,11 +69,11 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     private EditText title;
     private EditText message;
     private EditText userId;
-    private APIService apiService;
     private boolean usernameExists;
     private Button loginButton;
     private Button logoutButton;
     private FirebaseMessageSenderInterface firebaseMessageSenderInterface;
+    private CallNotificationHandlerInterface callNotificationHandlerInterface;
     String usernameDialogBoxText;
 
     // This is the integer to check for permissions.
@@ -160,8 +151,6 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         loginButton.setVisibility(View.VISIBLE);
         logoutButton.setVisibility(View.GONE);
 
-        apiService = Client.getClient(Keys.GOOGLE_APIS).create(APIService.class);
-
         this.firebaseMessageSenderInterface = CallManager.getInstance().getFirebaseMessageSenderInterface();
 
         // https://fcm.googleapis.com/
@@ -176,7 +165,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                         String usertoken = dataSnapshot.getValue(String.class);
                         // HERE WE SEND A NOTIFICATION TO THE OTHER PHONE TO START THE CALL
                         // TODO: Change the way the Call Type coding works.
-                        sendNotifications(usertoken, otherUserNameEditText.toString(), userId.getText().toString(), "1");
+                        callNotificationHandlerInterface.sendNotifications(usertoken, otherUserNameEditText.toString(), userId.getText().toString(), "1");
                     }
 
                     @Override
@@ -275,6 +264,8 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         });
 
         checkPermissions();
+
+        this.callNotificationHandlerInterface = CallManager.getInstance().getCallNotificationHandlerInterface();
     }
 
     private void updateToken () {
@@ -288,9 +279,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
                 // Get new FCM registration token.
                 String token = task.getResult();
-                Token tokenObject = new Token(token);
-                // NEED TO REWRITE THIS AT SOME POINT!!!
-                firebaseMessageSenderInterface.setTokenOnFirebase(tokenObject);
+                firebaseMessageSenderInterface.setTokenOnFirebase(token);
 
                 // Log and toast
                 String msg = getString(R.string.token_colon) + token;
@@ -316,26 +305,6 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
     public void setOtherUserName(@Nullable String userName) {
         otherUserNameEditText.setText(userName);
-    }
-
-    public void sendNotifications(String usertoken, String userName, String userUid, String callType) {
-        Data data = new Data(userName, userUid, callType);
-        NotificationSender sender = new NotificationSender(data, usertoken);
-        apiService.sendNotifcation(sender).enqueue(new Callback<MyResponse>() {
-            @Override
-            public void onResponse(Call<MyResponse> call, Response<MyResponse> response) {
-                if (response.code() == 200) {
-                    if (response.body().success != 1) {
-                        Toast.makeText(ConnectActivity.this, getString(R.string.failed_colon), Toast.LENGTH_LONG);
-                    }
-                }
-            }
-
-            @Override
-            public void onFailure(Call<MyResponse> call, Throwable t) {
-                String string = t.toString();
-            }
-        });
     }
 
     // The otherUserId is derived from the actual edit text, so that you can manually enter who you
@@ -473,7 +442,8 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     private void checkIfUserHasUsername() {
         FirebaseUser currentUser = mAuth.getCurrentUser();
         String email = currentUser.getEmail();
-        Query query = FirebaseQuearyClass.getInstance().getListOfUsers(email);
+        DatabaseReference databaseReference = FirebaseDatabase.getInstance().getReference(Keys.FIRESTREAM_PROD_USERS);
+        Query query = databaseReference.orderByChild(Keys.EMAIL).equalTo(email);
         query.addListenerForSingleValueEvent(valueEventListener);
     }
 
@@ -536,8 +506,8 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     }
 
     private boolean checkIfUsernameAlreadyExists(String potentialUsername) {
-        FirebaseUser currentUser = mAuth.getCurrentUser();
-        Query query = FirebaseQuearyClass.getInstance().getListOfUserNames(potentialUsername);
+        DatabaseReference databaseReference = FirebaseDatabase.getInstance().getReference(Keys.FIRESTREAM_PROD_USERS);
+        Query query = databaseReference.orderByChild(Keys.USERNAME).equalTo(potentialUsername);
         query.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
@@ -692,6 +662,9 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             intent.putExtra(Keys.OTHER_USER, otherUser);
             Log.d(TAG, getString(R.string.offer_received) );
             startActivity(intent);
+        } else if (internalMessageTypeEnum == InternalMessageType.Display_Toast) {
+            String message = (String) map.get("message");
+            Toast.makeText(this, message, Toast.LENGTH_LONG).show();
         }
     }
 }

@@ -14,9 +14,10 @@
             <option value="$PROJECT_DIR$/app" />
             <option value="$PROJECT_DIR$/call-sdk-core" />
             <option value="$PROJECT_DIR$/call-sdk-firebase-messaging" />
-            <option value="$PROJECT_DIR$/call-sdk-sip" />
+            <option value="$PROJECT_DIR$/call-sdk-notifications" />
+            <option value="$PROJECT_DIR$/call-sdk-sip-messaging" />
             <option value="$PROJECT_DIR$/call-sdk-ui" />
-            <option value="$PROJECT_DIR$/call-sdk-webrtc" />
+            <option value="$PROJECT_DIR$/call-sdk-webrtc-messaging" />
             <option value="$PROJECT_DIR$/call-sdk-xmpp" />
           </set>
         </option>

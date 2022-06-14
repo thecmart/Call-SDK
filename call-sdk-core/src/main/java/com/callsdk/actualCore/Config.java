@@ -2,7 +2,7 @@ package com.callsdk.actualCore;
 
 import android.content.Context;
 
-import com.webrtc.call_sdk_core.R;
+import com.callsdk.call_sdk_core.R;
 
 public class Config {
 

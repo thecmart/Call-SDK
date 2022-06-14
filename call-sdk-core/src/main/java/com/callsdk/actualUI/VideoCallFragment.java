@@ -16,7 +16,7 @@ import androidx.fragment.app.Fragment;
 import com.callsdk.actualCore.CallDelegate;
 import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.Config;
-import com.webrtc.call_sdk_core.R;
+import com.callsdk.call_sdk_core.R;
 
 import org.webrtc.Logging;
 import org.webrtc.RendererCommon;

@@ -44,9 +44,10 @@ dependencies {
     implementation 'androidx.constraintlayout:constraintlayout:2.0.4'
     implementation project(path: ':call-sdk-core')
     implementation project(path: ':call-sdk-ui')
-    implementation project(path: ':call-sdk-sip')
-    implementation project(path: ':call-sdk-webrtc')
+    implementation project(path: ':call-sdk-sip-messaging')
+    implementation project(path: ':call-sdk-webrtc-messaging')
     implementation project(path: ':call-sdk-firebase-messaging')
+    implementation project(path: ':call-sdk-notifications')
     testImplementation 'junit:junit:4.+'
     androidTestImplementation 'androidx.test.ext:junit:1.1.2'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.3.0'

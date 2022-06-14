@@ -1,8 +1,9 @@
 include ':call-sdk-xmpp'
-include ':call-sdk-sip'
-include ':call-sdk-webrtc'
+include ':call-sdk-sip-messaging'
+include ':call-sdk-webrtc-messaging'
 include ':call-sdk-ui'
 include ':call-sdk-core'
 include ':app'
 rootProject.name = "WebRTC-New"
 include ':call-sdk-firebase-messaging'
+include ':call-sdk-notifications'

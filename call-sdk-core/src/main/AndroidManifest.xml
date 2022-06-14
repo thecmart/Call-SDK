@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.webrtc.call_sdk_core">
+    package="com.callsdk.call_sdk_core">
 
     <uses-permission android:name="android.permission.VIBRATE" />
 </manifest>

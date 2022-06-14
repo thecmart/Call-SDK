@@ -1,4 +1,4 @@
-package com.webrtc.call_sdk_firebase_messaging;
+package com.callsdk.call_sdk_firebase_messaging;
 
 import org.junit.Test;
 

@@ -16,7 +16,7 @@ import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.Config;
 import com.callsdk.actualCore.InternalMessageType;
 import com.callsdk.actualCore.Keys;
-import com.webrtc.call_sdk_core.R;
+import com.callsdk.call_sdk_core.R;
 
 import java.util.Map;
 

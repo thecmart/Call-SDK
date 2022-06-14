@@ -8,7 +8,7 @@ import com.callsdk.actualCore.CameraSwitcher;
 import com.callsdk.actualCore.Config;
 import com.callsdk.actualCore.Keys;
 import com.callsdk.actualUI.SurfaceViewWrapper;
-import com.webrtc.call_sdk_core.R;
+import com.callsdk.call_sdk_core.R;
 
 import org.webrtc.AudioSource;
 import org.webrtc.AudioTrack;

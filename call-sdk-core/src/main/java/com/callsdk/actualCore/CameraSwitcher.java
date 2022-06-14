@@ -2,7 +2,7 @@ package com.callsdk.actualCore;
 
 import android.util.Log;
 
-import com.webrtc.call_sdk_core.R;
+import com.callsdk.call_sdk_core.R;
 
 import org.webrtc.CameraVideoCapturer;
 import org.webrtc.VideoCapturer;

@@ -6,7 +6,8 @@ import android.content.Context;
 import android.util.Log;
 
 import com.callsdk.FirebaseMessagingSenderPack.FirebaseMessageSenderInterface;
-import com.callsdk.FirebaseQuearyPack.CallUser;
+import com.callsdk.FirebaseQueryPack.CallUser;
+import com.callsdk.NotificationPack.CallNotificationHandlerInterface;
 import com.callsdk.SIPMessagingPack.SIPMessageReceiverGatewayInterface;
 import com.callsdk.SIPMessagingPack.SIPMessageReceiverGatewayListener;
 import com.callsdk.SIPMessagingPack.SIPMessageSenderGatewayInterface;
@@ -15,7 +16,7 @@ import com.callsdk.WebRTCMessagingPack.WebRTCMessageReceiverGatewayListener;
 import com.callsdk.WebRTCMessagingPack.WebRTCMessageSenderGatewayInterface;
 import com.callsdk.WebRTCPack.WebRTC;
 import com.callsdk.actualUI.SurfaceViewWrapper;
-import com.webrtc.call_sdk_core.R;
+import com.callsdk.call_sdk_core.R;
 
 import org.webrtc.EglBase;
 import org.webrtc.SessionDescription;
@@ -40,6 +41,7 @@ public class CallManager implements SIPMessageReceiverGatewayListener, WebRTCMes
     private WebRTC webRTC;
     private ActivityMessageInterface activityMessenger;
     protected FirebaseMessageSenderInterface firebaseMessageSenderInterface;
+    protected CallNotificationHandlerInterface callNotificationHandlerInterface;
 
     // This Call Manager is a singleton.
     public static CallManager getInstance() {
@@ -70,6 +72,14 @@ public class CallManager implements SIPMessageReceiverGatewayListener, WebRTCMes
 
     public void setWebRTCMessageSenderGatewayInterface(WebRTCMessageSenderGatewayInterface gateway) {
         webRTCMessageSender = gateway;
+    }
+
+    public void setCallNotificationInterface(CallNotificationHandlerInterface callNotificationHandlerInterface) {
+        this.callNotificationHandlerInterface = callNotificationHandlerInterface;
+    }
+
+    public CallNotificationHandlerInterface getCallNotificationHandlerInterface() {
+        return callNotificationHandlerInterface;
     }
 
     // The Call Manager is started when the Connect Activity starts. The firebase signalling has to
@@ -319,5 +329,11 @@ public class CallManager implements SIPMessageReceiverGatewayListener, WebRTCMes
     public void disconnectWithError() {
         sipMessageSender.disconnectWithError();
         activityMessenger.messageFromCallManager(InternalMessageType.Disconnect_With_Local_Error, null);
+    }
+
+    public void sendMessageToActivity(String message) {
+        Map<String, Object> map = null;
+        map.put("message", message);
+        activityMessenger.messageFromCallManager(InternalMessageType.Display_Toast, map);
     }
 }

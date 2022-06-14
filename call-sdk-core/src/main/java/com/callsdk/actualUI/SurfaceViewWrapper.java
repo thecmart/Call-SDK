@@ -3,7 +3,7 @@ package com.callsdk.actualUI;
 import static com.callsdk.actualCore.Keys.TAG;
 
 import com.callsdk.actualCore.Config;
-import com.webrtc.call_sdk_core.R;
+import com.callsdk.call_sdk_core.R;
 
 import org.webrtc.Logging;
 import org.webrtc.VideoFrame;

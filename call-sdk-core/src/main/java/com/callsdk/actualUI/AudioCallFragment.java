@@ -18,7 +18,7 @@ import androidx.fragment.app.FragmentTransaction;
 import com.bumptech.glide.Glide;
 import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.Config;
-import com.webrtc.call_sdk_core.R;
+import com.callsdk.call_sdk_core.R;
 
 public class AudioCallFragment extends Fragment {
 

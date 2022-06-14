@@ -3,14 +3,15 @@ package com.webRTC.webrtc_new;
 import android.app.Application;
 import android.content.Context;
 
-import com.callsdk.sip.SIPMessageReceiverGateway;
-import com.callsdk.sip.SIPMessageSenderGateway;
 import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.Config;
+import com.callsdk.call_sdk_firebase_messaging.FirebaseMessageSender;
+import com.callsdk.call_sdk_notifications.CallNotificationHandler;
+import com.callsdk.sip.SIPMessageReceiverGateway;
+import com.callsdk.sip.SIPMessageSenderGateway;
 import com.callsdk.webrtc.WebRTCMessageReceiverGateway;
 import com.callsdk.webrtc.WebRTCMessageSenderGateway;
 import com.google.firebase.FirebaseApp;
-import com.webrtc.call_sdk_firebase_messaging.FirebaseMessageSender;
 
 import firestream.chat.namespace.Fire;
 import firestream.chat.realtime.RealtimeService;
@@ -46,6 +47,8 @@ public class MainApplication extends Application {
 
         CallManager.getInstance().setFirebaseMessageSenderInterface(new FirebaseMessageSender() {
         });
+
+        CallManager.getInstance().setCallNotificationInterface(new CallNotificationHandler());
 
         Context context = this;
         Config.setContext(context);
