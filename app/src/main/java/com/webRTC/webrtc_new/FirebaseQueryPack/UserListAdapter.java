@@ -1,4 +1,4 @@
-package com.callsdk.FirebaseQueryPack;
+package com.webRTC.webrtc_new.FirebaseQueryPack;
 
 import android.content.Context;
 import android.content.Intent;
@@ -11,9 +11,10 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.callsdk.actualCore.CallManager;
-import com.callsdk.actualUI.ConnectActivity;
+import com.callsdk.actualCore.CallUser;
 import com.callsdk.actualCore.Keys;
-import com.callsdk.call_sdk_core.R;
+import com.callsdk.call_sdk_ui.R;
+import com.webRTC.webrtc_new.ConnectActivity;
 
 import java.util.List;
 

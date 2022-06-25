@@ -1,4 +1,4 @@
-package com.callsdk.FirebaseQueryPack;
+package com.callsdk.actualCore;
 
 public class CallUser {
 

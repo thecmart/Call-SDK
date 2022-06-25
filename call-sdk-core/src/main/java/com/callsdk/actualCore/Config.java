@@ -9,18 +9,24 @@ public class Config {
     public static Config instance;
     public static long RING_TIMEOUT_TIME;
     public static long CALL_TIMEOUT_TIME;
-
     public static Context getContext() {
         return context;
     }
-
     public static void setContext(Context context) {
         Config.context = context;
     }
-
     public static Context context;
     public static int defaultProfilePlaceholder = R.drawable.icn_100_profile;
     public static String stunServer;
+    public static String connectActivity;
+
+    public static String getConnectActivity() {
+        return connectActivity;
+    }
+
+    public static void setConnectActivity(String connectActivity) {
+        Config.connectActivity = connectActivity;
+    }
 
     // We can only have one instance of the Config file at any given time.
     public static Config getInstance() {
@@ -66,4 +72,6 @@ public class Config {
     public static void setRingTimeoutTime(long TIMEOUT_TIME) {
         Config.RING_TIMEOUT_TIME = TIMEOUT_TIME;
     }
+
+
 }

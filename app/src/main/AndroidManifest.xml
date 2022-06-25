@@ -23,7 +23,7 @@
         android:supportsRtl="true"
         android:name=".MainApplication"
         android:theme="@style/Theme.WebRTCNew">
-        <activity android:name="com.callsdk.actualUI.ConnectActivity"
+        <activity android:name=".ConnectActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -32,15 +32,15 @@
             </intent-filter>
         </activity>
 
-        <activity android:name="com.callsdk.actualUI.RingingActivity"
+        <activity android:name="com.callsdk.ui.RingingActivity"
             android:label="Ringing Activity">
         </activity>
 
-        <activity android:name="com.callsdk.actualUI.CallActivity"
+        <activity android:name="com.callsdk.ui.CallActivity"
             android:label="@string/app_name">
         </activity>
 
-        <activity android:name="com.callsdk.FirebaseQueryPack.UserSearchActivity"
+        <activity android:name=".FirebaseQueryPack.UserSearchActivity"
             android:label="@string/app_name">
         </activity>
 
@@ -54,11 +54,11 @@
             </intent-filter>
         </service>-->
 
-        <activity android:name="com.callsdk.actualUI.AudioCallFragment"
+        <activity android:name="com.callsdk.ui.AudioCallFragment"
             android:label="Audio Call">
         </activity>
 
-        <activity android:name="com.callsdk.actualUI.VideoCallFragment"
+        <activity android:name="com.callsdk.ui.VideoCallFragment"
             android:label="Video Call">
         </activity>
 

@@ -1,6 +1,10 @@
 package com.callsdk.actualCore;
 
-import com.callsdk.actualUI.CallActivity;
+import android.content.Context;
+
+import androidx.annotation.Nullable;
+
+import com.callsdk.actualUI.SurfaceViewWrapper;
 
 public class CallModel {
 
@@ -9,7 +13,7 @@ public class CallModel {
     Boolean initiator;
     CallDelegate callDelegate;
 
-    public CallModel(Integer callType, String otherUserId, Boolean initiator, CallActivity callActivity) {
+    public CallModel(Integer callType, String otherUserId, Boolean initiator, @Nullable SurfaceViewWrapper largeSurfaceViewWrapper, @Nullable  SurfaceViewWrapper smallSurfaceViewWrapper, Context context) {
 
         // These variables will be used in the CallModel at a later time. Right now the CallModel
         // isn't really doing anything.
@@ -20,13 +24,12 @@ public class CallModel {
         // Here the fragment that contains the current call is connected to the CallManager as a delegate.
         CallManager callManager = CallManager.getInstance();
         if (callType == 1) {
-            callDelegate = (CallDelegate) callActivity.callFragment;
+            callManager.initiateCall(otherUserId, initiator, callType, largeSurfaceViewWrapper, smallSurfaceViewWrapper, context);
         }
         else {
-            callDelegate = null;
+            callManager.initiateCall(otherUserId, initiator, callType, null, null, context);
         }
 
         // From the here the call is triggered.
-        callManager.initiateCall(otherUserId, callDelegate, callActivity, initiator, callType);
     }
 }

@@ -12,6 +12,7 @@ import com.callsdk.sip.SIPMessageSenderGateway;
 import com.callsdk.webrtc.WebRTCMessageReceiverGateway;
 import com.callsdk.webrtc.WebRTCMessageSenderGateway;
 import com.google.firebase.FirebaseApp;
+import com.webRTC.webrtc_new.FirebaseQueryPack.UserSearchActivity;
 
 import firestream.chat.namespace.Fire;
 import firestream.chat.realtime.RealtimeService;
@@ -39,6 +40,8 @@ public class MainApplication extends Application {
         // This is the STUN Server that is used to generate the ICE candidates.
         Config.setStunServer("stun:stun.l.google.com:19302");
 
+        // Config.setConnectActivity(new ConnectActivity());
+
         CallManager.getInstance().setSIPMessageReceiverGateway(new SIPMessageReceiverGateway());
         CallManager.getInstance().setSIPMessageSenderGatewayInterface(new SIPMessageSenderGateway());
 
@@ -49,6 +52,8 @@ public class MainApplication extends Application {
         });
 
         CallManager.getInstance().setCallNotificationInterface(new CallNotificationHandler());
+        CallManager.getInstance().setQueryInterface(new UserSearchActivity());
+
 
         Context context = this;
         Config.setContext(context);

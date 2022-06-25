@@ -1,5 +1,6 @@
-package com.callsdk.actualUI;
+package com.callsdk.ui;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.util.DisplayMetrics;
 import android.view.LayoutInflater;
@@ -16,7 +17,8 @@ import androidx.fragment.app.Fragment;
 import com.callsdk.actualCore.CallDelegate;
 import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.Config;
-import com.callsdk.call_sdk_core.R;
+import com.callsdk.actualUI.SurfaceViewWrapper;
+import com.callsdk.call_sdk_ui.R;
 
 import org.webrtc.Logging;
 import org.webrtc.RendererCommon;
@@ -125,9 +127,9 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
 
         // The smaller screen can be moved around the larger screen via this onTouchListener.
         pipRenderer.setOnTouchListener(this);
-
+        Context context = this.getContext();
         // Now the command is sent to the CallModel to start the call.
-        ((CallActivity) getActivity()).executeCreateCallModel();
+        ((CallActivity) getActivity()).executeCreateCallModel(largeSurfaceViewWrapper, smallSurfaceViewWrapper, context);
 
         // The name of the other user is displayed on the screen here.
 

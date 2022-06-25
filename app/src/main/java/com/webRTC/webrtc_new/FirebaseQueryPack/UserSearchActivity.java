@@ -1,4 +1,4 @@
-package com.callsdk.FirebaseQueryPack;
+package com.webRTC.webrtc_new.FirebaseQueryPack;
 
 import android.os.Bundle;
 import android.view.View;
@@ -10,19 +10,21 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.callsdk.actualCore.CallUser;
 import com.callsdk.actualCore.Keys;
+import com.callsdk.queryInterface.QueryInterface;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.Query;
 import com.google.firebase.database.ValueEventListener;
-import com.callsdk.call_sdk_core.R;
+import com.webRTC.webrtc_new.R;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class UserSearchActivity extends AppCompatActivity {
+public class UserSearchActivity extends AppCompatActivity implements QueryInterface {
 
     EditText editText;
     Button button;
@@ -30,6 +32,10 @@ public class UserSearchActivity extends AppCompatActivity {
     public RecyclerView recyclerView;
     public UserListAdapter userListAdapter;
     public List<CallUser> callUsers;
+
+    public UserSearchActivity () {
+
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

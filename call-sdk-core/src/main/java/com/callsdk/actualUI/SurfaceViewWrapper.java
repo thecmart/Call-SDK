@@ -1,13 +1,13 @@
 package com.callsdk.actualUI;
 
-import static com.callsdk.actualCore.Keys.TAG;
-
 import com.callsdk.actualCore.Config;
+import com.callsdk.actualCore.Keys;
 import com.callsdk.call_sdk_core.R;
 
 import org.webrtc.Logging;
 import org.webrtc.VideoFrame;
 import org.webrtc.VideoSink;
+
 
 public class SurfaceViewWrapper implements VideoSink {
 
@@ -19,7 +19,7 @@ public class SurfaceViewWrapper implements VideoSink {
     public void onFrame(VideoFrame videoFrame) {
 
         if (target == null) {
-            Logging.d(TAG, Config.getContext().getString(R.string.target_is_null));
+            Logging.d(Keys.TAG, Config.getContext().getString(R.string.target_is_null));
             return;
         }
 

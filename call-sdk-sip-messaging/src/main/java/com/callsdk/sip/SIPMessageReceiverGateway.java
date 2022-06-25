@@ -1,11 +1,11 @@
 package com.callsdk.sip;
 
-import com.callsdk.call_sdk_firebase_messaging.FirebaseMessageReceiver;
-import com.callsdk.FirebaseQueryPack.CallUser;
 import com.callsdk.SIPMessagingPack.SIPMessageReceiverGatewayInterface;
 import com.callsdk.SIPMessagingPack.SIPMessageReceiverGatewayListener;
 import com.callsdk.actualCore.CallManager;
+import com.callsdk.actualCore.CallUser;
 import com.callsdk.actualCore.Keys;
+import com.callsdk.call_sdk_firebase_messaging.FirebaseMessageReceiver;
 
 import java.util.HashMap;
 import java.util.Map;

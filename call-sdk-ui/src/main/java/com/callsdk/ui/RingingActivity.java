@@ -1,4 +1,4 @@
-package com.callsdk.actualUI;
+package com.callsdk.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -16,7 +16,8 @@ import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.Config;
 import com.callsdk.actualCore.InternalMessageType;
 import com.callsdk.actualCore.Keys;
-import com.callsdk.call_sdk_core.R;
+import com.callsdk.actualUI.SurfaceViewWrapper;
+import com.callsdk.call_sdk_ui.R;
 
 import java.util.Map;
 
@@ -92,6 +93,15 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
             intent.putExtra(Keys.OTHER_USER, otherUserId);
             Log.d(Keys.TAG, getString(R.string.start_call_receiver_triggered));
             startActivity(intent);
+            finish();
+
+/*            CallSetupData.callSetupData.setCallType(callType);
+            CallSetupData.callSetupData.setInitiator(initiator);
+            CallSetupData.callSetupData.setMyUserUid(Fire.stream().currentUserId());
+            CallSetupData.callSetupData.setOtherUserUid(otherUserId);
+            // Should this be start call as receiver?
+            CallSetupData.callSetupData.setMessageKey(Keys.START_CALL);
+            */
          }
       });
 
@@ -100,9 +110,11 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          public void onClick(View view) {
             CallManager.getInstance().declineCall();
             timer.cancel();
-            Intent intent = new Intent(RingingActivity.this, ConnectActivity.class);
+/*            Intent intent = new Intent(RingingActivity.this, Config.getConnectActivity());
             intent.putExtra(Keys.HANGUP, Keys.CALL_DECLINED_LOCALLY);
-            startActivity(intent);
+            startActivity(intent);*/
+            // Todo: Need to add message of call fail!
+            finish();
          }
       });
 
@@ -112,9 +124,11 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          public void onClick(View view) {
             CallManager.getInstance().cancelCall();
             timer.cancel();
-            Intent intent = new Intent(RingingActivity.this, ConnectActivity.class);
+/*            Intent intent = new Intent(RingingActivity.this, Config.getConnectActivity());
             intent.putExtra(Keys.HANGUP, Keys.CALL_CANCELLED_LOCALLY);
-            startActivity(intent);
+            startActivity(intent);*/
+            // Todo: Need to add message of call fail!
+            finish();
          }
       });
 
@@ -128,9 +142,11 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          public void onTimerFinished() {
             CallManager.getInstance().localHangupTriggered();
             timer.cancel();
-            Intent intent = new Intent(RingingActivity.this, ConnectActivity.class);
+/*            Intent intent = new Intent(RingingActivity.this, Config.getConnectActivity());
             intent.putExtra(Keys.HANGUP, Keys.CALL_TIMEOUT);
-            startActivity(intent);
+            startActivity(intent);*/
+            // Todo: Need to add message of call fail!
+            finish();
          }
       };
 
@@ -146,15 +162,21 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       }
       else if (internalMessageTypeEnum == InternalMessageType.Call_Declined) {
          timer.cancel();
-         Intent intent = new Intent(RingingActivity.this, ConnectActivity.class);
+/*         Intent intent = new Intent(RingingActivity.this, Config.getConnectActivity());
          intent.putExtra(Keys.HANGUP, Keys.CALL_DECLINED_REMOTELY);
-         startActivity(intent);
+         startActivity(intent);*/
+
+         // Todo: Need to add message of call fail!
+         finish();
       }
       else if (internalMessageTypeEnum == InternalMessageType.Call_Cancelled) {
-         Intent intent = new Intent(RingingActivity.this, ConnectActivity.class);
+/*         Intent intent = new Intent(RingingActivity.this, Config.getConnectActivity());
          intent.putExtra(Keys.HANGUP, Keys.CALL_CANCELLED_REMOTELY);
          timer.cancel();
-         startActivity(intent);
+         startActivity(intent);*/
+
+         // Todo: Need to add message of call fail!
+         finish();
       }
       else if (internalMessageTypeEnum == InternalMessageType.Other_User_Ready) {
          Log.d(Keys.TAG, getString(R.string.other_user_ready));
@@ -166,6 +188,7 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          intent.putExtra(Keys.MY_USER_ID, Fire.stream().currentUserId());
          intent.putExtra(Keys.OTHER_USER, otherUserId);
          startActivity(intent);
+         finish();
       }
    }
 

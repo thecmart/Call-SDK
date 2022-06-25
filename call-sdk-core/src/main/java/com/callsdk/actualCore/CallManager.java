@@ -1,12 +1,11 @@
 package com.callsdk.actualCore;
 
-import static com.callsdk.actualUI.VideoCallFragment.TAG;
+import static com.callsdk.actualCore.Keys.TAG;
 
 import android.content.Context;
 import android.util.Log;
 
 import com.callsdk.FirebaseMessagingSenderPack.FirebaseMessageSenderInterface;
-import com.callsdk.FirebaseQueryPack.CallUser;
 import com.callsdk.NotificationPack.CallNotificationHandlerInterface;
 import com.callsdk.SIPMessagingPack.SIPMessageReceiverGatewayInterface;
 import com.callsdk.SIPMessagingPack.SIPMessageReceiverGatewayListener;
@@ -17,6 +16,7 @@ import com.callsdk.WebRTCMessagingPack.WebRTCMessageSenderGatewayInterface;
 import com.callsdk.WebRTCPack.WebRTC;
 import com.callsdk.actualUI.SurfaceViewWrapper;
 import com.callsdk.call_sdk_core.R;
+import com.callsdk.queryInterface.QueryInterface;
 
 import org.webrtc.EglBase;
 import org.webrtc.SessionDescription;
@@ -42,10 +42,17 @@ public class CallManager implements SIPMessageReceiverGatewayListener, WebRTCMes
     private ActivityMessageInterface activityMessenger;
     protected FirebaseMessageSenderInterface firebaseMessageSenderInterface;
     protected CallNotificationHandlerInterface callNotificationHandlerInterface;
+    public static CallSetupData callSetupData = new CallSetupData();
+
+    protected QueryInterface queryInterface;
 
     // This Call Manager is a singleton.
     public static CallManager getInstance() {
         return instance;
+    }
+
+    public static CallSetupData getCallSetupData() {
+        return callSetupData;
     }
 
     public void setFirebaseMessageSenderInterface(FirebaseMessageSenderInterface firebaseMessageSenderInterface) {
@@ -82,6 +89,14 @@ public class CallManager implements SIPMessageReceiverGatewayListener, WebRTCMes
         return callNotificationHandlerInterface;
     }
 
+    public QueryInterface getQueryInterface() {
+        return queryInterface;
+    }
+
+    public void setQueryInterface(QueryInterface queryInterface) {
+        this.queryInterface = queryInterface;
+    }
+
     // The Call Manager is started when the Connect Activity starts. The firebase signalling has to
     // be start immediately so the app can listen for messages.
     public CallManager() {
@@ -95,15 +110,12 @@ public class CallManager implements SIPMessageReceiverGatewayListener, WebRTCMes
     }
 
     // This is triggered from the CallModel.
-    public void initiateCall(String otherUserId, CallDelegate callDelegate, Context context, Boolean initiator, Integer callType) {
+    public void initiateCall(String otherUserId, Boolean initiator, Integer callType, SurfaceViewWrapper largeSurfaceViewWrapper, SurfaceViewWrapper smallSurfaceViewWrapper, Context context) {
         webRTC.clear();
         this.otherUserId = otherUserId;
-        this.callDelegate = callDelegate;
         // Call type 1 is a video call. Call type 2 is an audio call. For the video call we need to add the views to the createConnection method.
-        if (callType == 1 && callDelegate != null) {
-            localVideoView = callDelegate.getLocalVideoView();
-            remoteVideoView = callDelegate.getRemoteVideoView();
-            createConnection(localVideoView, remoteVideoView, context, initiator, callType);
+        if (callType == 1) {
+            createConnection(largeSurfaceViewWrapper, smallSurfaceViewWrapper, context, initiator, callType);
         }
         else {
             createConnection(null, null, context, initiator, callType);

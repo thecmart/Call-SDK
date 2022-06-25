@@ -1,4 +1,4 @@
-package com.callsdk.actualUI;
+package com.webRTC.webrtc_new;
 
 import android.Manifest;
 import android.content.DialogInterface;
@@ -23,14 +23,15 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import com.callsdk.FirebaseMessagingSenderPack.FirebaseMessageSenderInterface;
-import com.callsdk.FirebaseQueryPack.CallUser;
-import com.callsdk.FirebaseQueryPack.UserSearchActivity;
 import com.callsdk.NotificationPack.CallNotificationHandlerInterface;
 import com.callsdk.actualCore.ActivityMessageInterface;
 import com.callsdk.actualCore.CallManager;
+import com.callsdk.actualCore.CallUser;
+import com.callsdk.actualCore.Config;
 import com.callsdk.actualCore.InternalMessageType;
 import com.callsdk.actualCore.Keys;
-import com.callsdk.call_sdk_core.R;
+import com.callsdk.call_sdk_ui.R;
+import com.callsdk.ui.RingingActivity;
 import com.firebase.ui.auth.AuthUI;
 import com.firebase.ui.auth.FirebaseAuthUIActivityResultContract;
 import com.firebase.ui.auth.IdpResponse;
@@ -47,6 +48,7 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.Query;
 import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.messaging.FirebaseMessaging;
+import com.webRTC.webrtc_new.FirebaseQueryPack.UserSearchActivity;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -153,6 +155,9 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
         this.firebaseMessageSenderInterface = CallManager.getInstance().getFirebaseMessageSenderInterface();
 
+        String classNameAndPath = ConnectActivity.this.getClass().getName();
+        Config.setConnectActivity(classNameAndPath);
+
         // https://fcm.googleapis.com/
         // https://fcm.googleapis.com/fcm/send/
         sendPushNotification.setOnClickListener(new View.OnClickListener() {
@@ -180,6 +185,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
             @Override
             public void onClick(View view) {
+
                 Intent i = new Intent(ConnectActivity.this, UserSearchActivity.class);
                 startActivity(i);
             }

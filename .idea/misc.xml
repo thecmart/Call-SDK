@@ -8,6 +8,7 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/app/src/main/res/layout/activity_user_search.xml" value="0.3211050724637681" />
         <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-core/src/main/res/drawable/baseline_mic_black_36dp.xml" value="0.3675" />
         <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-core/src/main/res/drawable/baseline_mic_off_black_36dp.xml" value="0.3675" />
         <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-core/src/main/res/drawable/baseline_videocam_black_36dp.xml" value="0.3675" />
@@ -16,8 +17,20 @@
         <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-core/src/main/res/drawable/ic_launcher_background.xml" value="0.3675" />
         <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-core/src/main/res/layout/video_call_screen.xml" value="0.3278985507246377" />
         <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-firebase-messaging/src/main/res/layout/activity_main.xml" value="0.3278985507246377" />
+        <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-notifications/src/main/res/drawable-v24/icon.xml" value="0.3675" />
+        <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-notifications/src/main/res/drawable-v24/rectangular_rounded_background_red.xml" value="0.2485" />
+        <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-notifications/src/main/res/drawable/icon.xml" value="0.3675" />
         <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-ui/src/main/res/drawable-v24/baseline_cameraswitch_black_36dp.xml" value="0.3769230769230769" />
+        <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-ui/src/main/res/drawable/baseline_account_box_black_48dp.xml" value="0.3675" />
+        <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-ui/src/main/res/drawable/baseline_android_black_24dp.xml" value="0.3675" />
+        <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-ui/src/main/res/drawable/baseline_cameraswitch_black_36dp.xml" value="0.3675" />
+        <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-ui/src/main/res/drawable/baseline_check_circle_outline_black_36dp.xml" value="0.3675" />
+        <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-ui/src/main/res/drawable/baseline_close_black_36dp.xml" value="0.3675" />
+        <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-ui/src/main/res/drawable/baseline_mic_black_36dp.xml" value="0.3675" />
         <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-ui/src/main/res/drawable/baseline_mic_off_black_36dp.xml" value="0.2225" />
+        <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-ui/src/main/res/drawable/baseline_videocam_black_36dp.xml" value="0.3675" />
+        <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-ui/src/main/res/drawable/baseline_videocam_off_black_36dp.xml" value="0.3675" />
+        <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-ui/src/main/res/drawable/drawable.xml" value="0.3675" />
         <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-ui/src/main/res/drawable/rectangular_rounded_background.xml" value="0.3675" />
         <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-ui/src/main/res/drawable/rectangular_rounded_background_red.xml" value="0.317" />
         <entry key="..\:/Users/Alpha/AndroidStudioProjects/WebRTC-New/call-sdk-ui/src/main/res/layout/activity_connect.xml" value="0.3333333333333333" />

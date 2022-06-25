@@ -1,10 +1,11 @@
-package com.callsdk.actualUI;
+package com.callsdk.ui;
 
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
 
+import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
@@ -15,7 +16,8 @@ import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.CallModel;
 import com.callsdk.actualCore.InternalMessageType;
 import com.callsdk.actualCore.Keys;
-import com.callsdk.call_sdk_core.R;
+import com.callsdk.actualUI.SurfaceViewWrapper;
+import com.callsdk.call_sdk_ui.R;
 
 import java.util.Map;
 
@@ -83,36 +85,56 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
     }
 
     // This is triggered when you start a call.
-    protected void executeCreateCallModel() {
-        callModel = new CallModel(callType, otherUserId, initiator, this);
+    protected void executeCreateCallModel(@Nullable SurfaceViewWrapper fullScreenRenderer, @Nullable SurfaceViewWrapper pipRenderer, Context context) {
+        callModel = new CallModel(callType, otherUserId, initiator, fullScreenRenderer, pipRenderer, context);
     }
 
     // Here the messages from the Call Manager are processed.
     @Override
     public void messageFromCallManager(Enum<InternalMessageType> internalMessageTypeEnum, Map<String, Object> map) {
         if (internalMessageTypeEnum == InternalMessageType.Disconnect_With_Remote_Error) {
-            Intent intent = new Intent(CallActivity.this, ConnectActivity.class);
+
+            Intent intent = null;
+            try {
+                intent = new Intent(this,
+                        Class.forName("com.webrtc_new.ConnectActivity"));
+                startActivity(intent);
+            } catch (ClassNotFoundException e) {
+                e.printStackTrace();
+            }
+
+/*            Intent intent = new Intent(CallActivity.this, Config.getConnectActivity());
             intent.putExtra(Keys.HANGUP, Keys.DISCONNECT_WITH_REMOTE_ERROR);
             cancelTimer();
-            startActivity(intent);
+            startActivity(intent);*/
+            finish();
         }
         else if (internalMessageTypeEnum == InternalMessageType.Disconnect_With_Local_Error) {
-            Intent intent = new Intent(CallActivity.this, ConnectActivity.class);
+
+            displayCallEndedMessage(Keys.DISCONNECT_WITH_LOCAL_ERROR);
+/*            Intent intent = new Intent(CallActivity.this, Config.getConnectActivity());
             intent.putExtra(Keys.HANGUP, Keys.DISCONNECT_WITH_LOCAL_ERROR);
             cancelTimer();
-            startActivity(intent);
+            startActivity(intent);*/
+            finish();
         }
         else if (internalMessageTypeEnum == InternalMessageType.Remote_Hangup) {
-            Intent intent = new Intent(CallActivity.this, ConnectActivity.class);
+
+            displayCallEndedMessage(Keys.REMOTE_HANGUP);
+/*            Intent intent = new Intent(CallActivity.this, Config.getConnectActivity());
             intent.putExtra(Keys.HANGUP, Keys.REMOTE_HANGUP);
             cancelTimer();
-            startActivity(intent);
+            startActivity(intent);*/
+            finish();
         }
         else if (internalMessageTypeEnum == InternalMessageType.Local_Hangup) {
-            Intent intent = new Intent(CallActivity.this, ConnectActivity.class);
+
+            displayCallEndedMessage(Keys.LOCAL_HANGUP);
+/*            Intent intent = new Intent(CallActivity.this, Config.getConnectActivity());
             intent.putExtra(Keys.HANGUP, Keys.LOCAL_HANGUP);
             cancelTimer();
-            startActivity(intent);
+            startActivity(intent);*/
+            finish();
         }
         else if (internalMessageTypeEnum == InternalMessageType.Request_To_Switch_To_Video_Call) {
             AudioCallFragment audioCallFragment = (AudioCallFragment) callFragment;
@@ -147,5 +169,9 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
             AudioCallFragment audioCallFragment = (AudioCallFragment) callFragment;
             audioCallFragment.cancelTimer();
         }
+    }
+
+    private void displayCallEndedMessage(String callEndedMessageKey) {
+
     }
 }

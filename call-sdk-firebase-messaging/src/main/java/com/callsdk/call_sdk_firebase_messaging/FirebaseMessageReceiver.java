@@ -6,7 +6,7 @@ import com.callsdk.SIPMessagingPack.SIPMessageReceiverGatewayInterface;
 import com.callsdk.WebRTCMessagingPack.WebRTCMessageReceiverGatewayInterface;
 import com.callsdk.actualCore.Config;
 import com.callsdk.actualCore.Keys;
-import com.callsdk.actualUI.VideoCallFragment;
+import com.callsdk.ui.VideoCallFragment;
 import com.callsdk.call_sdk_ui.R;
 
 import java.util.HashMap;

@@ -17,11 +17,9 @@ import android.os.Vibrator;
 import androidx.core.app.NotificationCompat;
 
 import com.callsdk.actualCore.Config;
-import com.callsdk.actualUI.ConnectActivity;
 import com.callsdk.actualCore.Keys;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
-import com.callsdk.call_sdk_core.R;
 
 import java.util.Objects;
 
@@ -72,8 +70,8 @@ public class MyFireBaseMessagingService extends FirebaseMessagingService {
         builder.setStyle(new NotificationCompat.BigTextStyle().bigText(remoteMessage.getData().get("Message")));
         builder.setAutoCancel(true);
         builder.setPriority(Notification.PRIORITY_MAX);*/
-
-        Intent resultIntent = new Intent(this, ConnectActivity.class);
+        Intent resultIntent = new Intent();
+        resultIntent.setClassName("call-sdk-ui", "ConnectActivity");
         PendingIntent pendingIntent = PendingIntent.getActivity(this, 1, resultIntent, PendingIntent.FLAG_UPDATE_CURRENT);
 
         mNotificationManager =

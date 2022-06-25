@@ -1,5 +1,6 @@
-package com.callsdk.actualUI;
+package com.callsdk.ui;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -18,7 +19,7 @@ import androidx.fragment.app.FragmentTransaction;
 import com.bumptech.glide.Glide;
 import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.Config;
-import com.callsdk.call_sdk_core.R;
+import com.callsdk.call_sdk_ui.R;
 
 public class AudioCallFragment extends Fragment {
 
@@ -107,7 +108,8 @@ public class AudioCallFragment extends Fragment {
         });
 
         // Once all the buttons are set, the method will start the call.
-        ((CallActivity) getActivity()).executeCreateCallModel();
+        Context context = this.getContext();
+        ((CallActivity) getActivity()).executeCreateCallModel(null, null, context);
 
         // Here the other user's username are avatar are displayed on the screen.
 /*        if (otherUserId != null) {

@@ -5,7 +5,7 @@ import android.util.Log;
 import com.callsdk.FirebaseMessagingSenderPack.FirebaseMessageSenderInterface;
 import com.callsdk.actualCore.Config;
 import com.callsdk.actualCore.Keys;
-import com.callsdk.actualUI.VideoCallFragment;
+import com.callsdk.ui.VideoCallFragment;
 import com.callsdk.call_sdk_ui.R;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.FirebaseDatabase;

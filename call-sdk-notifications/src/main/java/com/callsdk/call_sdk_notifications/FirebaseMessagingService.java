@@ -15,9 +15,7 @@ import android.os.Vibrator;
 import androidx.core.app.NotificationCompat;
 
 import com.callsdk.actualCore.Keys;
-import com.callsdk.actualUI.ConnectActivity;
 import com.google.firebase.messaging.RemoteMessage;
-import com.callsdk.call_sdk_core.R;
 
 public class FirebaseMessagingService extends com.google.firebase.messaging.FirebaseMessagingService {
 
@@ -56,7 +54,8 @@ public class FirebaseMessagingService extends com.google.firebase.messaging.Fire
             builder.setSmallIcon(resourceImage);
         }
 
-        Intent resultIntent = new Intent(this, ConnectActivity.class);
+        Intent resultIntent = new Intent();
+        resultIntent.setClassName("call-sdk-ui", "ConnectActivity");
         PendingIntent pendingIntent = PendingIntent.getActivity(this, 1, resultIntent, PendingIntent.FLAG_UPDATE_CURRENT);
 
 
