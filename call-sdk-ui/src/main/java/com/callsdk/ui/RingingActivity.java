@@ -1,5 +1,6 @@
 package com.callsdk.ui;
 
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -7,6 +8,7 @@ import android.view.View;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
@@ -110,11 +112,11 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          public void onClick(View view) {
             CallManager.getInstance().declineCall();
             timer.cancel();
+            displayCallEndedMessage(getString(R.string.call_locally_declined));
 /*            Intent intent = new Intent(RingingActivity.this, Config.getConnectActivity());
             intent.putExtra(Keys.HANGUP, Keys.CALL_DECLINED_LOCALLY);
             startActivity(intent);*/
             // Todo: Need to add message of call fail!
-            finish();
          }
       });
 
@@ -124,11 +126,11 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          public void onClick(View view) {
             CallManager.getInstance().cancelCall();
             timer.cancel();
+            displayCallEndedMessage(getString(R.string.call_cancelled_by_you));
 /*            Intent intent = new Intent(RingingActivity.this, Config.getConnectActivity());
             intent.putExtra(Keys.HANGUP, Keys.CALL_CANCELLED_LOCALLY);
             startActivity(intent);*/
             // Todo: Need to add message of call fail!
-            finish();
          }
       });
 
@@ -142,11 +144,11 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          public void onTimerFinished() {
             CallManager.getInstance().localHangupTriggered();
             timer.cancel();
+            displayCallEndedMessage(getString(R.string.call_timed_out));
 /*            Intent intent = new Intent(RingingActivity.this, Config.getConnectActivity());
             intent.putExtra(Keys.HANGUP, Keys.CALL_TIMEOUT);
             startActivity(intent);*/
             // Todo: Need to add message of call fail!
-            finish();
          }
       };
 
@@ -162,6 +164,7 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       }
       else if (internalMessageTypeEnum == InternalMessageType.Call_Declined) {
          timer.cancel();
+         displayCallEndedMessage(getString(R.string.call_remotely_declined));
 /*         Intent intent = new Intent(RingingActivity.this, Config.getConnectActivity());
          intent.putExtra(Keys.HANGUP, Keys.CALL_DECLINED_REMOTELY);
          startActivity(intent);*/
@@ -170,6 +173,8 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          finish();
       }
       else if (internalMessageTypeEnum == InternalMessageType.Call_Cancelled) {
+         timer.cancel();
+         displayCallEndedMessage(getString(R.string.call_cancelled_by_other_user));
 /*         Intent intent = new Intent(RingingActivity.this, Config.getConnectActivity());
          intent.putExtra(Keys.HANGUP, Keys.CALL_CANCELLED_REMOTELY);
          timer.cancel();
@@ -196,6 +201,23 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
    // CallActivity, this method can be used to change the text to "Connecting....." if need be.
    public void onCallRemotelyAccepted() {
       // Write connecting... here.
+   }
+
+   private void displayCallEndedMessage(String message) {
+
+      new AlertDialog.Builder(this)
+              .setTitle(getText(R.string.call_ended))
+              .setMessage(message)
+              .setCancelable(false)
+              .setNeutralButton(R.string.hangup,
+                      new DialogInterface.OnClickListener() {
+                         @Override
+                         public void onClick(DialogInterface dialog, int id) {
+                            finish();
+                         }
+                      })
+              .create()
+              .show();
    }
 
    // Try to remove these and see if it still works.

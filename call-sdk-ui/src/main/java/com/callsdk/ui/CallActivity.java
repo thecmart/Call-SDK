@@ -1,11 +1,13 @@
 package com.callsdk.ui;
 
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
@@ -93,48 +95,35 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
     @Override
     public void messageFromCallManager(Enum<InternalMessageType> internalMessageTypeEnum, Map<String, Object> map) {
         if (internalMessageTypeEnum == InternalMessageType.Disconnect_With_Remote_Error) {
-
-            Intent intent = null;
-            try {
-                intent = new Intent(this,
-                        Class.forName("com.webrtc_new.ConnectActivity"));
-                startActivity(intent);
-            } catch (ClassNotFoundException e) {
-                e.printStackTrace();
-            }
-
+            cancelTimer();
+            displayCallEndedMessage(getString(R.string.call_ended_by_other_user_because_of_error));
 /*            Intent intent = new Intent(CallActivity.this, Config.getConnectActivity());
             intent.putExtra(Keys.HANGUP, Keys.DISCONNECT_WITH_REMOTE_ERROR);
             cancelTimer();
             startActivity(intent);*/
-            finish();
         }
         else if (internalMessageTypeEnum == InternalMessageType.Disconnect_With_Local_Error) {
-
-            displayCallEndedMessage(Keys.DISCONNECT_WITH_LOCAL_ERROR);
+            cancelTimer();
+            displayCallEndedMessage(getString(R.string.call_ended_because_of_error));
 /*            Intent intent = new Intent(CallActivity.this, Config.getConnectActivity());
             intent.putExtra(Keys.HANGUP, Keys.DISCONNECT_WITH_LOCAL_ERROR);
             cancelTimer();
             startActivity(intent);*/
-            finish();
         }
         else if (internalMessageTypeEnum == InternalMessageType.Remote_Hangup) {
-
-            displayCallEndedMessage(Keys.REMOTE_HANGUP);
+            cancelTimer();
+            displayCallEndedMessage(getString(R.string.call_remotely_ended));
 /*            Intent intent = new Intent(CallActivity.this, Config.getConnectActivity());
             intent.putExtra(Keys.HANGUP, Keys.REMOTE_HANGUP);
-            cancelTimer();
             startActivity(intent);*/
-            finish();
         }
         else if (internalMessageTypeEnum == InternalMessageType.Local_Hangup) {
-
-            displayCallEndedMessage(Keys.LOCAL_HANGUP);
+            cancelTimer();
+            displayCallEndedMessage(getString(R.string.call_locally_ended));
 /*            Intent intent = new Intent(CallActivity.this, Config.getConnectActivity());
             intent.putExtra(Keys.HANGUP, Keys.LOCAL_HANGUP);
             cancelTimer();
             startActivity(intent);*/
-            finish();
         }
         else if (internalMessageTypeEnum == InternalMessageType.Request_To_Switch_To_Video_Call) {
             AudioCallFragment audioCallFragment = (AudioCallFragment) callFragment;
@@ -171,7 +160,20 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
         }
     }
 
-    private void displayCallEndedMessage(String callEndedMessageKey) {
+    private void displayCallEndedMessage(String message) {
 
+        new AlertDialog.Builder(this)
+                .setTitle(getText(R.string.call_ended))
+                .setMessage(message)
+                .setCancelable(false)
+                .setNeutralButton(R.string.hangup,
+                        new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int id) {
+                                finish();
+                            }
+                        })
+                .create()
+                .show();
     }
 }
