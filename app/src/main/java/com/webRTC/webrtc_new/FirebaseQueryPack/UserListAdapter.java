@@ -66,16 +66,13 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.UserVi
             textViewUserEmail = itemView.findViewById(R.id.text_view_user_email);
             textViewUserUID = itemView.findViewById(R.id.text_view_user_UID);
 
-            view.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-                    CallManager.getInstance().setOtherCallUser(callUsers.get(position));
-                    Intent i = new Intent(context, ConnectActivity.class);
-                    i.putExtra(Keys.USER_SELECTED, Keys.USER_SELECTED);
-                    i.putExtra(Keys.USER_TO_BE_CALLED, textViewUserUID.getText().toString());
-                    i.putExtra(Keys.NAME_TO_BE_CALLED, textViewUserName.getText().toString());
-                    context.startActivity(i);
-                }
+            view.setOnClickListener(view -> {
+                CallManager.getInstance().setOtherCallUser(callUsers.get(position));
+                Intent i = new Intent(context, ConnectActivity.class);
+                i.putExtra(Keys.USER_SELECTED, Keys.USER_SELECTED);
+                i.putExtra(Keys.USER_TO_BE_CALLED, textViewUserUID.getText().toString());
+                i.putExtra(Keys.NAME_TO_BE_CALLED, textViewUserName.getText().toString());
+                context.startActivity(i);
             });
         }
     }

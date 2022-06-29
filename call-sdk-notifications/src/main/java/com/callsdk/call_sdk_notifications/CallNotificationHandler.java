@@ -1,6 +1,5 @@
 package com.callsdk.call_sdk_notifications;
 
-import com.callsdk.NotificationPack.CallNotificationHandlerInterface;
 import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.Config;
 import com.callsdk.actualCore.Keys;
@@ -9,7 +8,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class CallNotificationHandler implements CallNotificationHandlerInterface {
+public class CallNotificationHandler implements com.callsdk.NotificationPack.CallNotificationHandler {
 
     public void sendNotifications(String usertoken, String userName, String userUid, String callType) {
         APIService apiService = Client.getClient(Keys.GOOGLE_APIS).create(APIService.class);

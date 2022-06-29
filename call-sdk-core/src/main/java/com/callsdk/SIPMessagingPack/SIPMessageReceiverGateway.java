@@ -1,6 +1,6 @@
 package com.callsdk.SIPMessagingPack;
 
-public interface SIPMessageReceiverGatewayListener {
+public interface SIPMessageReceiverGateway {
 
     // This interface transfers all of the messages from the SIPMessageReceiverGateway to the
     // Call Manager. SIP means Session Information Protocol. These are all of the

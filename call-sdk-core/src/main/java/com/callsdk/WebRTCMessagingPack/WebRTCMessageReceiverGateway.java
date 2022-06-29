@@ -2,11 +2,11 @@ package com.callsdk.WebRTCMessagingPack;
 
 import java.util.HashMap;
 
-public interface WebRTCMessageReceiverGatewayListener {
+public interface WebRTCMessageReceiverGateway {
 
     // Here the WebRTC messages are transmitted from the WebRTC message receiver gateway to the CallManager.
 
-    void setWebRTCMessageReceiverGateway(WebRTCMessageReceiverGatewayInterface webRTCMessageReceiverGatewayListener);
+    void setWebRTCMessageReceiverGateway(WebRTCMessageReceiver webRTCMessageReceiverGatewayListener);
 
     void onIceCandidateReceived(HashMap<String, Object> currentIceCandidate);
 

@@ -13,17 +13,17 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
-import com.callsdk.actualCore.ActivityMessageInterface;
+import com.callsdk.actualCore.ActivityMessageReceiver;
+import com.callsdk.actualCore.CallDelegate;
 import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.CallModel;
-import com.callsdk.actualCore.InternalMessageType;
+import com.callsdk.actualCore.InternalMessage;
 import com.callsdk.actualCore.Keys;
-import com.callsdk.actualUI.SurfaceViewWrapper;
 import com.callsdk.call_sdk_ui.R;
 
 import java.util.Map;
 
-public class CallActivity extends FragmentActivity implements ActivityMessageInterface {
+public class CallActivity extends FragmentActivity implements ActivityMessageReceiver {
 
     // Does it matter if these are called "public" or not?
     FragmentManager fm;
@@ -36,6 +36,30 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
     public Fragment callFragment;
     public String otherUserId;
     public Boolean initiator;
+
+    public Fragment getCallFragment() {
+        return callFragment;
+    }
+
+    public void setCallFragment(Fragment callFragment) {
+        this.callFragment = callFragment;
+    }
+
+    public Boolean getInitiator() {
+        return initiator;
+    }
+
+    public void setInitiator(Boolean initiator) {
+        this.initiator = initiator;
+    }
+
+    public Integer getCallType() {
+        return callType;
+    }
+
+    public void setCallType(Integer callType) {
+        this.callType = callType;
+    }
 
     // This class holds the fragments of either the Audio or Video call.
     @Override
@@ -87,14 +111,14 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
     }
 
     // This is triggered when you start a call.
-    protected void executeCreateCallModel(@Nullable SurfaceViewWrapper fullScreenRenderer, @Nullable SurfaceViewWrapper pipRenderer, Context context) {
-        callModel = new CallModel(callType, otherUserId, initiator, fullScreenRenderer, pipRenderer, context);
+    protected void executeCreateCallModel(Context context, @Nullable CallDelegate callDelegate) {
+        callModel = new CallModel(callType, otherUserId, initiator, context, callDelegate);
     }
 
     // Here the messages from the Call Manager are processed.
     @Override
-    public void messageFromCallManager(Enum<InternalMessageType> internalMessageTypeEnum, Map<String, Object> map) {
-        if (internalMessageTypeEnum == InternalMessageType.Disconnect_With_Remote_Error) {
+    public void messageFromCallManager(InternalMessage internalMessageEnum, Map<String, Object> map) {
+        if (internalMessageEnum == InternalMessage.Disconnect_With_Remote_Error) {
             cancelTimer();
             displayCallEndedMessage(getString(R.string.call_ended_by_other_user_because_of_error));
 /*            Intent intent = new Intent(CallActivity.this, Config.getConnectActivity());
@@ -102,7 +126,7 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
             cancelTimer();
             startActivity(intent);*/
         }
-        else if (internalMessageTypeEnum == InternalMessageType.Disconnect_With_Local_Error) {
+        else if (internalMessageEnum == InternalMessage.Disconnect_With_Local_Error) {
             cancelTimer();
             displayCallEndedMessage(getString(R.string.call_ended_because_of_error));
 /*            Intent intent = new Intent(CallActivity.this, Config.getConnectActivity());
@@ -110,14 +134,14 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
             cancelTimer();
             startActivity(intent);*/
         }
-        else if (internalMessageTypeEnum == InternalMessageType.Remote_Hangup) {
+        else if (internalMessageEnum == InternalMessage.Remote_Hangup) {
             cancelTimer();
             displayCallEndedMessage(getString(R.string.call_remotely_ended));
 /*            Intent intent = new Intent(CallActivity.this, Config.getConnectActivity());
             intent.putExtra(Keys.HANGUP, Keys.REMOTE_HANGUP);
             startActivity(intent);*/
         }
-        else if (internalMessageTypeEnum == InternalMessageType.Local_Hangup) {
+        else if (internalMessageEnum == InternalMessage.Local_Hangup) {
             cancelTimer();
             displayCallEndedMessage(getString(R.string.call_locally_ended));
 /*            Intent intent = new Intent(CallActivity.this, Config.getConnectActivity());
@@ -125,18 +149,18 @@ public class CallActivity extends FragmentActivity implements ActivityMessageInt
             cancelTimer();
             startActivity(intent);*/
         }
-        else if (internalMessageTypeEnum == InternalMessageType.Request_To_Switch_To_Video_Call) {
+        else if (internalMessageEnum == InternalMessage.Request_To_Switch_To_Video_Call) {
             AudioCallFragment audioCallFragment = (AudioCallFragment) callFragment;
             audioCallFragment.onRequestVideoCallReceived();
         }
-        else if (internalMessageTypeEnum == InternalMessageType.Request_To_Video_Call_Denied) {
+        else if (internalMessageEnum == InternalMessage.Request_To_Video_Call_Denied) {
             AudioCallFragment audioCallFragment = (AudioCallFragment) callFragment;
             audioCallFragment.onRequestVideoCallDenied();
         }
-        else if (internalMessageTypeEnum == InternalMessageType.Request_To_Video_Call_Cancelled) {
+        else if (internalMessageEnum == InternalMessage.Request_To_Video_Call_Cancelled) {
             audioCallFragment.onRequestForVideoCallCancelled();
         }
-        else if (internalMessageTypeEnum == InternalMessageType.Other_User_Ready) {
+        else if (internalMessageEnum == InternalMessage.Other_User_Ready) {
             callType = 1;
             initiator = true;
             FragmentTransaction transaction = fm.beginTransaction();

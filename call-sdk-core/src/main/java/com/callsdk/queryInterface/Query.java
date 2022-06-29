@@ -1,5 +1,5 @@
 package com.callsdk.queryInterface;
 
-public interface QueryInterface {
+public interface Query {
 
 }

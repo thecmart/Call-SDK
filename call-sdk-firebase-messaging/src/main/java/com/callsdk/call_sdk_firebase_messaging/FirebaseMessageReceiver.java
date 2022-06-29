@@ -2,8 +2,8 @@ package com.callsdk.call_sdk_firebase_messaging;
 
 import android.util.Log;
 
-import com.callsdk.SIPMessagingPack.SIPMessageReceiverGatewayInterface;
-import com.callsdk.WebRTCMessagingPack.WebRTCMessageReceiverGatewayInterface;
+import com.callsdk.SIPMessagingPack.SIPMessageReceiver;
+import com.callsdk.WebRTCMessagingPack.WebRTCMessageReceiver;
 import com.callsdk.actualCore.Config;
 import com.callsdk.actualCore.Keys;
 import com.callsdk.ui.VideoCallFragment;
@@ -19,8 +19,8 @@ import sdk.guru.common.RX;
 public class FirebaseMessageReceiver {
 
     public Disposable sender;
-    private WebRTCMessageReceiverGatewayInterface webRTCMessageReceiver;
-    private SIPMessageReceiverGatewayInterface messageReceiver;
+    private WebRTCMessageReceiver webRTCMessageReceiver;
+    private SIPMessageReceiver messageReceiver;
     private static FirebaseMessageReceiver instance;
 
     // We only need one instance of the listener.
@@ -52,11 +52,11 @@ public class FirebaseMessageReceiver {
     }
 
     // Connect the interfaces to the gateways. There is the WebRTC gateway and the SIP message gateway.
-    public void connectWebRTCInterfaceEvents(WebRTCMessageReceiverGatewayInterface webRTCMessageReceiverInterface) {
+    public void connectWebRTCInterfaceEvents(WebRTCMessageReceiver webRTCMessageReceiverInterface) {
         this.webRTCMessageReceiver = webRTCMessageReceiverInterface;
     }
 
-    public void connectSIPInterfaceEvents(SIPMessageReceiverGatewayInterface messageReceiverGateway) {
+    public void connectSIPInterfaceEvents(SIPMessageReceiver messageReceiverGateway) {
         this.messageReceiver = messageReceiverGateway;
     }
 

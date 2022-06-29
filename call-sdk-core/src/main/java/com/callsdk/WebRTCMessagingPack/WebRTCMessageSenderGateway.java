@@ -4,7 +4,7 @@ import org.webrtc.SessionDescription;
 
 import java.util.Map;
 
-public interface WebRTCMessageSenderGatewayInterface {
+public interface WebRTCMessageSenderGateway {
 
     void sendOffer(SessionDescription sessionDescription);
 

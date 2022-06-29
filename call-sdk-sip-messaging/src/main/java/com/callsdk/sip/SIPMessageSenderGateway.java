@@ -1,7 +1,6 @@
 package com.callsdk.sip;
 
 import com.callsdk.call_sdk_firebase_messaging.FirebaseMessageSender;
-import com.callsdk.SIPMessagingPack.SIPMessageSenderGatewayInterface;
 import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.Keys;
 
@@ -10,7 +9,7 @@ import java.util.Map;
 
 import firestream.chat.namespace.Fire;
 
-public class SIPMessageSenderGateway implements SIPMessageSenderGatewayInterface {
+public class SIPMessageSenderGateway implements com.callsdk.SIPMessagingPack.SIPMessageSenderGateway {
 
     FirebaseMessageSender firebaseMessageSender = new FirebaseMessageSender();
 

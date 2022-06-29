@@ -1,6 +1,6 @@
 package com.callsdk.SIPMessagingPack;
 
-public interface SIPMessageSenderGatewayInterface {
+public interface SIPMessageSenderGateway {
 
     void sendMessageToStartCall(Integer callType);
 

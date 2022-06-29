@@ -12,11 +12,11 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
-import com.callsdk.actualCore.ActivityMessageInterface;
+import com.callsdk.actualCore.ActivityMessageReceiver;
 import com.callsdk.actualCore.CallDelegate;
 import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.Config;
-import com.callsdk.actualCore.InternalMessageType;
+import com.callsdk.actualCore.InternalMessage;
 import com.callsdk.actualCore.Keys;
 import com.callsdk.actualUI.SurfaceViewWrapper;
 import com.callsdk.call_sdk_ui.R;
@@ -25,7 +25,7 @@ import java.util.Map;
 
 import firestream.chat.namespace.Fire;
 
-public class RingingActivity extends AppCompatActivity implements ActivityMessageInterface, CallDelegate {
+public class RingingActivity extends AppCompatActivity implements ActivityMessageReceiver, CallDelegate {
 
    String otherUserId;
    Integer callType;
@@ -81,57 +81,48 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       }*/
 
       // Now the buttons are added.
-      acceptRequestButton.setOnClickListener(new View.OnClickListener() {
-         @Override
-         public void onClick(View view) {
-            CallManager.getInstance().acceptCall();
-            timer.cancel();
-            Boolean initiator = false;
-            Intent intent = new Intent(RingingActivity.this, CallActivity.class);
-            // Call Type 1 means it is a video call, 2 would mean an audio call. I hardcoded this as a 1 just to make the call work for now.
-            intent.putExtra(Keys.CALL_TYPE, callType);
-            intent.putExtra(Keys.INITIATOR, initiator);
-            intent.putExtra(Keys.MY_USER_ID, Fire.stream().currentUserId());
-            intent.putExtra(Keys.OTHER_USER, otherUserId);
-            Log.d(Keys.TAG, getString(R.string.start_call_receiver_triggered));
-            startActivity(intent);
-            finish();
+      acceptRequestButton.setOnClickListener(view -> {
+         CallManager.getInstance().acceptCall();
+         timer.cancel();
+         Boolean initiator1 = false;
+         Intent intent1 = new Intent(RingingActivity.this, CallActivity.class);
+         // Call Type 1 means it is a video call, 2 would mean an audio call. I hardcoded this as a 1 just to make the call work for now.
+         intent1.putExtra(Keys.CALL_TYPE, callType);
+         intent1.putExtra(Keys.INITIATOR, initiator1);
+         intent1.putExtra(Keys.MY_USER_ID, Fire.stream().currentUserId());
+         intent1.putExtra(Keys.OTHER_USER, otherUserId);
+         Log.d(Keys.TAG, getString(R.string.start_call_receiver_triggered));
+         startActivity(intent1);
+         finish();
 
 /*            CallSetupData.callSetupData.setCallType(callType);
-            CallSetupData.callSetupData.setInitiator(initiator);
-            CallSetupData.callSetupData.setMyUserUid(Fire.stream().currentUserId());
-            CallSetupData.callSetupData.setOtherUserUid(otherUserId);
-            // Should this be start call as receiver?
-            CallSetupData.callSetupData.setMessageKey(Keys.START_CALL);
-            */
-         }
+         CallSetupData.callSetupData.setInitiator(initiator);
+         CallSetupData.callSetupData.setMyUserUid(Fire.stream().currentUserId());
+         CallSetupData.callSetupData.setOtherUserUid(otherUserId);
+         // Should this be start call as receiver?
+         CallSetupData.callSetupData.setMessageKey(Keys.START_CALL);
+         */
       });
 
-      declineRequestButton.setOnClickListener(new View.OnClickListener() {
-         @Override
-         public void onClick(View view) {
-            CallManager.getInstance().declineCall();
-            timer.cancel();
-            displayCallEndedMessage(getString(R.string.call_locally_declined));
+      declineRequestButton.setOnClickListener(view -> {
+         CallManager.getInstance().declineCall();
+         timer.cancel();
+         displayCallEndedMessage(getString(R.string.call_locally_declined));
 /*            Intent intent = new Intent(RingingActivity.this, Config.getConnectActivity());
-            intent.putExtra(Keys.HANGUP, Keys.CALL_DECLINED_LOCALLY);
-            startActivity(intent);*/
-            // Todo: Need to add message of call fail!
-         }
+         intent.putExtra(Keys.HANGUP, Keys.CALL_DECLINED_LOCALLY);
+         startActivity(intent);*/
+         // Todo: Need to add message of call fail!
       });
 
       // This button is visible if you are the one who has made the call. You can request for a call.
-      cancelDialingButton.setOnClickListener(new View.OnClickListener() {
-         @Override
-         public void onClick(View view) {
-            CallManager.getInstance().cancelCall();
-            timer.cancel();
-            displayCallEndedMessage(getString(R.string.call_cancelled_by_you));
+      cancelDialingButton.setOnClickListener(view -> {
+         CallManager.getInstance().cancelCall();
+         timer.cancel();
+         displayCallEndedMessage(getString(R.string.call_cancelled_by_you));
 /*            Intent intent = new Intent(RingingActivity.this, Config.getConnectActivity());
-            intent.putExtra(Keys.HANGUP, Keys.CALL_CANCELLED_LOCALLY);
-            startActivity(intent);*/
-            // Todo: Need to add message of call fail!
-         }
+         intent.putExtra(Keys.HANGUP, Keys.CALL_CANCELLED_LOCALLY);
+         startActivity(intent);*/
+         // Todo: Need to add message of call fail!
       });
 
       // We start the timer for the ringing here.
@@ -157,12 +148,12 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
 
    // Here the messages from the CallManager are processed.
    @Override
-   public void messageFromCallManager(Enum<InternalMessageType> internalMessageTypeEnum, Map<String, Object> map) {
-      if (internalMessageTypeEnum == InternalMessageType.Call_Accepted) {
+   public void messageFromCallManager(InternalMessage internalMessageEnum, Map<String, Object> map) {
+      if (internalMessageEnum == InternalMessage.Call_Accepted) {
          timer.cancel();
          onCallRemotelyAccepted();
       }
-      else if (internalMessageTypeEnum == InternalMessageType.Call_Declined) {
+      else if (internalMessageEnum == InternalMessage.Call_Declined) {
          timer.cancel();
          displayCallEndedMessage(getString(R.string.call_remotely_declined));
 /*         Intent intent = new Intent(RingingActivity.this, Config.getConnectActivity());
@@ -172,7 +163,7 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          // Todo: Need to add message of call fail!
          finish();
       }
-      else if (internalMessageTypeEnum == InternalMessageType.Call_Cancelled) {
+      else if (internalMessageEnum == InternalMessage.Call_Cancelled) {
          timer.cancel();
          displayCallEndedMessage(getString(R.string.call_cancelled_by_other_user));
 /*         Intent intent = new Intent(RingingActivity.this, Config.getConnectActivity());
@@ -183,7 +174,7 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          // Todo: Need to add message of call fail!
          finish();
       }
-      else if (internalMessageTypeEnum == InternalMessageType.Other_User_Ready) {
+      else if (internalMessageEnum == InternalMessage.Other_User_Ready) {
          Log.d(Keys.TAG, getString(R.string.other_user_ready));
          timer.cancel();
          initiator = true;
@@ -222,12 +213,12 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
 
    // Try to remove these and see if it still works.
    @Override
-    public SurfaceViewWrapper getLocalVideoView() {
+    public SurfaceViewWrapper getSmallVideoView() {
         return null;
     }
 
     @Override
-    public SurfaceViewWrapper getRemoteVideoView() {
+    public SurfaceViewWrapper getLargeVideoView() {
         return null;
     }
 

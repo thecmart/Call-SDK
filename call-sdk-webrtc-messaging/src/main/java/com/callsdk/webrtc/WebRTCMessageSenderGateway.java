@@ -1,6 +1,5 @@
 package com.callsdk.webrtc;
 
-import com.callsdk.WebRTCMessagingPack.WebRTCMessageSenderGatewayInterface;
 import com.callsdk.actualCore.CallManager;
 import com.callsdk.call_sdk_firebase_messaging.FirebaseMessageSender;
 import com.callsdk.actualCore.Keys;
@@ -10,7 +9,7 @@ import org.webrtc.SessionDescription;
 import java.util.HashMap;
 import java.util.Map;
 
-public class WebRTCMessageSenderGateway implements WebRTCMessageSenderGatewayInterface {
+public class WebRTCMessageSenderGateway implements com.callsdk.WebRTCMessagingPack.WebRTCMessageSenderGateway {
 
     FirebaseMessageSender firebaseMessageSender = new FirebaseMessageSender();
 

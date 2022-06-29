@@ -4,7 +4,7 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
-import com.callsdk.FirebaseMessagingSenderPack.FirebaseMessageSenderInterface;
+import com.callsdk.FirebaseMessagingSenderPack.FirebaseMessageSender;
 import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.Config;
 import com.callsdk.actualCore.Keys;
@@ -33,8 +33,8 @@ public class MyFirebaseIdService extends FirebaseMessagingService {
 
                 // NEED TO REWRITE THIS AT SOME POINT!!!
                 if (FirebaseAuth.getInstance().getCurrentUser() != null) {
-                    FirebaseMessageSenderInterface firebaseMessageSenderInterface = CallManager.getInstance().getFirebaseMessageSenderInterface();
-                    firebaseMessageSenderInterface.setTokenOnFirebase(token);
+                    FirebaseMessageSender firebaseMessageSender = CallManager.getInstance().getFirebaseMessageSenderInterface();
+                    firebaseMessageSender.setTokenOnFirebase(token);
 
                     // Log and toast
                     String msg = Config.getContext().getString(R.string.token_colon)+ token;

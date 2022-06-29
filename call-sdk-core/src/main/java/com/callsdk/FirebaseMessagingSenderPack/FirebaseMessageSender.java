@@ -2,7 +2,7 @@ package com.callsdk.FirebaseMessagingSenderPack;
 
 import java.util.Map;
 
-public interface FirebaseMessageSenderInterface {
+public interface FirebaseMessageSender {
 
     void sendMessageToFirebase(String otherUserId, Map<String, Object> data);
 

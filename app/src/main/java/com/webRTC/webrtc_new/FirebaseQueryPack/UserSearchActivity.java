@@ -1,7 +1,6 @@
 package com.webRTC.webrtc_new.FirebaseQueryPack;
 
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 
@@ -12,19 +11,18 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.callsdk.actualCore.CallUser;
 import com.callsdk.actualCore.Keys;
-import com.callsdk.queryInterface.QueryInterface;
+import com.callsdk.queryInterface.Query;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.Query;
 import com.google.firebase.database.ValueEventListener;
 import com.webRTC.webrtc_new.R;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class UserSearchActivity extends AppCompatActivity implements QueryInterface {
+public class UserSearchActivity extends AppCompatActivity implements Query {
 
     EditText editText;
     Button button;
@@ -51,14 +49,11 @@ public class UserSearchActivity extends AppCompatActivity implements QueryInterf
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(userListAdapter);
 
-        button.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                String searchString = editText.getText().toString().trim();
-                DatabaseReference databaseReference = FirebaseDatabase.getInstance().getReference(Keys.FIRESTREAM_PROD_USERS);
-                Query query = databaseReference.orderByChild(Keys.EMAIL).equalTo(searchString);
-                query.addListenerForSingleValueEvent(valueEventListener);
-            }
+        button.setOnClickListener(view -> {
+            String searchString = editText.getText().toString().trim();
+            DatabaseReference databaseReference = FirebaseDatabase.getInstance().getReference(Keys.FIRESTREAM_PROD_USERS);
+            com.google.firebase.database.Query query = databaseReference.orderByChild(Keys.EMAIL).equalTo(searchString);
+            query.addListenerForSingleValueEvent(valueEventListener);
         });
     }
 

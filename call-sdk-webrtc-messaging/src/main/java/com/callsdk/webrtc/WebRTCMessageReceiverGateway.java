@@ -1,16 +1,15 @@
 package com.callsdk.webrtc;
 
 import com.callsdk.call_sdk_firebase_messaging.FirebaseMessageReceiver;
-import com.callsdk.WebRTCMessagingPack.WebRTCMessageReceiverGatewayListener;
-import com.callsdk.WebRTCMessagingPack.WebRTCMessageReceiverGatewayInterface;
+import com.callsdk.WebRTCMessagingPack.WebRTCMessageReceiver;
 import com.callsdk.actualCore.Keys;
 
 import java.util.HashMap;
 
-public class WebRTCMessageReceiverGateway implements WebRTCMessageReceiverGatewayInterface {
+public class WebRTCMessageReceiverGateway implements WebRTCMessageReceiver {
 
     private FirebaseMessageReceiver firebaseMessageReceiver;
-    com.callsdk.WebRTCMessagingPack.WebRTCMessageReceiverGatewayListener webRTCMessageReceiverGatewayListener;
+    com.callsdk.WebRTCMessagingPack.WebRTCMessageReceiverGateway webRTCMessageReceiverGateway;
 
     // Here the messages that have to do with the internal WebRTC code
     public WebRTCMessageReceiverGateway () {
@@ -21,8 +20,8 @@ public class WebRTCMessageReceiverGateway implements WebRTCMessageReceiverGatewa
     }
 
     @Override
-    public void setMessageReceiverGatewayListener(WebRTCMessageReceiverGatewayListener webRTCMessageReceiverGatewayListener) {
-        this.webRTCMessageReceiverGatewayListener = webRTCMessageReceiverGatewayListener;
+    public void setMessageReceiverGatewayListener(com.callsdk.WebRTCMessagingPack.WebRTCMessageReceiverGateway webRTCMessageReceiverGateway) {
+        this.webRTCMessageReceiverGateway = webRTCMessageReceiverGateway;
     }
 
     // Here the messages are passed on to the CallManager via the webRTCMessageReceiverGatewayInterface.
@@ -30,18 +29,18 @@ public class WebRTCMessageReceiverGateway implements WebRTCMessageReceiverGatewa
     @Override
     public void iceCandidateReceived(HashMap<String, Object> ice) {
         HashMap<String, Object> currentIceCandidate = (HashMap<String, Object>) ice.get("ice");
-        webRTCMessageReceiverGatewayListener.onIceCandidateReceived(currentIceCandidate);
+        webRTCMessageReceiverGateway.onIceCandidateReceived(currentIceCandidate);
     }
 
     @Override
     public void offerSDPReceived(HashMap<String, Object> offerSDP) {
         String sdp = (String) (offerSDP.get(Keys.DESC));
-        webRTCMessageReceiverGatewayListener.onOfferSDPReceived(sdp);
+        webRTCMessageReceiverGateway.onOfferSDPReceived(sdp);
     }
 
     @Override
     public void answerSDPReceived(HashMap<String, Object> answerSDP) {
         String sdp = (String) (answerSDP.get(Keys.DESC));
-        webRTCMessageReceiverGatewayListener.onAnswerSDPReceived(sdp);
+        webRTCMessageReceiverGateway.onAnswerSDPReceived(sdp);
     }
 }

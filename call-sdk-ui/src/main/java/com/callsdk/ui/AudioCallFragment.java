@@ -65,51 +65,39 @@ public class AudioCallFragment extends Fragment {
         incomingRequestVideoCallView.setVisibility(View.GONE);
 
         // Add buttons
-        audioButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (!audioEnabled) {
-                    audioEnabled = true;
-                    audioButton.setBackgroundResource(R.drawable.baseline_mic_black_36dp);
-                } else {
-                    audioEnabled = false;
-                    audioButton.setBackgroundResource(R.drawable.baseline_mic_off_black_36dp);
-                }
-                CallManager.getInstance().toggleAudioMute(audioEnabled);
+        audioButton.setOnClickListener(v -> {
+            if (!audioEnabled) {
+                audioEnabled = true;
+                audioButton.setBackgroundResource(R.drawable.baseline_mic_black_36dp);
+            } else {
+                audioEnabled = false;
+                audioButton.setBackgroundResource(R.drawable.baseline_mic_off_black_36dp);
+            }
+            CallManager.getInstance().toggleAudioMute(audioEnabled);
+        });
+
+        videoButton.setOnClickListener(v -> {
+            if (outgoingRequestVideoCallView.getVisibility() == View.GONE) {
+                outgoingRequestVideoCallView.setVisibility(View.VISIBLE);
+                CallManager.getInstance().sendRequestToSwitchToVideoCall();
             }
         });
 
-        videoButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (outgoingRequestVideoCallView.getVisibility() == View.GONE) {
-                    outgoingRequestVideoCallView.setVisibility(View.VISIBLE);
-                    CallManager.getInstance().sendRequestToSwitchToVideoCall();
-                }
+        cancelRequestButton.setOnClickListener(v -> {
+            if (outgoingRequestVideoCallView.getVisibility() == View.VISIBLE) {
+                outgoingRequestVideoCallView.setVisibility(View.GONE);
+                CallManager.getInstance().cancelRequestForVideoCall();
             }
         });
 
-        cancelRequestButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (outgoingRequestVideoCallView.getVisibility() == View.VISIBLE) {
-                    outgoingRequestVideoCallView.setVisibility(View.GONE);
-                    CallManager.getInstance().cancelRequestForVideoCall();
-                }
-            }
-        });
-
-        endCallButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                timer.cancel();
-                CallManager.getInstance().localHangupTriggered();
-            }
+        endCallButton.setOnClickListener(v -> {
+            timer.cancel();
+            CallManager.getInstance().localHangupTriggered();
         });
 
         // Once all the buttons are set, the method will start the call.
         Context context = this.getContext();
-        ((CallActivity) getActivity()).executeCreateCallModel(null, null, context);
+        ((CallActivity) getActivity()).executeCreateCallModel(context, null);
 
         // Here the other user's username are avatar are displayed on the screen.
 /*        if (otherUserId != null) {
@@ -130,6 +118,7 @@ public class AudioCallFragment extends Fragment {
 
     protected void setUserImage(@Nullable String otherUserImageUri) {
         if (otherUserImageUri != null) {
+            // TODO: Must implement way for system to retrieve information.
             Glide.with(((CallActivity) getActivity()))
                     .load(otherUserImageUri)
                     .into(otherUserAvatarView);
@@ -168,31 +157,25 @@ public class AudioCallFragment extends Fragment {
             incomingRequestVideoCallView.setVisibility(View.VISIBLE);
 
             // Do we need to set these listeners each time or only once?
-            declineRequestButton.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    if (incomingRequestVideoCallView.getVisibility() == View.VISIBLE) {
-                        incomingRequestVideoCallView.setVisibility(View.GONE);
-                        CallManager.getInstance().videoCallRequestDeclined();
-                    }
+            declineRequestButton.setOnClickListener(v -> {
+                if (incomingRequestVideoCallView.getVisibility() == View.VISIBLE) {
+                    incomingRequestVideoCallView.setVisibility(View.GONE);
+                    CallManager.getInstance().videoCallRequestDeclined();
                 }
             });
 
-            acceptRequestButton.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    timer.cancel();
-                    CallManager.getInstance().acceptCall();
-                    ((CallActivity) getActivity()).initiator = false;
-                    ((CallActivity) getActivity()).callType = 1;
-                    FragmentManager fm = getActivity().getSupportFragmentManager();
-                    FragmentTransaction transaction = fm.beginTransaction();
-                    VideoCallFragment videoCallFragment = new VideoCallFragment();
-                    transaction.replace(R.id.call_variant_fragment, videoCallFragment);
-                    ((CallActivity) getActivity()).callFragment = videoCallFragment;
-                    videoCallFragment.setOtherUserId(otherUserId);
-                    transaction.commit();
-                }
+            acceptRequestButton.setOnClickListener(v -> {
+                timer.cancel();
+                CallManager.getInstance().acceptCall();
+                ((CallActivity) getActivity()).setInitiator(false);
+                ((CallActivity) getActivity()).setCallType(1);
+                FragmentManager fm = getActivity().getSupportFragmentManager();
+                FragmentTransaction transaction = fm.beginTransaction();
+                VideoCallFragment videoCallFragment = new VideoCallFragment();
+                transaction.replace(R.id.call_variant_fragment, videoCallFragment);
+                ((CallActivity) getActivity()).setCallFragment(videoCallFragment);
+                videoCallFragment.setOtherUserId(otherUserId);
+                transaction.commit();
             });
         }
     }

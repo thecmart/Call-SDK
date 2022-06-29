@@ -8,6 +8,6 @@ public interface CallDelegate {
     // One must move the views of the local user and the other caller to the Call Manager
     // so that they can be integrated into the WebRTC code and connected to the call.
 
-    SurfaceViewWrapper getLocalVideoView();
-    SurfaceViewWrapper getRemoteVideoView();
+    SurfaceViewWrapper getSmallVideoView();
+    SurfaceViewWrapper getLargeVideoView();
 }

@@ -1,6 +1,6 @@
 package com.callsdk.actualCore;
 
-public enum InternalMessageType {
+public enum InternalMessage {
 
     // These are all of the internal message types.
     Call_Accepted,

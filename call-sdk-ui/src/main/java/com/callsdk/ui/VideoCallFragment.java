@@ -56,11 +56,11 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
     CountUpTimer timer;
 
     // These methods are from the interface.
-    public SurfaceViewWrapper getLocalVideoView() {
+    public SurfaceViewWrapper getSmallVideoView() {
         return smallSurfaceViewWrapper;
     }
 
-    public SurfaceViewWrapper getRemoteVideoView() {
+    public SurfaceViewWrapper getLargeVideoView() {
         return largeSurfaceViewWrapper;
     }
 
@@ -84,33 +84,20 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         usernameTextView = view.findViewById(R.id.usernameTextView);
 
         // Designate all the buttons.
-        audioButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (!audioEnabled) {
-                    audioEnabled = true;
-                    audioButton.setBackgroundResource(R.drawable.baseline_mic_black_36dp);
-                } else {
-                    audioEnabled = false;
-                    audioButton.setBackgroundResource(R.drawable.baseline_mic_off_black_36dp);
-                }
-                CallManager.getInstance().toggleAudioMute(audioEnabled);
+        audioButton.setOnClickListener(v -> {
+            if (!audioEnabled) {
+                audioEnabled = true;
+                audioButton.setBackgroundResource(R.drawable.baseline_mic_black_36dp);
+            } else {
+                audioEnabled = false;
+                audioButton.setBackgroundResource(R.drawable.baseline_mic_off_black_36dp);
             }
+            CallManager.getInstance().toggleAudioMute(audioEnabled);
         });
 
-        videoButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                CallManager.getInstance().switchCamera();
-            }
-        });
+        videoButton.setOnClickListener(v -> CallManager.getInstance().switchCamera());
 
-        endCallButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                CallManager.getInstance().localHangupTriggered();
-            }
-        });
+        endCallButton.setOnClickListener(v -> CallManager.getInstance().localHangupTriggered());
 
         // The pipRenderer and fullscreenRenderer are the small and large windows for the local and
         // remote video views, respectively.
@@ -129,11 +116,12 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         pipRenderer.setOnTouchListener(this);
         Context context = this.getContext();
         // Now the command is sent to the CallModel to start the call.
-        ((CallActivity) getActivity()).executeCreateCallModel(largeSurfaceViewWrapper, smallSurfaceViewWrapper, context);
+        ((CallActivity) getActivity()).executeCreateCallModel(context, this);
 
         // The name of the other user is displayed on the screen here.
 
-        usernameTextView.setText(CallManager.getInstance().getOtherCallUser().username);
+        usernameTextView.setText(CallManager.getInstance().getOtherCallUser().getUsername());
+        // usernameTextView.setText(CallManager.getInstance().getOtherCallUser().username);
 /*        if (otherUserId != null) {
             FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface = Config.getFirebaseUserDataRetrievalInterface();
             String otherUserName = firebaseUserDataRetrievalInterface.getUserName(otherUserId);

@@ -22,13 +22,13 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
-import com.callsdk.FirebaseMessagingSenderPack.FirebaseMessageSenderInterface;
-import com.callsdk.NotificationPack.CallNotificationHandlerInterface;
-import com.callsdk.actualCore.ActivityMessageInterface;
+import com.callsdk.FirebaseMessagingSenderPack.FirebaseMessageSender;
+import com.callsdk.NotificationPack.CallNotificationHandler;
+import com.callsdk.actualCore.ActivityMessageReceiver;
 import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.CallUser;
 import com.callsdk.actualCore.Config;
-import com.callsdk.actualCore.InternalMessageType;
+import com.callsdk.actualCore.InternalMessage;
 import com.callsdk.actualCore.Keys;
 import com.callsdk.call_sdk_ui.R;
 import com.callsdk.ui.RingingActivity;
@@ -56,7 +56,7 @@ import java.util.List;
 import java.util.Map;
 
 
-public class ConnectActivity extends AppCompatActivity implements ActivityMessageInterface {
+public class ConnectActivity extends AppCompatActivity implements ActivityMessageReceiver {
 
     private static final String TAG = "ConnectActivity";
     private Boolean initiator;
@@ -74,8 +74,8 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     private boolean usernameExists;
     private Button loginButton;
     private Button logoutButton;
-    private FirebaseMessageSenderInterface firebaseMessageSenderInterface;
-    private CallNotificationHandlerInterface callNotificationHandlerInterface;
+    private FirebaseMessageSender firebaseMessageSender;
+    private CallNotificationHandler callNotificationHandler;
     String usernameDialogBoxText;
 
     // This is the integer to check for permissions.
@@ -153,42 +153,32 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         loginButton.setVisibility(View.VISIBLE);
         logoutButton.setVisibility(View.GONE);
 
-        this.firebaseMessageSenderInterface = CallManager.getInstance().getFirebaseMessageSenderInterface();
+        this.firebaseMessageSender = CallManager.getInstance().getFirebaseMessageSenderInterface();
 
         String classNameAndPath = ConnectActivity.this.getClass().getName();
         Config.setConnectActivity(classNameAndPath);
 
         // https://fcm.googleapis.com/
         // https://fcm.googleapis.com/fcm/send/
-        sendPushNotification.setOnClickListener(new View.OnClickListener() {
+        sendPushNotification.setOnClickListener(view -> FirebaseDatabase.getInstance().getReference().child(Keys.TOKENS).child(userId.getText().toString().trim()).child(Keys.TOKEN).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                String usertoken = dataSnapshot.getValue(String.class);
+                // HERE WE SEND A NOTIFICATION TO THE OTHER PHONE TO START THE CALL
+                // TODO: Change the way the Call Type coding works.
+                callNotificationHandler.sendNotifications(usertoken, otherUserNameEditText.toString(), userId.getText().toString(), "1");
+            }
 
             @Override
-            public void onClick(View view) {
-                FirebaseDatabase.getInstance().getReference().child(Keys.TOKENS).child(userId.getText().toString().trim()).child(Keys.TOKEN).addListenerForSingleValueEvent(new ValueEventListener() {
-                    @Override
-                    public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                        String usertoken = dataSnapshot.getValue(String.class);
-                        // HERE WE SEND A NOTIFICATION TO THE OTHER PHONE TO START THE CALL
-                        // TODO: Change the way the Call Type coding works.
-                        callNotificationHandlerInterface.sendNotifications(usertoken, otherUserNameEditText.toString(), userId.getText().toString(), "1");
-                    }
+            public void onCancelled(@NonNull DatabaseError databaseError) {
 
-                    @Override
-                    public void onCancelled(@NonNull DatabaseError databaseError) {
-
-                    }
-                });
             }
-        });
+        }));
 
-        search.setOnClickListener(new View.OnClickListener() {
+        search.setOnClickListener(view -> {
 
-            @Override
-            public void onClick(View view) {
-
-                Intent i = new Intent(ConnectActivity.this, UserSearchActivity.class);
-                startActivity(i);
-            }
+            Intent i = new Intent(ConnectActivity.this, UserSearchActivity.class);
+            startActivity(i);
         });
 
         mAuth = FirebaseAuth.getInstance();
@@ -255,23 +245,13 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         startAudioCallButton.setOnClickListener(connectListenerAudioCall);
         startVideoCallButton.setOnClickListener(connectListenerVideoCall);
 
-        loginButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                createSignInIntent();
-            }
-        });
+        loginButton.setOnClickListener(v -> createSignInIntent());
 
-        logoutButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                signOut();
-            }
-        });
+        logoutButton.setOnClickListener(v -> signOut());
 
         checkPermissions();
 
-        this.callNotificationHandlerInterface = CallManager.getInstance().getCallNotificationHandlerInterface();
+        this.callNotificationHandler = CallManager.getInstance().getCallNotificationHandlerInterface();
     }
 
     private void updateToken () {
@@ -285,7 +265,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
                 // Get new FCM registration token.
                 String token = task.getResult();
-                firebaseMessageSenderInterface.setTokenOnFirebase(token);
+                firebaseMessageSender.setTokenOnFirebase(token);
 
                 // Log and toast
                 String msg = getString(R.string.token_colon) + token;
@@ -542,7 +522,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     private void writeEmailToFirebase(FirebaseUser user) {
         if (user != null) {
             if(user.getEmail() != null) {
-                firebaseMessageSenderInterface.setEmailInFirebase(user.getEmail());
+                firebaseMessageSender.setEmailInFirebase(user.getEmail());
             } else {
                 Toast.makeText(this, getString(R.string.email_is_null), Toast.LENGTH_LONG).show();
             }
@@ -554,7 +534,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     private void writeUidToFirebase(FirebaseUser user) {
         if (user != null) {
             if(user.getUid() != null) {
-                firebaseMessageSenderInterface.setUidInFirebase(user.getUid());
+                firebaseMessageSender.setUidInFirebase(user.getUid());
             } else {
                 Toast.makeText(this, getString(R.string.email_is_null), Toast.LENGTH_LONG).show();
             }
@@ -566,7 +546,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     private void writeUsernameToFirebase(FirebaseUser user, String userName) {
         if (user != null) {
             if(user.getUid() != null) {
-                firebaseMessageSenderInterface.setUsernameInFirebase(userName);
+                firebaseMessageSender.setUsernameInFirebase(userName);
             } else {
                 Toast.makeText(this, getString(R.string.email_is_null), Toast.LENGTH_LONG).show();
             }
@@ -656,8 +636,8 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     // Here the messages from the CallManager are processed. The only message type relevant here is the message to start a call.
     // This is the case whether this user or the other user initiates the call.
     @Override
-    public void messageFromCallManager(Enum<InternalMessageType> internalMessageTypeEnum, Map<String, Object> map) {
-        if (internalMessageTypeEnum == InternalMessageType.Start_Call) {
+    public void messageFromCallManager(InternalMessage internalMessageEnum, Map<String, Object> map) {
+        if (internalMessageEnum == InternalMessage.Start_Call) {
             String otherUser = (String) map.get(Keys.OTHER_USER);
             Integer callType = (Integer) map.get(Keys.CALL_TYPE);
             Intent intent = new Intent(ConnectActivity.this, RingingActivity.class);
@@ -668,7 +648,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             intent.putExtra(Keys.OTHER_USER, otherUser);
             Log.d(TAG, getString(R.string.offer_received) );
             startActivity(intent);
-        } else if (internalMessageTypeEnum == InternalMessageType.Display_Toast) {
+        } else if (internalMessageEnum == InternalMessage.Display_Toast) {
             String message = (String) map.get("message");
             Toast.makeText(this, message, Toast.LENGTH_LONG).show();
         }
