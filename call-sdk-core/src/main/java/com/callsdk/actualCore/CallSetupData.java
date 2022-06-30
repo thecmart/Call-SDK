@@ -13,8 +13,6 @@ public class CallSetupData {
         return callSetupData;
     }
 
-
-
     public String getOtherUserUid() {
         return otherUserUid;
     }

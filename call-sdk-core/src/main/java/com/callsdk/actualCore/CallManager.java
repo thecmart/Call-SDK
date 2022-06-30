@@ -26,7 +26,7 @@ import java.util.Map;
 
 public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageReceiverGateway {
 
-    public CallDelegate callDelegate;
+    protected CallDelegate callDelegate;
     private static final CallManager instance = new CallManager();
     private static String otherUserId;
     private static CallUser otherCallUser;
@@ -42,7 +42,7 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     private ActivityMessageReceiver activityMessenger;
     protected FirebaseMessageSender firebaseMessageSender;
     protected CallNotificationHandler callNotificationHandler;
-    public static CallSetupData callSetupData = new CallSetupData();
+    protected static CallSetupData callSetupData = new CallSetupData();
 
     protected Query query;
 

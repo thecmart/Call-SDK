@@ -24,12 +24,12 @@ import java.util.List;
 
 public class UserSearchActivity extends AppCompatActivity implements Query {
 
-    EditText editText;
-    Button button;
+    protected EditText editText;
+    protected Button button;
 
-    public RecyclerView recyclerView;
-    public UserListAdapter userListAdapter;
-    public List<CallUser> callUsers;
+    protected RecyclerView recyclerView;
+    protected UserListAdapter userListAdapter;
+    protected List<CallUser> callUsers;
 
     public UserSearchActivity () {
 

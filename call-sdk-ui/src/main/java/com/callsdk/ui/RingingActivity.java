@@ -27,12 +27,12 @@ import firestream.chat.namespace.Fire;
 
 public class RingingActivity extends AppCompatActivity implements ActivityMessageReceiver, CallDelegate {
 
-   String otherUserId;
-   Integer callType;
-   Boolean initiator;
-   TextView timeTextView;
-   long timeoutTime;
-   CountUpTimer timer;
+   protected String otherUserId;
+   protected Integer callType;
+   protected Boolean initiator;
+   protected TextView timeTextView;
+   protected long timeoutTime;
+   protected CountUpTimer timer;
 
    @Override
    protected void onCreate(Bundle savedInstanceState) {
@@ -56,13 +56,13 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       timeoutTime = Config.getInstance().getRingTimeoutTime();
 
       // Here we take all of the data from the intent and from the Call Manager
-      this.otherUserId = CallManager.getInstance().getOtherCallUser().uid;
+      this.otherUserId = CallManager.getInstance().getOtherCallUser().getUid();
       Intent intent = getIntent();
       Integer callType = Integer.valueOf(intent.getIntExtra(Keys.CALL_TYPE, 1));
       this.callType = callType;
       Boolean initiator = intent.getBooleanExtra(Keys.INITIATOR, true);
       this.initiator = initiator;
-      usernameTextView.setText(CallManager.getInstance().getOtherCallUser().username);
+      usernameTextView.setText(CallManager.getInstance().getOtherCallUser().getUsername());
 
       // There are different views based on if you are the one making the call or the one receiving it.
       if (initiator) {
@@ -190,11 +190,11 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
 
    // If there is some time delay between a call being accepted and the activity being switched to the
    // CallActivity, this method can be used to change the text to "Connecting....." if need be.
-   public void onCallRemotelyAccepted() {
+   protected void onCallRemotelyAccepted() {
       // Write connecting... here.
    }
 
-   private void displayCallEndedMessage(String message) {
+   protected void displayCallEndedMessage(String message) {
 
       new AlertDialog.Builder(this)
               .setTitle(getText(R.string.call_ended))

@@ -58,25 +58,25 @@ import java.util.Map;
 
 public class ConnectActivity extends AppCompatActivity implements ActivityMessageReceiver {
 
-    private static final String TAG = "ConnectActivity";
-    private Boolean initiator;
-    private FirebaseAuth mAuth;
-    private TextView otherUserNameEditText;
-    private TextView textViewModel;
-    private TextView myUserId;
-    private TextView myUserName;
-    private String myUserIdString;
-    private EditText callUserEditText;
-    private Integer callType = 1;
-    private EditText title;
-    private EditText message;
-    private EditText userId;
-    private boolean usernameExists;
-    private Button loginButton;
-    private Button logoutButton;
-    private FirebaseMessageSender firebaseMessageSender;
-    private CallNotificationHandler callNotificationHandler;
-    String usernameDialogBoxText;
+    protected static final String TAG = "ConnectActivity";
+    protected Boolean initiator;
+    protected FirebaseAuth mAuth;
+    protected TextView otherUserNameEditText;
+    protected TextView textViewModel;
+    protected TextView myUserId;
+    protected TextView myUserName;
+    protected String myUserIdString;
+    protected EditText callUserEditText;
+    protected Integer callType = 1;
+    protected EditText title;
+    protected EditText message;
+    protected EditText userId;
+    protected boolean usernameExists;
+    protected Button loginButton;
+    protected Button logoutButton;
+    protected FirebaseMessageSender firebaseMessageSender;
+    protected CallNotificationHandler callNotificationHandler;
+    protected String usernameDialogBoxText;
 
     // This is the integer to check for permissions.
     private int CAMERA_PERMISSION_CODE = 0;
@@ -94,7 +94,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     // [END auth_fui_create_launcher]
 
     // At the moment only the email sign in process is active, but the others can be activated if need be.
-    public void createSignInIntent() {
+    protected void createSignInIntent() {
         // [START auth_fui_create_intent]
         // Choose authentication providers
         List<AuthUI.IdpConfig> providers = Arrays.asList(
@@ -114,7 +114,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     }
 
     // [START auth_fui_result]
-    private void onSignInResult(FirebaseAuthUIAuthenticationResult result) {
+    protected void onSignInResult(FirebaseAuthUIAuthenticationResult result) {
         IdpResponse response = result.getIdpResponse();
         if (result.getResultCode() == RESULT_OK) {
             // Successfully signed in
@@ -186,8 +186,8 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         String otherUserSelected = getIntent().getStringExtra(Keys.USER_SELECTED);
         if (otherUserSelected != null) {
 
-            String userToBeCalled = CallManager.getInstance().getOtherCallUser().uid;
-            String nameToBeCalled = CallManager.getInstance().getOtherCallUser().username;
+            String userToBeCalled = CallManager.getInstance().getOtherCallUser().getUid();
+            String nameToBeCalled = CallManager.getInstance().getOtherCallUser().getUsername();
             callUserEditText.setText(userToBeCalled);
             otherUserNameEditText.setText(nameToBeCalled);
             CallManager.setOtherUserId(userToBeCalled);
@@ -274,7 +274,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         });
     }
 
-    public void getUserNameForUID (String userUid) {
+    protected void getUserNameForUID (String userUid) {
         FirebaseDatabase.getInstance().getReference().child(Keys.FIRESTREAM_PROD_USERS).child(userUid).child(Keys.USERNAME).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
@@ -289,7 +289,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         });
     }
 
-    public void setOtherUserName(@Nullable String userName) {
+    protected void setOtherUserName(@Nullable String userName) {
         otherUserNameEditText.setText(userName);
     }
 
@@ -351,7 +351,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         }
     };
 
-    public void signOut() {
+    protected void signOut() {
         // [START auth_fui_signout]
         AuthUI.getInstance()
                 .signOut(this)
@@ -367,13 +367,13 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     }
 
     @Override
-    public void onStart() {
+    protected void onStart() {
         super.onStart();
         // signInAnonymously();
         setAllFirebaseAndUIData();
     }
 
-    public void setAllFirebaseAndUIData() {
+    protected void setAllFirebaseAndUIData() {
         FirebaseUser currentUser = mAuth.getCurrentUser();
         if (currentUser != null) {
             updateToken();
@@ -384,7 +384,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         }
     }
 
-    public void getThisUserCallUserObject() {
+    protected void getThisUserCallUserObject() {
         String thisUserUid = mAuth.getUid();
         FirebaseDatabase.getInstance().getReference().child(Keys.FIRESTREAM_PROD_USERS).child(thisUserUid).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
@@ -401,7 +401,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     }
     
     // This is triggered when the user has logged in.
-    private void updateUI(@Nullable FirebaseUser user, @Nullable String username) {
+    protected void updateUI(@Nullable FirebaseUser user, @Nullable String username) {
         if (user != null) {
             myUserIdString = user.getUid();
             myUserId.setText(myUserIdString);
@@ -451,10 +451,10 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                     return;
                 }
                 CallUser callUser = callUsers.get(0);
-                if (callUser.username == null) {
+                if (callUser.getUsername() == null) {
                     makeUserGetAUsername();
                 } else {
-                    updateUI(FirebaseAuth.getInstance().getCurrentUser(), callUser.username);
+                    updateUI(FirebaseAuth.getInstance().getCurrentUser(), callUser.getUsername());
                 }
             }
         }

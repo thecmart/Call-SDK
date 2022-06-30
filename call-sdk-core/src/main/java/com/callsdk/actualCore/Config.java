@@ -6,19 +6,13 @@ import com.callsdk.call_sdk_core.R;
 
 public class Config {
 
-    public static Config instance;
-    public static long RING_TIMEOUT_TIME;
-    public static long CALL_TIMEOUT_TIME;
-    public static Context getContext() {
-        return context;
-    }
-    public static void setContext(Context context) {
-        Config.context = context;
-    }
-    public static Context context;
-    public static int defaultProfilePlaceholder = R.drawable.icn_100_profile;
-    public static String stunServer;
-    public static String connectActivity;
+    protected static Config instance;
+    protected static long RING_TIMEOUT_TIME;
+    protected static long CALL_TIMEOUT_TIME;
+    protected static Context context;
+    protected static int defaultProfilePlaceholder = R.drawable.icn_100_profile;
+    protected static String stunServer;
+    protected static String connectActivity;
 
     public static String getConnectActivity() {
         return connectActivity;
@@ -34,6 +28,14 @@ public class Config {
             instance = new Config();
         }
         return instance;
+    }
+
+    public static Context getContext() {
+        return context;
+    }
+
+    public static void setContext(Context context) {
+        Config.context = context;
     }
 
     public static String getStunServer() {

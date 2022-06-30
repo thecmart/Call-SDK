@@ -23,18 +23,18 @@ import com.callsdk.call_sdk_ui.R;
 
 public class AudioCallFragment extends Fragment {
 
-    TextView requestVideoCallText;
-    LinearLayout outgoingRequestVideoCallView;
-    LinearLayout incomingRequestVideoCallView;
-    ImageButton cancelRequestButton;
-    ImageButton declineRequestButton;
-    ImageButton acceptRequestButton;
-    private boolean audioEnabled = true;
-    public String otherUserId;
-    private TextView usernameTextView;
-    TextView timeTextView;
-    CountUpTimer timer;
-    ImageView otherUserAvatarView;
+    protected TextView requestVideoCallText;
+    protected LinearLayout outgoingRequestVideoCallView;
+    protected LinearLayout incomingRequestVideoCallView;
+    protected ImageButton cancelRequestButton;
+    protected ImageButton declineRequestButton;
+    protected ImageButton acceptRequestButton;
+    protected boolean audioEnabled = true;
+    protected String otherUserId;
+    protected TextView usernameTextView;
+    protected TextView timeTextView;
+    protected CountUpTimer timer;
+    protected ImageView otherUserAvatarView;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -108,7 +108,7 @@ public class AudioCallFragment extends Fragment {
             setUserImage(otherUserImageUri);
         }*/
 
-        usernameTextView.setText(CallManager.getInstance().getOtherCallUser().username);
+        usernameTextView.setText(CallManager.getInstance().getOtherCallUser().getUsername());
 
         // This is the timer that is displayed on screen.
         startTimer();
@@ -135,7 +135,7 @@ public class AudioCallFragment extends Fragment {
     }
 
     // The count up timer is a derivation of the countdown timer class.
-    private void startTimer() {
+    protected void startTimer() {
         timer = new CountUpTimer(Config.getCallTimeoutTime()) {
             public void onTick(String time) {
                 timeTextView.setText(time);
@@ -152,7 +152,7 @@ public class AudioCallFragment extends Fragment {
 
     // If the other user requests that a video call be started, this method will be triggered.
     // This user will have the option of accepting or declining the switch to the video call.
-    public void onRequestVideoCallReceived() {
+    protected void onRequestVideoCallReceived() {
         if (incomingRequestVideoCallView.getVisibility() == View.GONE) {
             incomingRequestVideoCallView.setVisibility(View.VISIBLE);
 
@@ -181,7 +181,7 @@ public class AudioCallFragment extends Fragment {
     }
 
     // This method is triggered if this user has asked the other user for a video call and the other user rejected it.
-    public void onRequestVideoCallDenied() {
+    protected void onRequestVideoCallDenied() {
         if (outgoingRequestVideoCallView.getVisibility() == View.VISIBLE) {
             outgoingRequestVideoCallView.setVisibility(View.GONE);
             Toast.makeText(getContext(), getString(R.string.request_declined_message), Toast.LENGTH_LONG).show();
@@ -189,18 +189,18 @@ public class AudioCallFragment extends Fragment {
     }
 
     // This method is triggered when this user makes a request to start a video call and then cancels that request.
-    public void onRequestForVideoCallCancelled() {
+    protected void onRequestForVideoCallCancelled() {
         if (incomingRequestVideoCallView.getVisibility() == View.VISIBLE) {
             incomingRequestVideoCallView.setVisibility(View.GONE);
             Toast.makeText(getContext(), getString(R.string.request_cancelled_message), Toast.LENGTH_LONG).show();
         }
     }
 
-    public void setOtherUserId(String otherUserId) {
+    protected void setOtherUserId(String otherUserId) {
         this.otherUserId = otherUserId;
     }
 
-    public void cancelTimer() {
+    protected void cancelTimer() {
         timer.cancel();
     }
 }

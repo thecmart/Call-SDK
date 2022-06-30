@@ -26,16 +26,16 @@ import java.util.Map;
 public class CallActivity extends FragmentActivity implements ActivityMessageReceiver {
 
     // Does it matter if these are called "public" or not?
-    FragmentManager fm;
-    FragmentTransaction transaction;
-    public VideoCallFragment videoCallFragment;
-    public AudioCallFragment audioCallFragment;
-    public CallModel callModel;
-    public Context context;
-    public Integer callType;
-    public Fragment callFragment;
-    public String otherUserId;
-    public Boolean initiator;
+    protected FragmentManager fm;
+    protected FragmentTransaction transaction;
+    protected VideoCallFragment videoCallFragment;
+    protected AudioCallFragment audioCallFragment;
+    protected CallModel callModel;
+    protected Context context;
+    protected Integer callType;
+    protected Fragment callFragment;
+    protected String otherUserId;
+    protected Boolean initiator;
 
     public Fragment getCallFragment() {
         return callFragment;
@@ -81,7 +81,7 @@ public class CallActivity extends FragmentActivity implements ActivityMessageRec
         setContentView(R.layout.new_activity_call);
         Integer callType = intent.getIntExtra(Keys.CALL_TYPE, 3);
         this.callType = callType;
-        String otherUserId = CallManager.getInstance().getOtherCallUser().uid;
+        String otherUserId = CallManager.getInstance().getOtherCallUser().getUid();
         this.otherUserId = otherUserId;
         Boolean initiator = intent.getBooleanExtra(Keys.INITIATOR, false);
         this.initiator = initiator;
@@ -173,7 +173,7 @@ public class CallActivity extends FragmentActivity implements ActivityMessageRec
     }
 
     // When the call is ended, the timer must be directly ended as well.
-    private void cancelTimer() {
+    protected void cancelTimer() {
         if (callFragment instanceof VideoCallFragment) {
             VideoCallFragment videoCallFragment = (VideoCallFragment) callFragment;
             videoCallFragment.cancelTimer();
@@ -184,7 +184,7 @@ public class CallActivity extends FragmentActivity implements ActivityMessageRec
         }
     }
 
-    private void displayCallEndedMessage(String message) {
+    protected void displayCallEndedMessage(String message) {
 
         new AlertDialog.Builder(this)
                 .setTitle(getText(R.string.call_ended))

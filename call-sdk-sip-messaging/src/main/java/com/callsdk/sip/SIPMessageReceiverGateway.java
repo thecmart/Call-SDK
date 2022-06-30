@@ -11,7 +11,7 @@ import java.util.Map;
 
 public class SIPMessageReceiverGateway implements SIPMessageReceiver {
 
-    FirebaseMessageReceiver firebaseMessageReceiver;
+    protected FirebaseMessageReceiver firebaseMessageReceiver;
 
 
     com.callsdk.SIPMessagingPack.SIPMessageReceiverGateway SIPMessageReceiverGateway;

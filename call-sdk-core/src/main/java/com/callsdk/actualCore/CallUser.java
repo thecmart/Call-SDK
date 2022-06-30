@@ -2,12 +2,14 @@ package com.callsdk.actualCore;
 
 public class CallUser {
 
-    public String uid;
-    public String username;
-    public String email;
+    protected String uid;
+    protected String username;
+    protected String email;
 
     public CallUser (String uid, String username, String email) {
-
+        setUid(uid);
+        setUsername(username);
+        setEmail(email);
     }
 
     public String getUid() {

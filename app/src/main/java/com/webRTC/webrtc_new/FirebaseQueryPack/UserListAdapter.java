@@ -39,9 +39,9 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.UserVi
     @Override
     public void onBindViewHolder (@NonNull UserListAdapter.UserViewHolder holder, int position) {
         CallUser callUser = callUsers.get(position);
-        holder.textViewUserName.setText(callUser.username);
-        holder.textViewUserEmail.setText(callUser.email);
-        holder.textViewUserUID.setText(callUser.uid);
+        holder.textViewUserName.setText(callUser.getUsername());
+        holder.textViewUserEmail.setText(callUser.getEmail());
+        holder.textViewUserUID.setText(callUser.getUid());
         holder.position = position;
     }
 

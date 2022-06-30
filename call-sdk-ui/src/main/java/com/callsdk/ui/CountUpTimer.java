@@ -14,9 +14,9 @@ public abstract class CountUpTimer extends CountDownTimer {
         this.duration = durationMs;
     }
 
-    public abstract void onTick(String time);
+    protected abstract void onTick(String time);
 
-    public abstract void onTimerFinished();
+    protected abstract void onTimerFinished();
 
     @Override
     public void onTick(long msUntilFinished) {

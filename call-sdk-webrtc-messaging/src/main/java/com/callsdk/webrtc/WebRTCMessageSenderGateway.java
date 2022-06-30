@@ -11,7 +11,7 @@ import java.util.Map;
 
 public class WebRTCMessageSenderGateway implements com.callsdk.WebRTCMessagingPack.WebRTCMessageSenderGateway {
 
-    FirebaseMessageSender firebaseMessageSender = new FirebaseMessageSender();
+    protected FirebaseMessageSender firebaseMessageSender = new FirebaseMessageSender();
 
     public String otherUserId() {
         return CallManager.getInstance().getOtherUserId();

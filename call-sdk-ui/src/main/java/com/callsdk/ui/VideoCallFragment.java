@@ -27,33 +27,33 @@ import org.webrtc.SurfaceViewRenderer;
 public class VideoCallFragment extends Fragment implements View.OnTouchListener, CallDelegate {
 
     // These variables are for the small window to be moved around.
-    float dX, dY;
-    Integer windowWidth;
-    Integer windowHeight;
-    Integer actionBarHeight = 0;
+    protected float dX, dY;
+    protected Integer windowWidth;
+    protected Integer windowHeight;
+    protected Integer actionBarHeight = 0;
     private long LONG_HOLD_TIMEOUT = ViewConfiguration.getLongPressTimeout();
     private long thisTouchTime;
     private long buttonHeldTime;
-    Boolean screenHeightDiscovered = false;
-    public String otherUserId;
-    TextView usernameTextView;
+    protected Boolean screenHeightDiscovered = false;
+    protected String otherUserId;
+    protected TextView usernameTextView;
 
     // These are the small and large video views, respectively.
-    public SurfaceViewRenderer pipRenderer;
-    public SurfaceViewRenderer fullscreenRenderer;
+    protected SurfaceViewRenderer pipRenderer;
+    protected SurfaceViewRenderer fullscreenRenderer;
 
     // These are the wrappers of the SurfaceViewRenderers
-    public final SurfaceViewWrapper largeSurfaceViewWrapper = new SurfaceViewWrapper();
-    public final SurfaceViewWrapper smallSurfaceViewWrapper = new SurfaceViewWrapper();
+    protected final SurfaceViewWrapper largeSurfaceViewWrapper = new SurfaceViewWrapper();
+    protected final SurfaceViewWrapper smallSurfaceViewWrapper = new SurfaceViewWrapper();
 
-    private boolean audioEnabled = true;
-    private boolean isSwappedFeeds = false;
+    protected boolean audioEnabled = true;
+    protected boolean isSwappedFeeds = false;
 
     public static final String TAG = "CallRTCClient_VIDEO";
 
-    LinearLayout buttonLayout;
-    TextView timeTextView;
-    CountUpTimer timer;
+    protected LinearLayout buttonLayout;
+    protected TextView timeTextView;
+    protected CountUpTimer timer;
 
     // These methods are from the interface.
     public SurfaceViewWrapper getSmallVideoView() {
@@ -272,7 +272,7 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         this.otherUserId = otherUserId;
     }
 
-    public void cancelTimer() {
+    protected void cancelTimer() {
         timer.cancel();
     }
 }
