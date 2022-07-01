@@ -28,8 +28,13 @@ public class WebRTCMessageReceiverGateway implements WebRTCMessageReceiver {
     // These messages are the receiving the offer or answer SDP's and the ICE candidates.
     @Override
     public void iceCandidateReceived(HashMap<String, Object> ice) {
-        HashMap<String, Object> currentIceCandidate = (HashMap<String, Object>) ice.get("ice");
-        webRTCMessageReceiverGateway.onIceCandidateReceived(currentIceCandidate);
+        if (ice.get("ice") instanceof HashMap) {
+            HashMap<String, Object> currentIceCandidate = (HashMap<String, Object>) ice.get("ice");
+            webRTCMessageReceiverGateway.onIceCandidateReceived(currentIceCandidate);
+        }
+        else {
+            // TODO: What to do if this is not the case?
+        }
     }
 
     @Override

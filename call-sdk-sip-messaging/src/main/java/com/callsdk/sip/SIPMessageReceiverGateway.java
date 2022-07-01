@@ -13,24 +13,20 @@ public class SIPMessageReceiverGateway implements SIPMessageReceiver {
 
     protected FirebaseMessageReceiver firebaseMessageReceiver;
 
-
     com.callsdk.SIPMessagingPack.SIPMessageReceiverGateway SIPMessageReceiverGateway;
 
-    // TODO: 1
-//     public SIPMessageReceiverGateway(SIPMessageReceiverGatewayInterface sipMessageReceiverGatewayInterface) {
+        // public SIPMessageReceiverGateway(SIPMessageReceiverGatewayInterface sipMessageReceiverGatewayInterface) {
     public SIPMessageReceiverGateway() {
 
         // Connect to the Firebase message receiver to get the data it receives if they are SIP messages.
         this.firebaseMessageReceiver = FirebaseMessageReceiver.getInstance();
-//        this.sipMessageReceiverGatewayInterface = sipMessageReceiverGatewayInterface;
+        // this.sipMessageReceiverGatewayInterface = sipMessageReceiverGatewayInterface;
         firebaseMessageReceiver.connectSIPInterfaceEvents(this);
     }
 
     public void setMessageReceiverGatewayListener(com.callsdk.SIPMessagingPack.SIPMessageReceiverGateway SIPMessageReceiverGateway) {
         this.SIPMessageReceiverGateway = SIPMessageReceiverGateway;
     }
-
-
 
     // Here the messages are passed on to the CallManager via the sipMessageReceiverGatewayInterface.
     // Individual methods in the sipMessageReceiverGatewayInterface are triggered from their equivalent
@@ -56,7 +52,7 @@ public class SIPMessageReceiverGateway implements SIPMessageReceiver {
             String username = (String) callUserHashMap.get(Keys.USERNAME);
             CallUser otherUser = new CallUser(uid, username, email);
             CallManager.getInstance();
-            CallManager.setOtherCallUser(otherUser);
+            CallManager.getInstance().setOtherCallUser(otherUser);
         }
         SIPMessageReceiverGateway.onStartCallMessageReceived(otherUserId, callType);
     }

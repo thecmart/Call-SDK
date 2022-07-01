@@ -12,6 +12,10 @@ public class CallUser {
         setEmail(email);
     }
 
+    public CallUser () {
+
+    }
+
     public String getUid() {
         return uid;
     }

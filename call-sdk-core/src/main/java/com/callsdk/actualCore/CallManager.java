@@ -28,9 +28,9 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
 
     protected CallDelegate callDelegate;
     private static final CallManager instance = new CallManager();
-    private static String otherUserId;
-    private static CallUser otherCallUser;
-    private static CallUser myCallUserObject;
+    private String otherUserId;
+    private CallUser otherCallUser;
+    private CallUser myCallUserObject;
     private SurfaceViewWrapper localVideoView;
     private SurfaceViewWrapper remoteVideoView;
     // These two variables are used to receive messages from Firebase. I don't know why they are listed as being unused here.
@@ -147,16 +147,16 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     }
 
     // Presently there is only one other user and the ID of him is stored here.
-    public static void setOtherUserId(String otherUserId) {
-        CallManager.otherUserId = otherUserId;
+    public void setOtherUserId(String otherUserId) {
+        this.otherUserId = otherUserId;
     }
 
     public String getOtherUserId() {
         return otherUserId;
     }
 
-    public static void setOtherCallUser(CallUser callUser) {
-        CallManager.otherCallUser = callUser;
+    public void setOtherCallUser(CallUser callUser) {
+        this.otherCallUser = callUser;
     }
 
     public CallUser getOtherCallUser() {

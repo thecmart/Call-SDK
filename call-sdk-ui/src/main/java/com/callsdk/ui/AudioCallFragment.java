@@ -21,6 +21,8 @@ import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.Config;
 import com.callsdk.call_sdk_ui.R;
 
+import java.lang.ref.WeakReference;
+
 public class AudioCallFragment extends Fragment {
 
     protected TextView requestVideoCallText;
@@ -35,6 +37,11 @@ public class AudioCallFragment extends Fragment {
     protected TextView timeTextView;
     protected CountUpTimer timer;
     protected ImageView otherUserAvatarView;
+    protected WeakReference<CallActivity> activity;
+
+    public AudioCallFragment (CallActivity activity) {
+        this.activity = new WeakReference<CallActivity>(activity);
+    }
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -97,7 +104,7 @@ public class AudioCallFragment extends Fragment {
 
         // Once all the buttons are set, the method will start the call.
         Context context = this.getContext();
-        ((CallActivity) getActivity()).executeCreateCallModel(context, null);
+        activity.get().executeCreateCallModel(context, null);
 
         // Here the other user's username are avatar are displayed on the screen.
 /*        if (otherUserId != null) {
@@ -119,7 +126,8 @@ public class AudioCallFragment extends Fragment {
     protected void setUserImage(@Nullable String otherUserImageUri) {
         if (otherUserImageUri != null) {
             // TODO: Must implement way for system to retrieve information.
-            Glide.with(((CallActivity) getActivity()))
+            Glide.with(activity.get())
+                    // TODO: Null Check
                     .load(otherUserImageUri)
                     .into(otherUserAvatarView);
 
@@ -167,13 +175,13 @@ public class AudioCallFragment extends Fragment {
             acceptRequestButton.setOnClickListener(v -> {
                 timer.cancel();
                 CallManager.getInstance().acceptCall();
-                ((CallActivity) getActivity()).setInitiator(false);
-                ((CallActivity) getActivity()).setCallType(1);
+                activity.get().setInitiator(false);
+                activity.get().setCallType(1);
                 FragmentManager fm = getActivity().getSupportFragmentManager();
                 FragmentTransaction transaction = fm.beginTransaction();
-                VideoCallFragment videoCallFragment = new VideoCallFragment();
+                VideoCallFragment videoCallFragment = new VideoCallFragment(activity);
                 transaction.replace(R.id.call_variant_fragment, videoCallFragment);
-                ((CallActivity) getActivity()).setCallFragment(videoCallFragment);
+                activity.get().setCallFragment(videoCallFragment);
                 videoCallFragment.setOtherUserId(otherUserId);
                 transaction.commit();
             });

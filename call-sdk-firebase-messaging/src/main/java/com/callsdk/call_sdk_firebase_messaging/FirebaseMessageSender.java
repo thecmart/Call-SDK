@@ -31,7 +31,7 @@ public class FirebaseMessageSender implements com.callsdk.FirebaseMessagingSende
         Fire.stream().sendMessageWithBody(otherUserId, new Body(data)).subscribe(new Action() {
             @Override
             public void run() throws Exception {
-
+                // TODO: exception
             }
         }, new Consumer<Throwable>() {
             @Override

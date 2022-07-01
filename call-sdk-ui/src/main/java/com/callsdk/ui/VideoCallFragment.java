@@ -24,6 +24,8 @@ import org.webrtc.Logging;
 import org.webrtc.RendererCommon;
 import org.webrtc.SurfaceViewRenderer;
 
+import java.lang.ref.WeakReference;
+
 public class VideoCallFragment extends Fragment implements View.OnTouchListener, CallDelegate {
 
     // These variables are for the small window to be moved around.
@@ -54,6 +56,16 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
     protected LinearLayout buttonLayout;
     protected TextView timeTextView;
     protected CountUpTimer timer;
+
+    protected WeakReference<CallActivity> activity;
+
+    public VideoCallFragment (CallActivity activity) {
+        this.activity = new WeakReference<CallActivity>(activity);
+    }
+
+    public VideoCallFragment (WeakReference<CallActivity> activity) {
+        this.activity = activity;
+    }
 
     // These methods are from the interface.
     public SurfaceViewWrapper getSmallVideoView() {
@@ -116,7 +128,8 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         pipRenderer.setOnTouchListener(this);
         Context context = this.getContext();
         // Now the command is sent to the CallModel to start the call.
-        ((CallActivity) getActivity()).executeCreateCallModel(context, this);
+        // TODO: How can this create a null pointer exception?
+        activity.get().executeCreateCallModel(context, this);
 
         // The name of the other user is displayed on the screen here.
 
@@ -153,6 +166,7 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
     @Override
     public boolean onTouch(View view, MotionEvent event) {
 
+        // TODO: How can getActivity() here be null?
         if (getActivity().getActionBar() != null) {
             actionBarHeight = getActivity().getActionBar().getHeight();
         }

@@ -190,7 +190,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             String nameToBeCalled = CallManager.getInstance().getOtherCallUser().getUsername();
             callUserEditText.setText(userToBeCalled);
             otherUserNameEditText.setText(nameToBeCalled);
-            CallManager.setOtherUserId(userToBeCalled);
+            CallManager.getInstance().setOtherUserId(userToBeCalled);
             // This is a test to send the push notification.
             userId.setText(userToBeCalled);
         }
@@ -302,7 +302,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             if (!callUserEditText.getText().toString().isEmpty()) {
                 callType = 1;
 
-                CallManager.setOtherUserId(callUserEditText.getText().toString());
+                CallManager.getInstance().setOtherUserId(callUserEditText.getText().toString());
                 CallManager.getInstance().sendMessageToStartCall(callType);
 
                 initiator = true;
@@ -332,7 +332,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             if (!callUserEditText.getText().toString().isEmpty()) {
                 callType = 2;
 
-                CallManager.setOtherUserId(callUserEditText.getText().toString());
+                CallManager.getInstance().setOtherUserId(callUserEditText.getText().toString());
                 CallManager.getInstance().sendMessageToStartCall(callType);
 
                 initiator = true;
@@ -386,18 +386,23 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
     protected void getThisUserCallUserObject() {
         String thisUserUid = mAuth.getUid();
-        FirebaseDatabase.getInstance().getReference().child(Keys.FIRESTREAM_PROD_USERS).child(thisUserUid).addListenerForSingleValueEvent(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                CallUser callUser = dataSnapshot.getValue(CallUser.class);
-                CallManager.getInstance().setMyCallUserObject(callUser);
-            }
+        if (thisUserUid != null) {
+            FirebaseDatabase.getInstance().getReference().child(Keys.FIRESTREAM_PROD_USERS).child(thisUserUid).addListenerForSingleValueEvent(new ValueEventListener() {
+                @Override
+                public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                    CallUser callUser = dataSnapshot.getValue(CallUser.class);
+                    CallManager.getInstance().setMyCallUserObject(callUser);
+                }
 
-            @Override
-            public void onCancelled(@NonNull DatabaseError databaseError) {
-                Log.d(TAG, getString(R.string.call_user_is_null));
-            }
-        });
+                @Override
+                public void onCancelled(@NonNull DatabaseError databaseError) {
+                    Log.d(TAG, getString(R.string.call_user_is_null));
+                }
+            });
+        }
+        else {
+            //TODO: Null Check
+        }
     }
     
     // This is triggered when the user has logged in.
@@ -427,10 +432,15 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
     private void checkIfUserHasUsername() {
         FirebaseUser currentUser = mAuth.getCurrentUser();
-        String email = currentUser.getEmail();
         DatabaseReference databaseReference = FirebaseDatabase.getInstance().getReference(Keys.FIRESTREAM_PROD_USERS);
-        Query query = databaseReference.orderByChild(Keys.EMAIL).equalTo(email);
-        query.addListenerForSingleValueEvent(valueEventListener);
+        String email = currentUser.getEmail();
+        if (email != null) {
+            Query query = databaseReference.orderByChild(Keys.EMAIL).equalTo(email);
+            query.addListenerForSingleValueEvent(valueEventListener);
+        }
+        else {
+            //TODO: Null Check
+        }
     }
 
     ValueEventListener valueEventListener = new ValueEventListener() {

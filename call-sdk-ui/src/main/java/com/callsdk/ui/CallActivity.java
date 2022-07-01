@@ -89,7 +89,7 @@ public class CallActivity extends FragmentActivity implements ActivityMessageRec
         // Switch between call type 1 video call, or 2 audio call.
         switch (callType) {
             case 1:
-                VideoCallFragment videoCallFragment = new VideoCallFragment();
+                VideoCallFragment videoCallFragment = new VideoCallFragment(this);
                 transaction.replace(R.id.call_variant_fragment, videoCallFragment);
                 videoCallFragment.setOtherUserId(otherUserId);
                 this.videoCallFragment = videoCallFragment;
@@ -97,7 +97,7 @@ public class CallActivity extends FragmentActivity implements ActivityMessageRec
                 callFragment = videoCallFragment;
                 break;
             case 2:
-                AudioCallFragment audioCallFragment = new AudioCallFragment();
+                AudioCallFragment audioCallFragment = new AudioCallFragment(this);
                 transaction.replace(R.id.call_variant_fragment, audioCallFragment);
                 audioCallFragment.setOtherUserId(otherUserId);
                 this.audioCallFragment = audioCallFragment;
@@ -164,7 +164,7 @@ public class CallActivity extends FragmentActivity implements ActivityMessageRec
             callType = 1;
             initiator = true;
             FragmentTransaction transaction = fm.beginTransaction();
-            VideoCallFragment videoCallFragment = new VideoCallFragment();
+            VideoCallFragment videoCallFragment = new VideoCallFragment(this);
             transaction.replace(R.id.call_variant_fragment, videoCallFragment);
             videoCallFragment.setOtherUserId(otherUserId);
             callFragment = videoCallFragment;
