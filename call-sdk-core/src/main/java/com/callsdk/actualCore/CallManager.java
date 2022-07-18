@@ -5,6 +5,8 @@ import static com.callsdk.actualCore.Keys.TAG;
 import android.content.Context;
 import android.util.Log;
 
+import androidx.annotation.NonNull;
+
 import com.callsdk.FirebaseMessagingSenderPack.FirebaseMessageSender;
 import com.callsdk.NotificationPack.CallNotificationHandler;
 import com.callsdk.SIPMessagingPack.SIPMessageReceiver;
@@ -17,6 +19,13 @@ import com.callsdk.WebRTCPack.WebRTC;
 import com.callsdk.actualUI.SurfaceViewWrapper;
 import com.callsdk.call_sdk_core.R;
 import com.callsdk.queryInterface.Query;
+import com.firebase.ui.auth.AuthUI;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 import org.webrtc.EglBase;
 import org.webrtc.SessionDescription;
@@ -31,8 +40,6 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     private String otherUserId;
     private CallUser otherCallUser;
     private CallUser myCallUserObject;
-    private SurfaceViewWrapper localVideoView;
-    private SurfaceViewWrapper remoteVideoView;
     // These two variables are used to receive messages from Firebase. I don't know why they are listed as being unused here.
     protected SIPMessageReceiver sipMessageReceiver;
     protected WebRTCMessageReceiver webRTCMessageReceiver;
@@ -43,8 +50,8 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     protected FirebaseMessageSender firebaseMessageSender;
     protected CallNotificationHandler callNotificationHandler;
     protected static CallSetupData callSetupData = new CallSetupData();
-
     protected Query query;
+    protected FirebaseAuth.AuthStateListener authStateListener;
 
     // This Call Manager is a singleton.
     public static CallManager getInstance() {
@@ -101,7 +108,7 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     // be start immediately so the app can listen for messages.
     public CallManager() {
         webRTC = new WebRTC();
-        setFirebaseSignaling();
+        setFirebaseAuthStateListener();
     }
 
     // This method is called by every activity that is launched so that messages from the CallManager can send messages to said activity.
@@ -143,7 +150,64 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     }
 
     // See my description on the firebase signaling.
-    private void setFirebaseSignaling() {
+    private void setFirebaseAuthStateListener() {
+        FirebaseAuth.getInstance().addAuthStateListener(new FirebaseAuth.AuthStateListener() {
+            @Override
+            public void onAuthStateChanged(@NonNull FirebaseAuth firebaseAuth) {
+                FirebaseUser currentUser = firebaseAuth.getCurrentUser();
+                if (currentUser != null) {
+                    writeUserDataToFirebase(currentUser);
+                    getThisUserCallUserObject(firebaseAuth);
+                    activityMessenger.messageFromCallManager(InternalMessage.Login, null);
+                } else {
+                    activityMessenger.messageFromCallManager(InternalMessage.Logout, null);
+                }
+            }
+        });
+    }
+
+    public void signOut(Context context) {
+        // [START auth_fui_signout]
+        AuthUI.getInstance().signOut(context);
+        // [END auth_fui_signout]
+    }
+
+    private void writeUserDataToFirebase(FirebaseUser currentUser) {
+        if(currentUser.getEmail() != null) {
+            firebaseMessageSender.setEmailInFirebase(currentUser.getEmail());
+        } else {
+            // TODO: Send Error Message!
+            // Toast.makeText(this, getString(R.string.email_is_null), Toast.LENGTH_LONG).show();
+        }
+
+        if(currentUser.getUid() != null) {
+            firebaseMessageSender.setUidInFirebase(currentUser.getUid());
+        } else {
+            // TODO: Send Error Message!
+            // Toast.makeText(this, getString(R.string.email_is_null), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    protected void getThisUserCallUserObject(FirebaseAuth mAuth) {
+        String thisUserUid = mAuth.getUid();
+        if (thisUserUid != null) {
+            FirebaseDatabase.getInstance().getReference().child(Keys.FIRESTREAM_PROD_USERS).child(thisUserUid).addListenerForSingleValueEvent(new ValueEventListener() {
+                @Override
+                public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                    CallUser callUser = dataSnapshot.getValue(CallUser.class);
+                    CallManager.getInstance().setMyCallUserObject(callUser);
+                }
+
+                @Override
+                public void onCancelled(@NonNull DatabaseError databaseError) {
+                    // TODO: Send Error Message!
+                    // Log.d(TAG, getString(R.string.call_user_is_null));
+                }
+            });
+        }
+        else {
+            //TODO: Null Check
+        }
     }
 
     // Presently there is only one other user and the ID of him is stored here.

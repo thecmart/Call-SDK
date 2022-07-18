@@ -119,6 +119,9 @@ public class AudioCallFragment extends Fragment {
 
         // This is the timer that is displayed on screen.
         startTimer();
+
+        // TODO: This is done here only to test whether the rendering of the user profile image works.
+        setUserImage(null);
         // Now we actually return the view as this method has to do.
         return view;
     }
@@ -126,16 +129,7 @@ public class AudioCallFragment extends Fragment {
     protected void setUserImage(@Nullable String otherUserImageUri) {
         if (otherUserImageUri != null) {
             // TODO: Must implement way for system to retrieve information.
-            Glide.with(activity.get())
-                    // TODO: Null Check
-                    .load(otherUserImageUri)
-                    .into(otherUserAvatarView);
-
-            // I cannot find .dontAnimate(), or .override(), or .centgerCrop(), or .placeholder(), or .error() in the optional methods.
-            // The BaseRequestOptions class is not found here.
-            // Upgraded to 'com.github.bumptech.glide:glide:4.11.0' maybe it will work now?
-
-            // imageView.setImageURI(Uri.parse(otherUserImageUri));
+            Glide.with(activity.get()).load(otherUserImageUri).dontAnimate().into(otherUserAvatarView);
         }
         else {
             otherUserAvatarView.setImageResource(Config.getDefaultProfilePlaceholder());

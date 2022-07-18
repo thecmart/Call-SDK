@@ -18,7 +18,7 @@ import sdk.guru.common.RX;
 
 public class FirebaseMessageReceiver {
 
-    public Disposable sender;
+    public Disposable receiver;
     private WebRTCMessageReceiver webRTCMessageReceiver;
     private SIPMessageReceiver messageReceiver;
     private static FirebaseMessageReceiver instance;
@@ -33,22 +33,37 @@ public class FirebaseMessageReceiver {
 
     // The listener is created immediately upon the user logging in to firebase.
     public FirebaseMessageReceiver() {
-        sender = Fire.stream().getSendableEvents().getMessages().pastAndNewEvents().observeOn(RX.main()).subscribe(messageEvent -> {
+        setSender();
+    }
+
+    public void setSender () {
+        if (senderExists()) {
+            receiver.dispose();
+        }
+        receiver = Fire.stream().getSendableEvents().getMessages().pastAndNewEvents().observeOn(RX.main()).subscribe(messageEvent -> {
             if (messageEvent.isAdded()) {
 //                messageEvent.get().getBodyString("signaling-type");
                 Map<String, Object> message = messageEvent.get().getBody().get();
                 Object textObject = message.get(Keys.SIGNALING_TYPE);
-                    if (textObject instanceof String) {
-                        String signalingType = (String) textObject;
-                        Log.d(Keys.MESSAGE_RECEIVED_TAG, signalingType);
-                        onMessageReceived((HashMap) message, signalingType);
-                    } else {
-                        Log.d(Keys.MESSAGE_RECEIVED_TAG, Config.getContext().getString(R.string.no_signaling_type_present));
-                    }
+                if (textObject instanceof String) {
+                    String signalingType = (String) textObject;
+                    Log.d(Keys.MESSAGE_RECEIVED_TAG, signalingType);
+                    onMessageReceived((HashMap) message, signalingType);
+                } else {
+                    Log.d(Keys.MESSAGE_RECEIVED_TAG, Config.getContext().getString(R.string.no_signaling_type_present));
+                }
             }
         });
 
-        Fire.stream().manage(sender);
+        Fire.stream().manage(receiver);
+    }
+
+    public boolean senderExists() {
+        if (receiver == null) {
+            return false;
+        } else {
+            return true;
+        }
     }
 
     // Connect the interfaces to the gateways. There is the WebRTC gateway and the SIP message gateway.

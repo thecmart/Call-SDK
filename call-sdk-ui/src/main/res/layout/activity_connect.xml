@@ -155,6 +155,12 @@
                     android:layout_height="wrap_content"
                     android:text="Search" />
 
+                <Button
+                    android:id="@+id/reset_listener"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="RESET FB LISTENER" />
+
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

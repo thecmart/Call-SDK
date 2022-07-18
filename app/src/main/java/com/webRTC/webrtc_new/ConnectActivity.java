@@ -30,6 +30,7 @@ import com.callsdk.actualCore.CallUser;
 import com.callsdk.actualCore.Config;
 import com.callsdk.actualCore.InternalMessage;
 import com.callsdk.actualCore.Keys;
+import com.callsdk.call_sdk_firebase_messaging.FirebaseMessageReceiver;
 import com.callsdk.call_sdk_ui.R;
 import com.callsdk.ui.RingingActivity;
 import com.firebase.ui.auth.AuthUI;
@@ -118,7 +119,6 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         IdpResponse response = result.getIdpResponse();
         if (result.getResultCode() == RESULT_OK) {
             // Successfully signed in
-            FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
             setAllFirebaseAndUIData();
             // ...
         } else {
@@ -149,14 +149,35 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         userId = findViewById(R.id.userId);
         Button sendPushNotification = findViewById(R.id.send_push_notification);
         Button search = findViewById(R.id.search);
+        Button resetListener = findViewById(R.id.reset_listener);
 
         loginButton.setVisibility(View.VISIBLE);
         logoutButton.setVisibility(View.GONE);
 
         this.firebaseMessageSender = CallManager.getInstance().getFirebaseMessageSenderInterface();
 
+        resetListener.setOnClickListener(new OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                FirebaseMessageReceiver.getInstance().setSender();
+/*                if (!FirebaseMessageReceiver.getInstance().senderExists()) {
+                    Toast.makeText(getApplicationContext(), "Sender is NULL!", Toast.LENGTH_LONG).show();
+                }
+                else {
+                    Toast.makeText(getApplicationContext(), "Sender exists!", Toast.LENGTH_LONG).show();
+                }*/
+            }
+        });
+
+/*        FirebaseMessageReceiver.getInstance().setSender();
+        Toast.makeText(this, "Sender SET! OnCreate", Toast.LENGTH_LONG).show();*/
+
         String classNameAndPath = ConnectActivity.this.getClass().getName();
         Config.setConnectActivity(classNameAndPath);
+
+/*        if (FirebaseMessageReceiver.getInstance().sender.isDisposed()) {
+            Toast.makeText(this, "SENDER IS DISPOSED!!!! ON CREATE", Toast.LENGTH_LONG).show();
+        }*/
 
         // https://fcm.googleapis.com/
         // https://fcm.googleapis.com/fcm/send/
@@ -352,6 +373,10 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     };
 
     protected void signOut() {
+        CallManager.getInstance().signOut(this.getApplicationContext());
+    }
+
+/*    protected void signOut() {
         // [START auth_fui_signout]
         AuthUI.getInstance()
                 .signOut(this)
@@ -364,44 +389,31 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                     }
                 });
         // [END auth_fui_signout]
-    }
+    }*/
 
     @Override
     protected void onStart() {
         super.onStart();
         // signInAnonymously();
         setAllFirebaseAndUIData();
+/*        FirebaseMessageReceiver.getInstance().setSender();
+        Toast.makeText(this, "Sender SET! OnStart", Toast.LENGTH_LONG).show();*/
     }
 
-    protected void setAllFirebaseAndUIData() {
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+/*        FirebaseMessageReceiver.getInstance().setSender();
+        Toast.makeText(this, "Sender SET! OnResume", Toast.LENGTH_LONG).show();*/
+    }
+
+    public void setAllFirebaseAndUIData() {
         FirebaseUser currentUser = mAuth.getCurrentUser();
         if (currentUser != null) {
+            // This is for the firebase notifications! Needed to start a call if the other phone is sleeping.
             updateToken();
-            writeEmailToFirebase(currentUser);
-            writeUidToFirebase(currentUser);
             checkIfUserHasUsername();
-            getThisUserCallUserObject();
-        }
-    }
-
-    protected void getThisUserCallUserObject() {
-        String thisUserUid = mAuth.getUid();
-        if (thisUserUid != null) {
-            FirebaseDatabase.getInstance().getReference().child(Keys.FIRESTREAM_PROD_USERS).child(thisUserUid).addListenerForSingleValueEvent(new ValueEventListener() {
-                @Override
-                public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                    CallUser callUser = dataSnapshot.getValue(CallUser.class);
-                    CallManager.getInstance().setMyCallUserObject(callUser);
-                }
-
-                @Override
-                public void onCancelled(@NonNull DatabaseError databaseError) {
-                    Log.d(TAG, getString(R.string.call_user_is_null));
-                }
-            });
-        }
-        else {
-            //TODO: Null Check
         }
     }
     
@@ -529,30 +541,6 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         return usernameExists;
     }
 
-    private void writeEmailToFirebase(FirebaseUser user) {
-        if (user != null) {
-            if(user.getEmail() != null) {
-                firebaseMessageSender.setEmailInFirebase(user.getEmail());
-            } else {
-                Toast.makeText(this, getString(R.string.email_is_null), Toast.LENGTH_LONG).show();
-            }
-        } else {
-            Toast.makeText(this, getString(R.string.user_is_null), Toast.LENGTH_LONG).show();
-        }
-    }
-
-    private void writeUidToFirebase(FirebaseUser user) {
-        if (user != null) {
-            if(user.getUid() != null) {
-                firebaseMessageSender.setUidInFirebase(user.getUid());
-            } else {
-                Toast.makeText(this, getString(R.string.email_is_null), Toast.LENGTH_LONG).show();
-            }
-        } else {
-            Toast.makeText(this, getString(R.string.user_is_null), Toast.LENGTH_LONG).show();
-        }
-    }
-
     private void writeUsernameToFirebase(FirebaseUser user, String userName) {
         if (user != null) {
             if(user.getUid() != null) {
@@ -646,7 +634,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     // Here the messages from the CallManager are processed. The only message type relevant here is the message to start a call.
     // This is the case whether this user or the other user initiates the call.
     @Override
-    public void messageFromCallManager(InternalMessage internalMessageEnum, Map<String, Object> map) {
+    public void messageFromCallManager(InternalMessage internalMessageEnum, @Nullable Map<String, Object> map) {
         if (internalMessageEnum == InternalMessage.Start_Call) {
             String otherUser = (String) map.get(Keys.OTHER_USER);
             Integer callType = (Integer) map.get(Keys.CALL_TYPE);
@@ -661,6 +649,10 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         } else if (internalMessageEnum == InternalMessage.Display_Toast) {
             String message = (String) map.get("message");
             Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+        } else if (internalMessageEnum == InternalMessage.Login) {
+            setAllFirebaseAndUIData();
+        } else if (internalMessageEnum == InternalMessage.Logout) {
+            updateUI(null, null);
         }
     }
 }

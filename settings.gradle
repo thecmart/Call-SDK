@@ -7,3 +7,4 @@ include ':app'
 rootProject.name = "WebRTC-New"
 include ':call-sdk-firebase-messaging'
 include ':call-sdk-notifications'
+include ':call-sdk-firebase-authentication'
