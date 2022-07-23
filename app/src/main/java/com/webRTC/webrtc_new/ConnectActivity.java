@@ -181,7 +181,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
         // https://fcm.googleapis.com/
         // https://fcm.googleapis.com/fcm/send/
-        sendPushNotification.setOnClickListener(view -> FirebaseDatabase.getInstance().getReference().child(Keys.TOKENS).child(userId.getText().toString().trim()).child(Keys.TOKEN).addListenerForSingleValueEvent(new ValueEventListener() {
+        sendPushNotification.setOnClickListener(view -> FirebaseDatabase.getInstance().getReference().child(Keys.TOKENS).child(userId.getText().toString().trim()).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 String usertoken = dataSnapshot.getValue(String.class);

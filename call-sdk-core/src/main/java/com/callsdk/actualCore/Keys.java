@@ -69,6 +69,8 @@ public class Keys {
     public static final String CALL_TYPE_KEY = "callType";
     public static final String RECEIVE_CALL = "RECEIVE_CALL";
     public static final String CANCEL_CALL = "CANCEL_CALL";
+    public static final String RECEIVE_2_CALL = "RECEIVE_2_CALL";
+    public static final String CANCEL_2_CALL = "CANCEL_2_CALL";
     public static final String CALL_NOTIFICATIONS = "Call Notifications";
 
     public static final String MY_USER_ID_KEY = "myUserId";

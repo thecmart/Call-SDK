@@ -25,7 +25,6 @@ import java.util.Objects;
 
 public class MyFireBaseMessagingService extends FirebaseMessagingService {
 
-
     NotificationManager mNotificationManager;
     private String VOIP_CHANNEL_ID = Keys.VOIP_CHANNEL_ID;
     private String VOIP_CHANNEL_NAME = Keys.VOIP_CHANNEL_NAME;
@@ -97,7 +96,7 @@ public class MyFireBaseMessagingService extends FirebaseMessagingService {
 
             createChannel();
             NotificationCompat.Builder notificationBuilder = null;
-            String contentTitle = null;
+            String contentTitle = "INCOMING CALL";
             if (remoteMessage.getData() != null) {
                 String callType = remoteMessage.getData().get(Keys.CALL_TYPE_KEY);
                 if (callType != null) {
@@ -111,14 +110,14 @@ public class MyFireBaseMessagingService extends FirebaseMessagingService {
                 }
 
                 notificationBuilder = new NotificationCompat.Builder(this, VOIP_CHANNEL_ID)
-                        .setContentText("Alpha")
-                        // .setContentText(remoteMessage.getData().get("userName"))
+                        // .setContentText("Alpha")
+                        .setContentText(remoteMessage.getData().get("userName"))
                         .setContentTitle(contentTitle)
                         .setSmallIcon(R.drawable.rectangular_rounded_background_green)
                         .setPriority(NotificationCompat.PRIORITY_HIGH)
                         .setCategory(NotificationCompat.CATEGORY_CALL)
-                        .addAction(R.drawable.rectangular_rounded_background_green, Keys.RECEIVE_CALL, receiveCallPendingIntent)
-                        .addAction(R.drawable.rectangular_rounded_background_red, Keys.CANCEL_CALL, cancelCallPendingIntent)
+                        .addAction(R.drawable.rectangular_rounded_background_green, Keys.RECEIVE_2_CALL, receiveCallPendingIntent)
+                        .addAction(R.drawable.rectangular_rounded_background_red, Keys.CANCEL_2_CALL, cancelCallPendingIntent)
                         .setAutoCancel(true)
                         // .setSound(Uri.parse("android.resource://" + this.getPackageName() + "/" + R.raw.voip_ringtone))
                         .setFullScreenIntent(pendingIntent, true);
