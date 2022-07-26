@@ -33,6 +33,15 @@ public class MyFireBaseMessagingService extends FirebaseMessagingService {
     public void onMessageReceived(RemoteMessage remoteMessage) {
         super.onMessageReceived(remoteMessage);
 
+/*        WebRTCNotificationManager.getInstance(this).triggerNotificationWithBackStack(NotificationDetailsActivity.class,
+                "ultra",
+                remoteMessage.getNotification().getTitle(),
+                remoteMessage.getNotification().getBody(),
+                "This notification is from FCM console ",
+                NotificationCompat.PRIORITY_HIGH,
+                true,
+                getResources().getInteger(R.integer.notificationId),
+                PendingIntent.FLAG_UPDATE_CURRENT);*/
 
         // Playing audio upon notification
         Uri notification = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
@@ -46,6 +55,8 @@ public class MyFireBaseMessagingService extends FirebaseMessagingService {
         Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
         long[] pattern = {100, 300, 300, 300};
         v.vibrate(pattern, -1);
+
+        // createChannel();
 
         // int resourceImage = getResources().getIdentifier(remoteMessage.getNotification().getIcon(), "drawable", getPackageName());
         // int resourceImage = R.drawable.icon;
@@ -94,7 +105,6 @@ public class MyFireBaseMessagingService extends FirebaseMessagingService {
             PendingIntent receiveCallPendingIntent = PendingIntent.getBroadcast(this, 1200, receiveCallAction, PendingIntent.FLAG_UPDATE_CURRENT);
             PendingIntent cancelCallPendingIntent = PendingIntent.getBroadcast(this, 1201, cancelCallAction, PendingIntent.FLAG_UPDATE_CURRENT);
 
-            createChannel();
             NotificationCompat.Builder notificationBuilder = null;
             String contentTitle = "INCOMING CALL";
             if (remoteMessage.getData() != null) {

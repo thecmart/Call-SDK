@@ -12,8 +12,8 @@ public class CallNotificationHandler implements com.callsdk.NotificationPack.Cal
 
     public void sendNotifications(String usertoken, String userName, String userUid, String callType) {
         APIService apiService = Client.getClient(Keys.GOOGLE_APIS).create(APIService.class);
-        IncomingCallData incomingCallData = new IncomingCallData(userName, userUid, callType);
-        NotificationSender sender = new NotificationSender(incomingCallData, usertoken);
+        Data data = new Data(userName, userUid, callType);
+        NotificationSender sender = new NotificationSender(data, usertoken);
         apiService.sendNotifcation(sender).enqueue(new Callback<MyResponse>() {
             @Override
             public void onResponse(Call<MyResponse> call, Response<MyResponse> response) {

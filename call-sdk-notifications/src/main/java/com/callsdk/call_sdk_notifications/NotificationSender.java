@@ -1,11 +1,11 @@
 package com.callsdk.call_sdk_notifications;
 
 public class NotificationSender {
-    public IncomingCallData incomingCallData;
+    public Data data;
     public String to;
 
-    public NotificationSender(IncomingCallData incomingCallData, String to) {
-        this.incomingCallData = incomingCallData;
+    public NotificationSender(Data data, String to) {
+        this.data = data;
         this.to = to;
     }
 

@@ -8,11 +8,12 @@ import com.callsdk.FirebaseMessagingSenderPack.FirebaseMessageSender;
 import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.Config;
 import com.callsdk.actualCore.Keys;
+import com.callsdk.call_sdk_core.R;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.messaging.FirebaseMessaging;
-import com.callsdk.call_sdk_core.R;
+import com.google.firebase.messaging.FirebaseMessagingService;
 
 public class MyFirebaseIdService extends FirebaseMessagingService {
 

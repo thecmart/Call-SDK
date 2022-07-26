@@ -1,19 +1,19 @@
 package com.callsdk.call_sdk_notifications;
 
-public class IncomingCallData {
+public class Data {
 
     private String userName;
     private String userUid;
     private String callType;
 
-    public IncomingCallData(String userName, String userUid, String callType) {
+    public Data(String userName, String userUid, String callType) {
 
         this.userName = userName;
         this.userUid = userUid;
         this.callType = callType;
     }
 
-    public IncomingCallData() {
+    public Data() {
     }
 
     public String getUserName() {

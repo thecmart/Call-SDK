@@ -7,11 +7,13 @@ import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.Config;
 import com.callsdk.call_sdk_firebase_messaging.FirebaseMessageSender;
 import com.callsdk.call_sdk_notifications.CallNotificationHandler;
+import com.callsdk.call_sdk_notifications.WebRTCNotificationManager;
 import com.callsdk.sip.SIPMessageReceiverGateway;
 import com.callsdk.sip.SIPMessageSenderGateway;
 import com.callsdk.webrtc.WebRTCMessageReceiverGateway;
 import com.callsdk.webrtc.WebRTCMessageSenderGateway;
 import com.google.firebase.FirebaseApp;
+import com.google.firebase.messaging.FirebaseMessaging;
 import com.webRTC.webrtc_new.FirebaseQueryPack.UserSearchActivity;
 
 import firestream.chat.namespace.Fire;
@@ -19,9 +21,18 @@ import firestream.chat.realtime.RealtimeService;
 
 public class MainApplication extends Application {
 
+    private static final String TAG = MainApplication.class.getSimpleName();
+    WebRTCNotificationManager webRTCNotificationManager;
+
     @Override
     public void onCreate() {
         super.onCreate();
+
+        FirebaseMessaging.getInstance().isAutoInitEnabled();
+
+        webRTCNotificationManager = WebRTCNotificationManager.getInstance(this);
+        webRTCNotificationManager.registerNotificationChannelChannel(
+                "ultra", "mega", "description hier EYY!");
 
         // The Firebase app is responsible for the background connection with firebase.
         FirebaseApp.initializeApp(this);
