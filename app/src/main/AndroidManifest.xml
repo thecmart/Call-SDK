@@ -44,6 +44,12 @@
             android:label="@string/app_name">
         </activity>
 
+        <activity android:name="com.callsdk.call_sdk_notifications.NotificationDetailsActivity" android:parentActivityName=".ConnectActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="com.callsdk.call_sdk_notifications.NotificationDetailsActivity"/>
+        </activity>
+
 <!--        <service
             android:name="com.callsdk.call_sdk_notifications.FirebaseMessagingService"
             android:permission="TODO"

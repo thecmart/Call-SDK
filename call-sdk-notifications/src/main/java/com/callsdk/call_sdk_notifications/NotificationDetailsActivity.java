@@ -1,5 +1,7 @@
 package com.callsdk.call_sdk_notifications;
 
+import android.app.NotificationManager;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
@@ -16,6 +18,8 @@ public class NotificationDetailsActivity extends AppCompatActivity {
         setContentView(R.layout.activity_notification_details);
 
         textViewNotificationDetails =  (TextView)findViewById(R.id.textViewNotificationDetails);
+        NotificationManager notificationManager = (NotificationManager)getSystemService(Context.NOTIFICATION_SERVICE);
+        notificationManager.cancel(1);
     }
 
     @Override
