@@ -187,7 +187,8 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                 String usertoken = dataSnapshot.getValue(String.class);
                 // HERE WE SEND A NOTIFICATION TO THE OTHER PHONE TO START THE CALL
                 // TODO: Change the way the Call Type coding works.
-                callNotificationHandler.sendNotifications(usertoken, otherUserNameEditText.toString(), userId.getText().toString(), "1");
+                // callNotificationHandler.sendNotifications(usertoken, otherUserNameEditText.getText().toString(), userId.getText().toString(), "1");
+                callNotificationHandler.sendNotifications(usertoken, otherUserNameEditText.getText().toString(), mAuth.getCurrentUser().getUid(), "1");
             }
 
             @Override

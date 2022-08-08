@@ -25,6 +25,7 @@ import com.google.firebase.messaging.RemoteMessage;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 public class MyFireBaseMessagingService extends FirebaseMessagingService {
@@ -65,7 +66,15 @@ public class MyFireBaseMessagingService extends FirebaseMessagingService {
         long[] pattern = {100, 300, 300, 300};
         v.vibrate(pattern, -1);
 
+        Map<String, String> map = remoteMessage.getData();
+        String userName = map.get("userName");
+        String userId = map.get("userUid");
+        String callType = map.get("callType");
+
         Intent intent = new Intent(Config.getContext(), NotificationDetailsActivity.class);
+        intent.putExtra("userName", userName);
+        intent.putExtra("userUid", userId);
+        intent.putExtra("callType", callType);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         // TaskStackBuilder taskStackBuilder = TaskStackBuilder.create(Config.getContext());
         // taskStackBuilder.addNextIntentWithParentStack(intent);
