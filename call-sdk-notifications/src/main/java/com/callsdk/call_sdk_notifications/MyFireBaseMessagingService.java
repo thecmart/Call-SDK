@@ -18,8 +18,12 @@ import android.provider.Settings;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 
+import com.callsdk.actualCore.CallManager;
+import com.callsdk.actualCore.CallUser;
 import com.callsdk.actualCore.Config;
 import com.callsdk.actualCore.Keys;
+import com.callsdk.ui.RingingActivity;
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 
@@ -70,11 +74,18 @@ public class MyFireBaseMessagingService extends FirebaseMessagingService {
         String userName = map.get("userName");
         String userId = map.get("userUid");
         String callType = map.get("callType");
+        String email = map.get("email");
 
-        Intent intent = new Intent(Config.getContext(), NotificationDetailsActivity.class);
-        intent.putExtra("userName", userName);
-        intent.putExtra("userUid", userId);
-        intent.putExtra("callType", callType);
+        CallManager.getInstance().setOtherUserId(userId);
+        CallUser otherUser = new CallUser(userId, userName, email);
+        CallManager.getInstance().setOtherCallUser(otherUser);
+
+        Intent intent = new Intent(Config.getContext(), RingingActivity.class);
+        intent.putExtra(Keys.OTHER_USER, userName);
+        intent.putExtra(Keys.OTHER_USER, userId);
+        intent.putExtra(Keys.CALL_TYPE, callType);
+        intent.putExtra(Keys.MY_USER_ID, FirebaseAuth.getInstance().getCurrentUser());
+        intent.putExtra(Keys.INITIATOR, false);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         // TaskStackBuilder taskStackBuilder = TaskStackBuilder.create(Config.getContext());
         // taskStackBuilder.addNextIntentWithParentStack(intent);

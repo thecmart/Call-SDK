@@ -188,7 +188,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                 // HERE WE SEND A NOTIFICATION TO THE OTHER PHONE TO START THE CALL
                 // TODO: Change the way the Call Type coding works.
                 // callNotificationHandler.sendNotifications(usertoken, otherUserNameEditText.getText().toString(), userId.getText().toString(), "1");
-                callNotificationHandler.sendNotifications(usertoken, otherUserNameEditText.getText().toString(), mAuth.getCurrentUser().getUid(), "1");
+                callNotificationHandler.sendNotifications(usertoken, myUserName.getText().toString(), mAuth.getCurrentUser().getUid(), "1");
             }
 
             @Override
@@ -654,6 +654,17 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             setAllFirebaseAndUIData();
         } else if (internalMessageEnum == InternalMessage.Logout) {
             updateUI(null, null);
+        } else if (internalMessageEnum == InternalMessage.Start_Ringing_After_Notification) {
+            CallManager.getInstance().setOtherUserId(callUserEditText.getText().toString());
+            Intent intent = new Intent(ConnectActivity.this, RingingActivity.class);
+            initiator = true;
+            callType = 1;
+            intent.putExtra(Keys.CALL_TYPE, callType);
+            intent.putExtra(Keys.INITIATOR, initiator);
+            intent.putExtra(Keys.MY_USER_ID, myUserIdString);
+            intent.putExtra(Keys.OTHER_USER, userId.getText().toString());
+            Log.d(TAG, getString(R.string.offer_received) );
+            startActivity(intent);
         }
     }
 }

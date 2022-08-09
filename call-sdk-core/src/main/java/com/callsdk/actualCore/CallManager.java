@@ -414,4 +414,9 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         map.put("message", message);
         activityMessenger.messageFromCallManager(InternalMessage.Display_Toast, map);
     }
+
+    public void startRingingAfterSendingNotification() {
+        Map<String, Object> map = null;
+        activityMessenger.messageFromCallManager(InternalMessage.Start_Ringing_After_Notification, map);
+    }
 }

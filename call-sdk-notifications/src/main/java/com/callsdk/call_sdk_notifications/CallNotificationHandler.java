@@ -2,6 +2,7 @@ package com.callsdk.call_sdk_notifications;
 
 import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.Config;
+import com.callsdk.actualCore.InternalMessage;
 import com.callsdk.actualCore.Keys;
 
 import retrofit2.Call;
@@ -12,7 +13,8 @@ public class CallNotificationHandler implements com.callsdk.NotificationPack.Cal
 
     public void sendNotifications(String usertoken, String userName, String userUid, String callType) {
         APIService apiService = Client.getClient(Keys.GOOGLE_APIS).create(APIService.class);
-        Data data = new Data(userName, userUid, callType);
+        String email = CallManager.getInstance().getMyCallUserObject().getEmail();
+        Data data = new Data(userName, userUid, callType, email);
         NotificationSender sender = new NotificationSender(data, usertoken);
         apiService.sendNotifcation(sender).enqueue(new Callback<MyResponse>() {
             @Override
@@ -20,6 +22,9 @@ public class CallNotificationHandler implements com.callsdk.NotificationPack.Cal
                 if (response.code() == 200) {
                     if (response.body().success != 1) {
                         CallManager.getInstance().sendMessageToActivity(Config.getContext().getString(com.callsdk.call_sdk_core.R.string.failed_colon));
+                    }
+                    else {
+                        CallManager.getInstance().startRingingAfterSendingNotification();
                     }
                 }
             }
