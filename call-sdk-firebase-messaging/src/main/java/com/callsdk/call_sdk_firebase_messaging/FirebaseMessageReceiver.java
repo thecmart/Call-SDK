@@ -33,16 +33,15 @@ public class FirebaseMessageReceiver {
 
     // The listener is created immediately upon the user logging in to firebase.
     public FirebaseMessageReceiver() {
-        setSender();
+        setReceiver();
     }
 
-    public void setSender () {
-        if (senderExists()) {
+    public void setReceiver() {
+        if (receiverExists()) {
             receiver.dispose();
         }
         receiver = Fire.stream().getSendableEvents().getMessages().pastAndNewEvents().observeOn(RX.main()).subscribe(messageEvent -> {
             if (messageEvent.isAdded()) {
-//                messageEvent.get().getBodyString("signaling-type");
                 Map<String, Object> message = messageEvent.get().getBody().get();
                 Object textObject = message.get(Keys.SIGNALING_TYPE);
                 if (textObject instanceof String) {
@@ -58,7 +57,7 @@ public class FirebaseMessageReceiver {
         Fire.stream().manage(receiver);
     }
 
-    public boolean senderExists() {
+    public boolean receiverExists() {
         if (receiver == null) {
             return false;
         } else {

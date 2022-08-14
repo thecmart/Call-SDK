@@ -159,7 +159,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         resetListener.setOnClickListener(new OnClickListener() {
             @Override
             public void onClick(View view) {
-                FirebaseMessageReceiver.getInstance().setSender();
+                FirebaseMessageReceiver.getInstance().setReceiver();
 /*                if (!FirebaseMessageReceiver.getInstance().senderExists()) {
                     Toast.makeText(getApplicationContext(), "Sender is NULL!", Toast.LENGTH_LONG).show();
                 }
@@ -217,6 +217,28 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             userId.setText(userToBeCalled);
         }
 
+        getAndPresentMessage();
+
+        textViewModel.setText(Build.MODEL);
+
+        // The CallManager must be instantiated.
+        CallManager.getInstance();
+        CallManager.getInstance().setCurrentActivity(this);
+
+        // Buttons are set.
+        startAudioCallButton.setOnClickListener(connectListenerAudioCall);
+        startVideoCallButton.setOnClickListener(connectListenerVideoCall);
+
+        loginButton.setOnClickListener(v -> createSignInIntent());
+
+        logoutButton.setOnClickListener(v -> signOut());
+
+        checkPermissions();
+
+        this.callNotificationHandler = CallManager.getInstance().getCallNotificationHandlerInterface();
+    }
+
+    private void getAndPresentMessage() {
         // This code is run if you are in a call and you or the other user hangs up.
         String hangup = getIntent().getStringExtra(Keys.HANGUP);
         if (hangup != null) {
@@ -256,24 +278,6 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                 return;
             }
         }
-
-        textViewModel.setText(Build.MODEL);
-
-        // The CallManager must be instantiated.
-        CallManager.getInstance();
-        CallManager.getInstance().setCurrentActivity(this);
-
-        // Buttons are set.
-        startAudioCallButton.setOnClickListener(connectListenerAudioCall);
-        startVideoCallButton.setOnClickListener(connectListenerVideoCall);
-
-        loginButton.setOnClickListener(v -> createSignInIntent());
-
-        logoutButton.setOnClickListener(v -> signOut());
-
-        checkPermissions();
-
-        this.callNotificationHandler = CallManager.getInstance().getCallNotificationHandlerInterface();
     }
 
     private void updateToken () {
@@ -399,6 +403,9 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         setAllFirebaseAndUIData();
 /*        FirebaseMessageReceiver.getInstance().setSender();
         Toast.makeText(this, "Sender SET! OnStart", Toast.LENGTH_LONG).show();*/
+
+        getAndPresentMessage();
+        CallManager.getInstance().setCurrentActivity(this);
     }
 
     @Override
@@ -407,6 +414,9 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
 /*        FirebaseMessageReceiver.getInstance().setSender();
         Toast.makeText(this, "Sender SET! OnResume", Toast.LENGTH_LONG).show();*/
+
+        getAndPresentMessage();
+        CallManager.getInstance().setCurrentActivity(this);
     }
 
     public void setAllFirebaseAndUIData() {

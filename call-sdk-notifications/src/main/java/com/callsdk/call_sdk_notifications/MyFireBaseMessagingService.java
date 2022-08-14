@@ -106,7 +106,7 @@ public class MyFireBaseMessagingService extends FirebaseMessagingService {
                 //.setContentIntent(pendingIntent)
                 .setChannelId("news")
                 .setVibrate(new long[] { 1000, 1000, 1000, 1000, 1000 })
-                .setSound(Settings.System.DEFAULT_NOTIFICATION_URI)
+//                .setSound(Settings.System.DEFAULT_NOTIFICATION_URI)
                 .setAutoCancel(true)
                 .setOngoing(false)
                 .setFullScreenIntent(pendingIntent, true);
