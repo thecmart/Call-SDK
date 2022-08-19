@@ -1,5 +1,7 @@
 package com.callsdk.ui;
 
+import android.app.NotificationManager;
+import android.app.Service;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
@@ -42,6 +44,20 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       CallManager.getInstance().setCurrentActivity(this);
       // Check to see if I can do this without the call delegate.
       CallManager.getInstance().setCallDelegate(this);
+
+      NotificationManager mNotificationManager = (NotificationManager)
+              getSystemService(NOTIFICATION_SERVICE);
+      mNotificationManager.cancelAll();
+
+      Intent i = new Intent(this, Service.class);
+      i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
+/*      if(MyFirebaseMessagingService.activity != null) {
+         MyFirebaseMessagingService.activity.finish();
+      }*/
+      this.stopService(i);
+
+      // getApplicationContext().stopService(Intent(this, MyFireBaseMessagingService.class));
 
       ImageButton acceptRequestButton = findViewById(R.id.acceptRequestButton);
       ImageButton declineRequestButton = findViewById(R.id.decline_call_button);

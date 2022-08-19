@@ -419,4 +419,8 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         Map<String, Object> map = null;
         activityMessenger.messageFromCallManager(InternalMessage.Start_Ringing_After_Notification, map);
     }
+
+/*    public void endService() {
+        MyFireBaseMessagingService
+    }*/
 }

@@ -58,12 +58,12 @@ public class MyFireBaseMessagingService extends FirebaseMessagingService {
                 PendingIntent.FLAG_UPDATE_CURRENT);*/
 
         // Playing audio upon notification
-        Uri notification = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE);
+/*        Uri notification = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE);
         Ringtone r = RingtoneManager.getRingtone(getApplicationContext(), notification);
         r.play();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             r.setLooping(false);
-        }
+        }*/
 
         // Vibration
         Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
@@ -87,6 +87,7 @@ public class MyFireBaseMessagingService extends FirebaseMessagingService {
         intent.putExtra(Keys.MY_USER_ID, FirebaseAuth.getInstance().getCurrentUser());
         intent.putExtra(Keys.INITIATOR, false);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        stopForeground(true);
         // TaskStackBuilder taskStackBuilder = TaskStackBuilder.create(Config.getContext());
         // taskStackBuilder.addNextIntentWithParentStack(intent);
         // intent.putExtra("count", "Sample Notification");
@@ -111,11 +112,13 @@ public class MyFireBaseMessagingService extends FirebaseMessagingService {
                 .setOngoing(false)
                 .setFullScreenIntent(pendingIntent, true);
 
-        Notification incomingCallNotification = builder.build();
+        // Notification incomingCallNotification = builder.build();
 
         NotificationManagerCompat notificationManagerCompat = NotificationManagerCompat.from(Config.getContext());
-        // notificationManagerCompat.notify(1, builder.build());
-        startForeground(1, incomingCallNotification);
+        notificationManagerCompat.notify(1, builder.build());
+
+        // startForeground(1, incomingCallNotification);
+
         // int resourceImage = getResources().getIdentifier(remoteMessage.getNotification().getIcon(), "drawable", getPackageName());
 /*        int resourceImage = R.drawable.icon;
 
