@@ -2,8 +2,9 @@ package com.callsdk.call_sdk_notifications;
 
 import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.Config;
-import com.callsdk.actualCore.InternalMessage;
 import com.callsdk.actualCore.Keys;
+
+import java.util.HashMap;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -12,11 +13,18 @@ import retrofit2.Response;
 public class CallNotificationHandler implements com.callsdk.NotificationPack.CallNotificationHandler {
 
     public void sendNotifications(String usertoken, String userName, String userUid, String callType) {
-        APIService apiService = Client.getClient(Keys.GOOGLE_APIS).create(APIService.class);
+        FirebaseMessagingRetrofitClient firebaseMessagingRetrofitClient = Client.getClient(Keys.GOOGLE_APIS).create(FirebaseMessagingRetrofitClient.class);
         String email = CallManager.getInstance().getMyCallUserObject().getEmail();
-        Data data = new Data(userName, userUid, callType, email);
-        NotificationSender sender = new NotificationSender(data, usertoken);
-        apiService.sendNotifcation(sender).enqueue(new Callback<MyResponse>() {
+        PushNotificationPayload pushNotificationPayload = new PushNotificationPayload(userName, userUid, callType, email);
+
+        HashMap pushNotificationPayloadHashmap = new HashMap();
+        pushNotificationPayloadHashmap.put("userName", userName);
+        pushNotificationPayloadHashmap.put("userUid", userUid);
+        pushNotificationPayloadHashmap.put("callType", callType);
+        pushNotificationPayloadHashmap.put("email", email);
+
+        FirebaseCloudMessage firebaseCloudMessage = new FirebaseCloudMessage(pushNotificationPayload, usertoken);
+        firebaseMessagingRetrofitClient.sendNotifcation(firebaseCloudMessage).enqueue(new Callback<MyResponse>() {
             @Override
             public void onResponse(Call<MyResponse> call, Response<MyResponse> response) {
                 if (response.code() == 200) {

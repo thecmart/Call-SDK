@@ -1,13 +1,13 @@
 package com.callsdk.call_sdk_notifications;
 
-public class Data {
+public class PushNotificationPayload {
 
     private String userName;
     private String userUid;
     private String callType;
     private String email;
 
-    public Data(String userName, String userUid, String callType, String email) {
+    public PushNotificationPayload(String userName, String userUid, String callType, String email) {
 
         this.userName = userName;
         this.userUid = userUid;
@@ -15,7 +15,7 @@ public class Data {
         this.email = email;
     }
 
-    public Data() {
+    public PushNotificationPayload() {
     }
 
     public String getUserName() {
