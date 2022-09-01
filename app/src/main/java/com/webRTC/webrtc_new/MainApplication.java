@@ -49,6 +49,7 @@ public class MainApplication extends Application {
         Fire.stream().initialize(this, new RealtimeService());
         // Do we need this set to false? Why would we need the messages saved?
         Fire.stream().getConfig().deleteMessagesOnReceipt = false;
+        Fire.stream().getConfig().emitEventForLastMessage = true;
         // Must instantiate the config instance here before we do anything else with it.
         Config.getInstance();
         // This is the number of milliseconds before a call that rings is cancelled due to the other user not responding.
