@@ -7,6 +7,7 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
+import com.callsdk.FirebaseAuthenticationPack.FirebaseAuthentication;
 import com.callsdk.FirebaseMessagingSenderPack.FirebaseMessageSender;
 import com.callsdk.NotificationPack.CallNotificationHandler;
 import com.callsdk.SIPMessagingPack.SIPMessageReceiver;
@@ -52,6 +53,7 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     protected static CallSetupData callSetupData = new CallSetupData();
     protected Query query;
     protected FirebaseAuth.AuthStateListener authStateListener;
+    protected FirebaseAuthentication firebaseAuthentication;
 
     // This Call Manager is a singleton.
     public static CallManager getInstance() {
@@ -104,11 +106,15 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         this.query = query;
     }
 
+    public void setFirebaseAuthenticator(FirebaseAuthentication firebaseAuthentication) {
+        this.firebaseAuthentication = firebaseAuthentication;
+        firebaseAuthentication.setFirebaseAuthStateListener();
+    }
+
     // The Call Manager is started when the Connect Activity starts. The firebase signalling has to
     // be start immediately so the app can listen for messages.
     public CallManager() {
         webRTC = new WebRTC();
-        setFirebaseAuthStateListener();
     }
 
     // This method is called by every activity that is launched so that messages from the CallManager can send messages to said activity.
@@ -149,8 +155,23 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         webRTC.createConnection(localVideoView, remoteVideoView, context, initiator, callType);
     }
 
+    public void onAuthStateChanged(FirebaseUser currentUser) {
+        if (currentUser != null) {
+            writeUserDataToFirebase(currentUser);
+            getThisUserCallUserObject(currentUser);
+            // If the app is started via the notification, the activityMessenger will be null.
+            if (activityMessenger != null) {
+                activityMessenger.messageFromCallManager(InternalMessage.Login, null);
+            }
+        } else {
+            if (activityMessenger != null) {
+                activityMessenger.messageFromCallManager(InternalMessage.Logout, null);
+            }
+        }
+    }
+
     // See my description on the firebase signaling.
-    private void setFirebaseAuthStateListener() {
+/*    private void setFirebaseAuthStateListener() {
         FirebaseAuth.getInstance().addAuthStateListener(new FirebaseAuth.AuthStateListener() {
             @Override
             public void onAuthStateChanged(@NonNull FirebaseAuth firebaseAuth) {
@@ -158,13 +179,18 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
                 if (currentUser != null) {
                     writeUserDataToFirebase(currentUser);
                     getThisUserCallUserObject(firebaseAuth);
-                    activityMessenger.messageFromCallManager(InternalMessage.Login, null);
+                    // If the app is started via the notification, the activityMessenger will be null.
+                    if (activityMessenger != null) {
+                        activityMessenger.messageFromCallManager(InternalMessage.Login, null);
+                    }
                 } else {
-                    activityMessenger.messageFromCallManager(InternalMessage.Logout, null);
+                    if (activityMessenger != null) {
+                        activityMessenger.messageFromCallManager(InternalMessage.Logout, null);
+                    }
                 }
             }
         });
-    }
+    }*/
 
     public void signOut(Context context) {
         // [START auth_fui_signout]
@@ -188,8 +214,8 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         }
     }
 
-    protected void getThisUserCallUserObject(FirebaseAuth mAuth) {
-        String thisUserUid = mAuth.getUid();
+    protected void getThisUserCallUserObject(FirebaseUser currentUser) {
+        String thisUserUid = currentUser.getUid();
         if (thisUserUid != null) {
             FirebaseDatabase.getInstance().getReference().child(Keys.FIRESTREAM_PROD_USERS).child(thisUserUid).addListenerForSingleValueEvent(new ValueEventListener() {
                 @Override
@@ -419,8 +445,4 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         Map<String, Object> map = null;
         activityMessenger.messageFromCallManager(InternalMessage.Start_Ringing_After_Notification, map);
     }
-
-/*    public void endService() {
-        MyFireBaseMessagingService
-    }*/
 }

@@ -189,6 +189,26 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                 // TODO: Change the way the Call Type coding works.
                 // callNotificationHandler.sendNotifications(usertoken, otherUserNameEditText.getText().toString(), userId.getText().toString(), "1");
                 callNotificationHandler.sendNotifications(usertoken, myUserName.getText().toString(), mAuth.getCurrentUser().getUid(), "1");
+
+                if (!callUserEditText.getText().toString().isEmpty()) {
+                    callType = 1;
+
+                    CallManager.getInstance().setOtherUserId(callUserEditText.getText().toString());
+                    CallManager.getInstance().sendMessageToStartCall(callType);
+
+                    initiator = true;
+
+                    Intent intent = new Intent(ConnectActivity.this, RingingActivity.class);
+                    // Call Type 1 means it is a video call, 2 would mean an audio call.
+                    intent.putExtra(Keys.CALL_TYPE, callType);
+                    intent.putExtra(Keys.INITIATOR, initiator);
+                    intent.putExtra(Keys.MY_USER_ID, myUserIdString);
+                    intent.putExtra(Keys.OTHER_USER, callUserEditText.getText().toString());
+                    Log.d(TAG, getString(R.string.start_call_receiver));
+                    startActivity(intent);
+                } else {
+                    showToast(getString(R.string.must_select_user_to_call));
+                }
             }
 
             @Override
