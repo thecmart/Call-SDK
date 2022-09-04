@@ -241,10 +241,6 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
         textViewModel.setText(Build.MODEL);
 
-        // The CallManager must be instantiated.
-        CallManager.getInstance();
-        CallManager.getInstance().setCurrentActivity(this);
-
         // Buttons are set.
         startAudioCallButton.setOnClickListener(connectListenerAudioCall);
         startVideoCallButton.setOnClickListener(connectListenerVideoCall);
@@ -254,6 +250,10 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         logoutButton.setOnClickListener(v -> signOut());
 
         checkPermissions();
+
+        // The CallManager must be instantiated.
+        CallManager.getInstance();
+        CallManager.getInstance().setCurrentActivity(this);
 
         this.callNotificationHandler = CallManager.getInstance().getCallNotificationHandlerInterface();
     }

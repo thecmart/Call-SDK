@@ -52,8 +52,8 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     protected CallNotificationHandler callNotificationHandler;
     protected static CallSetupData callSetupData = new CallSetupData();
     protected Query query;
-    protected FirebaseAuth.AuthStateListener authStateListener;
     protected FirebaseAuthentication firebaseAuthentication;
+    protected Map<String, Object> pendingActivityMessage = null;
 
     // This Call Manager is a singleton.
     public static CallManager getInstance() {
@@ -119,7 +119,13 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
 
     // This method is called by every activity that is launched so that messages from the CallManager can send messages to said activity.
     public void setCurrentActivity(ActivityMessageReceiver activityMessenger) {
+        // If message is waiting, send that one.
         this.activityMessenger = activityMessenger;
+        // If a message to start a call came in before the activity was launched, now is the time to send the activity that message.
+        if (pendingActivityMessage != null) {
+            activityMessenger.messageFromCallManager(InternalMessage.Start_Call, pendingActivityMessage);
+            pendingActivityMessage = null;
+        }
     }
 
     // This is triggered from the CallModel.
@@ -308,7 +314,13 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         map.put(Keys.OTHER_USER, otherUserId);
         map.put(Keys.CALL_TYPE, callType);
         setOtherUserId(otherUserId);
-        activityMessenger.messageFromCallManager(InternalMessage.Start_Call, map);
+        if (activityMessenger != null) {
+            activityMessenger.messageFromCallManager(InternalMessage.Start_Call, map);
+        }
+        else {
+            pendingActivityMessage = map;
+        }
+
     }
 
     @Override

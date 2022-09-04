@@ -237,13 +237,19 @@ public class WebRTC {
 
     // In response to receiving an answer SDP, the answer SDP is added to the session description.
     public void answerReceived(String sdp) {
-        peerConnection.setRemoteDescription(new SimpleSdpObserver(), new SessionDescription(SessionDescription.Type.ANSWER, sdp));
+        // If a message comes in as soon as the app starts, the peerConnection will still be null, therefore this if statement is needed.
+        if (peerConnection != null) {
+            peerConnection.setRemoteDescription(new SimpleSdpObserver(), new SessionDescription(SessionDescription.Type.ANSWER, sdp));
+        }
     }
 
     // Here the ICE candidates that are received are sent the the peer connection.
     public void iceCandidateReceived(HashMap<String, Object> currentIceCandidate) {
         Log.d(Keys.WEBRTCD, Keys.ICE_ADDED);
-        peerConnection.addIceCandidate(new IceCandidate((String) currentIceCandidate.get(Keys.ID), Integer.parseInt(currentIceCandidate.get(Keys.LABEL) + ""), (String) currentIceCandidate.get(Keys.SDP)));
+        // If a message comes in as soon as the app starts, the peerConnection will still be null, therefore this if statement is needed.
+        if (peerConnection != null) {
+            peerConnection.addIceCandidate(new IceCandidate((String) currentIceCandidate.get(Keys.ID), Integer.parseInt(currentIceCandidate.get(Keys.LABEL) + ""), (String) currentIceCandidate.get(Keys.SDP)));
+        }
     }
 
     // Triggered if the other caller ends the call.

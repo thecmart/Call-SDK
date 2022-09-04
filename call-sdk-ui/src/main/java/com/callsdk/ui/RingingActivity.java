@@ -72,6 +72,12 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       timeoutTime = Config.getInstance().getRingTimeoutTime();
 
       // Here we take all of the data from the intent and from the Call Manager
+
+      // WHY THE FUCK IS THIS NOT WORKING!?!?!?!?!?
+/*      if (CallManager.getInstance().getOtherCallUser() == null) {
+         finish();
+      }*/
+
       this.otherUserId = CallManager.getInstance().getOtherCallUser().getUid();
       Intent intent = getIntent();
       Integer callType = Integer.valueOf(intent.getIntExtra(Keys.CALL_TYPE, 1));
