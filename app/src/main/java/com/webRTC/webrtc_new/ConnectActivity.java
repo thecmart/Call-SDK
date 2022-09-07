@@ -695,6 +695,8 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             intent.putExtra(Keys.OTHER_USER, userId.getText().toString());
             Log.d(TAG, getString(R.string.offer_received) );
             startActivity(intent);
+        } else if (internalMessageEnum == InternalMessage.Call_Cancelled) {
+            Toast.makeText(this, "The call was cancelled by the caller", Toast.LENGTH_LONG).show();
         }
     }
 }

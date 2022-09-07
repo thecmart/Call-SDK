@@ -123,7 +123,8 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         this.activityMessenger = activityMessenger;
         // If a message to start a call came in before the activity was launched, now is the time to send the activity that message.
         if (pendingActivityMessage != null) {
-            activityMessenger.messageFromCallManager(InternalMessage.Start_Call, pendingActivityMessage);
+            InternalMessage internalMessage = (InternalMessage) pendingActivityMessage.get("InternalMessage");
+            activityMessenger.messageFromCallManager(internalMessage, pendingActivityMessage);
             pendingActivityMessage = null;
         }
     }
@@ -318,6 +319,7 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
             activityMessenger.messageFromCallManager(InternalMessage.Start_Call, map);
         }
         else {
+            map.put("InternalMessage", InternalMessage.Start_Call);
             pendingActivityMessage = map;
         }
 
@@ -375,7 +377,14 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         if (webRTC != null) {
             webRTC.remoteHangup();
         }
-        activityMessenger.messageFromCallManager(InternalMessage.Call_Cancelled, null);
+        if(activityMessenger != null) {
+            activityMessenger.messageFromCallManager(InternalMessage.Call_Cancelled, null);
+        }
+        else {
+            Map<String, Object> map = new HashMap<>();
+            map.put("InternalMessage", InternalMessage.Call_Cancelled);
+            pendingActivityMessage = map;
+        }
     }
 
     // END Call Ending methods.
