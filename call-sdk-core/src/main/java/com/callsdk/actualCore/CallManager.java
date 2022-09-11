@@ -54,6 +54,15 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     protected Query query;
     protected FirebaseAuthentication firebaseAuthentication;
     protected Map<String, Object> pendingActivityMessage = null;
+    protected Boolean currentlyOnCall = false;
+
+    public Boolean getCurrentlyOnCall() {
+        return currentlyOnCall;
+    }
+
+    public void setCurrentlyOnCall(Boolean currentlyOnCall) {
+        this.currentlyOnCall = currentlyOnCall;
+    }
 
     // This Call Manager is a singleton.
     public static CallManager getInstance() {
@@ -311,6 +320,11 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
 
     @Override
     public void onStartCallMessageReceived(String otherUserId, Integer callType) {
+        if (currentlyOnCall) {
+            sipMessageSender.declineCallBecauseBusy(otherUserId);
+            // send message that you are currently lon call.
+            return;
+        }
         Map<String, Object> map = new HashMap<>();
         map.put(Keys.OTHER_USER, otherUserId);
         map.put(Keys.CALL_TYPE, callType);
@@ -360,6 +374,11 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     @Override
     public void onRequestToSwitchToVideoCallCancelled() {
         activityMessenger.messageFromCallManager(InternalMessage.Request_To_Video_Call_Cancelled, null);
+    }
+
+    @Override
+    public void onDeclineCallUserBusyMessageReceived() {
+        activityMessenger.messageFromCallManager(InternalMessage.Call_Declined_User_Busy, null);
     }
 
     // END Messages to Activity.

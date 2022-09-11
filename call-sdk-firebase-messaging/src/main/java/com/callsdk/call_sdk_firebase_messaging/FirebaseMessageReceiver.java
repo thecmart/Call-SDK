@@ -130,6 +130,10 @@ public class FirebaseMessageReceiver {
             Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.request_switch_video_cancelled));
             messageReceiver.requestToVideoCallCancelled(message);
         }
+        else if (signalingType.equals(Keys.DECLINE_CALL_USER_BUSY) && messageReceiver != null) {
+            Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.other_user_busy_call_declined));
+            messageReceiver.declineCallUserBusyMessageReceived(message);
+        }
         else {
             Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.unknown_signalling_type) + signalingType );
         }

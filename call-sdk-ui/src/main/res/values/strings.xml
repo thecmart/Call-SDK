@@ -39,6 +39,7 @@
     <string name="username_taken">"That username is already taken, please select a new one."</string>
     <string name="call_ended">"Call Ended"</string>
     <string name="hangup">"Hang Up"</string>
+    <string name="call_declined_user_busy">"The person you are tring to reach is currently busy. Please try again later."</string>
 
     <string name="pref_speakerphone_key">speakerphone_preference</string>
     <string name="pref_speakerphone_title">Speakerphone.</string>
@@ -104,6 +105,7 @@
     <string name="remote_hangup">Remote hangup triggered</string>
     <string name="other_user_call_accepted">Call accepted by other user</string>
     <string name="other_user_call_declined">Call declined by other user</string>
+    <string name="other_user_busy_call_declined">Other userbusy, call declined</string>
     <string name="error_other_user_disconnected">Other user disconnected with error</string>
     <string name="other_user_call_cancelled">Call cancelled by other user</string>
     <string name="request_switch_to_video">Request to switch to video call received</string>

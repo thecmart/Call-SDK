@@ -5,6 +5,7 @@ public enum InternalMessage {
     // These are all of the internal message types.
     Call_Accepted,
     Call_Declined,
+    Call_Declined_User_Busy,
     Call_Cancelled,
     Remote_Hangup,
     Local_Hangup,

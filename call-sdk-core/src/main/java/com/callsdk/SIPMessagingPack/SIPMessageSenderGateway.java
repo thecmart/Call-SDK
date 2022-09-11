@@ -21,4 +21,6 @@ public interface SIPMessageSenderGateway {
     void videoCallRequestDeclined();
 
     void cancelRequestForVideoCall();
+
+    void declineCallBecauseBusy(String userId);
 }

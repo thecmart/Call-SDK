@@ -25,6 +25,7 @@ public class FirebaseCloudMessage {
         notification = new HashMap();
         notification.put("body", "you are a jerkoff");
         notification.put("title", "AAAAAAAAAAAA");
+        notification.put("sound", "bell_phone");
 
     }
 

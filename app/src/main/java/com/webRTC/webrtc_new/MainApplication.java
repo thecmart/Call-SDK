@@ -5,6 +5,8 @@ import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.Context;
+import android.media.AudioAttributes;
+import android.net.Uri;
 import android.os.Debug;
 
 import com.callsdk.actualCore.CallManager;
@@ -74,6 +76,14 @@ public class MainApplication extends Application {
 
         CallManager.getInstance().setFirebaseAuthenticator(new FirebaseAuthState());
 
+        Uri soundUri = Uri.parse("android.resource://" + getApplicationContext().getPackageName() + "/" + R.raw.bell_phone);
+
+        // Creating an Audio Attribute
+        AudioAttributes audioAttributes = new AudioAttributes.Builder()
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .setUsage(AudioAttributes.USAGE_ALARM)
+                .build();
+
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
             NotificationManager notificationManager = (NotificationManager) getSystemService(NotificationManager.class);
             NotificationChannel channel = new NotificationChannel("news", "news", NotificationManager.IMPORTANCE_HIGH);
@@ -82,8 +92,10 @@ public class MainApplication extends Application {
             channel.setVibrationPattern(new long[] { 1000, 2000, 3000, 4000, 5000 });
             channel.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
             channel.setDescription(Keys.CALL_NOTIFICATIONS);
-            // channel.setSound(soundUri, audioAttributes);
-            channel.enableLights(true); channel.enableVibration(true);
+            channel.setImportance(NotificationManager.IMPORTANCE_HIGH);
+            channel.setSound(soundUri,audioAttributes);
+            channel.enableLights(true);
+            channel.enableVibration(true);
             notificationManager.createNotificationChannel(channel);
         }
 

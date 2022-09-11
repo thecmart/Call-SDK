@@ -208,6 +208,9 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          startActivity(intent);
          finish();
       }
+      else if (internalMessageEnum == InternalMessage.Call_Declined_User_Busy) {
+         displayCallEndedMessage(getString(R.string.call_declined_user_busy));
+      }
    }
 
    // If there is some time delay between a call being accepted and the activity being switched to the
