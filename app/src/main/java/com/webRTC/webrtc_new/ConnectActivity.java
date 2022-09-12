@@ -30,7 +30,6 @@ import com.callsdk.actualCore.CallUser;
 import com.callsdk.actualCore.Config;
 import com.callsdk.actualCore.InternalMessage;
 import com.callsdk.actualCore.Keys;
-import com.callsdk.call_sdk_firebase_messaging.FirebaseMessageReceiver;
 import com.callsdk.call_sdk_ui.R;
 import com.callsdk.ui.RingingActivity;
 import com.firebase.ui.auth.AuthUI;
@@ -78,6 +77,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     protected FirebaseMessageSender firebaseMessageSender;
     protected CallNotificationHandler callNotificationHandler;
     protected String usernameDialogBoxText;
+    protected ArchLifecycleApp archLifeCycleapp = new ArchLifecycleApp();
 
     // This is the integer to check for permissions.
     private int CAMERA_PERMISSION_CODE = 0;
@@ -153,6 +153,8 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
         loginButton.setVisibility(View.VISIBLE);
         logoutButton.setVisibility(View.GONE);
+
+        getLifecycle().addObserver(archLifeCycleapp);
 
         CallManager.getInstance().setCurrentlyOnCall(false);
 

@@ -6,6 +6,10 @@ import android.content.Context;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
+import androidx.lifecycle.Lifecycle;
+import androidx.lifecycle.LifecycleObserver;
+import androidx.lifecycle.OnLifecycleEvent;
+import androidx.lifecycle.ProcessLifecycleOwner;
 
 import com.callsdk.FirebaseAuthenticationPack.FirebaseAuthentication;
 import com.callsdk.FirebaseMessagingSenderPack.FirebaseMessageSender;
@@ -34,7 +38,7 @@ import org.webrtc.SessionDescription;
 import java.util.HashMap;
 import java.util.Map;
 
-public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageReceiverGateway {
+public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageReceiverGateway, LifecycleObserver {
 
     protected CallDelegate callDelegate;
     private static final CallManager instance = new CallManager();
@@ -55,6 +59,7 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     protected FirebaseAuthentication firebaseAuthentication;
     protected Map<String, Object> pendingActivityMessage = null;
     protected Boolean currentlyOnCall = false;
+    protected Boolean appIsInForeground = false;
 
     public Boolean getCurrentlyOnCall() {
         return currentlyOnCall;
@@ -124,6 +129,24 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     // be start immediately so the app can listen for messages.
     public CallManager() {
         webRTC = new WebRTC();
+        ProcessLifecycleOwner.get().getLifecycle().addObserver(this);
+    }
+
+    @OnLifecycleEvent(Lifecycle.Event.ON_STOP)
+    public void onAppBackgrounded() {
+        Log.i(TAG, "APP IS IN BACKGROUND");
+        appIsInForeground = false;
+    }
+
+    @OnLifecycleEvent(Lifecycle.Event.ON_START)
+    public void onAppForegrounded() {
+        Log.i(TAG, "APP IS IN FOREGROUND");
+        appIsInForeground = true;
+        if (pendingActivityMessage != null && appIsInForeground && activityMessenger != null) {
+            InternalMessage internalMessage = (InternalMessage) pendingActivityMessage.get("InternalMessage");
+            activityMessenger.messageFromCallManager(internalMessage, pendingActivityMessage);
+            pendingActivityMessage = null;
+        };
     }
 
     // This method is called by every activity that is launched so that messages from the CallManager can send messages to said activity.
@@ -131,7 +154,7 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         // If message is waiting, send that one.
         this.activityMessenger = activityMessenger;
         // If a message to start a call came in before the activity was launched, now is the time to send the activity that message.
-        if (pendingActivityMessage != null) {
+        if (pendingActivityMessage != null && appIsInForeground) {
             InternalMessage internalMessage = (InternalMessage) pendingActivityMessage.get("InternalMessage");
             activityMessenger.messageFromCallManager(internalMessage, pendingActivityMessage);
             pendingActivityMessage = null;
@@ -329,7 +352,7 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         map.put(Keys.OTHER_USER, otherUserId);
         map.put(Keys.CALL_TYPE, callType);
         setOtherUserId(otherUserId);
-        if (activityMessenger != null) {
+        if (activityMessenger != null && appIsInForeground) {
             activityMessenger.messageFromCallManager(InternalMessage.Start_Call, map);
         }
         else {

@@ -76,6 +76,8 @@ public class MainApplication extends Application {
 
         CallManager.getInstance().setFirebaseAuthenticator(new FirebaseAuthState());
 
+        // PUSH NOTIFICATION CHANNEL CODE
+
         Uri soundUri = Uri.parse("android.resource://" + getApplicationContext().getPackageName() + "/" + R.raw.bell_phone);
 
         // Creating an Audio Attribute
