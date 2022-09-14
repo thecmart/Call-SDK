@@ -64,18 +64,20 @@ public class MyFireBaseMessagingService extends FirebaseMessagingService {
                 getResources().getInteger(R.integer.notificationId),
                 PendingIntent.FLAG_UPDATE_CURRENT);*//*
 
-        // Playing audio upon notification
-        Uri notificationUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE);
-        Ringtone r = RingtoneManager.getRingtone(getApplicationContext(), notificationUri);
-        r.play();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            r.setLooping(false);
-        }
 
         // Vibration
         Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
         long[] pattern = {100, 300, 300, 300};
         v.vibrate(pattern, -1);
+
+                // Playing audio upon notification
+        Uri soundUri = Uri.parse("android.resource://" + getApplicationContext().getPackageName() + "/" + R.raw.bell_phone);
+        // Uri notificationUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE);
+        Ringtone r = RingtoneManager.getRingtone(getApplicationContext(), soundUri);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            r.setLooping(false);
+        }
+        r.play();
 
 *//*        Map<String, String> map = remoteMessage.getData();
         String userName = map.get("userName");

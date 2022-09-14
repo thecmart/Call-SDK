@@ -77,7 +77,6 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     protected FirebaseMessageSender firebaseMessageSender;
     protected CallNotificationHandler callNotificationHandler;
     protected String usernameDialogBoxText;
-    protected ArchLifecycleApp archLifeCycleapp = new ArchLifecycleApp();
 
     // This is the integer to check for permissions.
     private int CAMERA_PERMISSION_CODE = 0;
@@ -153,8 +152,6 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
         loginButton.setVisibility(View.VISIBLE);
         logoutButton.setVisibility(View.GONE);
-
-        getLifecycle().addObserver(archLifeCycleapp);
 
         CallManager.getInstance().setCurrentlyOnCall(false);
 

@@ -2,6 +2,9 @@ package com.callsdk.call_sdk_notifications;
 
 import android.os.Debug;
 
+import com.callsdk.actualCore.CallManager;
+import com.google.firebase.auth.FirebaseAuth;
+
 import java.util.HashMap;
 
 public class FirebaseCloudMessage {
@@ -23,8 +26,8 @@ public class FirebaseCloudMessage {
         android.put("notification", androidNotification);
 
         notification = new HashMap();
-        notification.put("body", "you are a jerkoff");
-        notification.put("title", "AAAAAAAAAAAA");
+        notification.put("body", CallManager.getInstance().getOtherCallUser().getUsername());
+        notification.put("title", "INCOMING CALL");
         notification.put("sound", "bell_phone");
 
     }
