@@ -6,7 +6,12 @@ import android.content.Context;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
+import androidx.lifecycle.Lifecycle;
+import androidx.lifecycle.LifecycleObserver;
+import androidx.lifecycle.OnLifecycleEvent;
+import androidx.lifecycle.ProcessLifecycleOwner;
 
+import com.callsdk.FirebaseAuthenticationPack.FirebaseAuthentication;
 import com.callsdk.FirebaseMessagingSenderPack.FirebaseMessageSender;
 import com.callsdk.NotificationPack.CallNotificationHandler;
 import com.callsdk.SIPMessagingPack.SIPMessageReceiver;
@@ -33,7 +38,7 @@ import org.webrtc.SessionDescription;
 import java.util.HashMap;
 import java.util.Map;
 
-public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageReceiverGateway {
+public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageReceiverGateway, LifecycleObserver {
 
     protected CallDelegate callDelegate;
     private static final CallManager instance = new CallManager();
@@ -51,7 +56,18 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     protected CallNotificationHandler callNotificationHandler;
     protected static CallSetupData callSetupData = new CallSetupData();
     protected Query query;
-    protected FirebaseAuth.AuthStateListener authStateListener;
+    protected FirebaseAuthentication firebaseAuthentication;
+    protected Map<String, Object> pendingActivityMessage = null;
+    protected Boolean currentlyOnCall = false;
+    protected Boolean appIsInForeground = false;
+
+    public Boolean getCurrentlyOnCall() {
+        return currentlyOnCall;
+    }
+
+    public void setCurrentlyOnCall(Boolean currentlyOnCall) {
+        this.currentlyOnCall = currentlyOnCall;
+    }
 
     // This Call Manager is a singleton.
     public static CallManager getInstance() {
@@ -104,16 +120,45 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         this.query = query;
     }
 
+    public void setFirebaseAuthenticator(FirebaseAuthentication firebaseAuthentication) {
+        this.firebaseAuthentication = firebaseAuthentication;
+        firebaseAuthentication.setFirebaseAuthStateListener();
+    }
+
     // The Call Manager is started when the Connect Activity starts. The firebase signalling has to
     // be start immediately so the app can listen for messages.
     public CallManager() {
         webRTC = new WebRTC();
-        setFirebaseAuthStateListener();
+        ProcessLifecycleOwner.get().getLifecycle().addObserver(this);
+    }
+
+    @OnLifecycleEvent(Lifecycle.Event.ON_STOP)
+    public void onAppBackgrounded() {
+        Log.i(TAG, "APP IS IN BACKGROUND");
+        appIsInForeground = false;
+    }
+
+    @OnLifecycleEvent(Lifecycle.Event.ON_START)
+    public void onAppForegrounded() {
+        Log.i(TAG, "APP IS IN FOREGROUND");
+        appIsInForeground = true;
+        if (pendingActivityMessage != null && appIsInForeground && activityMessenger != null) {
+            InternalMessage internalMessage = (InternalMessage) pendingActivityMessage.get("InternalMessage");
+            activityMessenger.messageFromCallManager(internalMessage, pendingActivityMessage);
+            pendingActivityMessage = null;
+        };
     }
 
     // This method is called by every activity that is launched so that messages from the CallManager can send messages to said activity.
     public void setCurrentActivity(ActivityMessageReceiver activityMessenger) {
+        // If message is waiting, send that one.
         this.activityMessenger = activityMessenger;
+        // If a message to start a call came in before the activity was launched, now is the time to send the activity that message.
+        if (pendingActivityMessage != null && appIsInForeground) {
+            InternalMessage internalMessage = (InternalMessage) pendingActivityMessage.get("InternalMessage");
+            activityMessenger.messageFromCallManager(internalMessage, pendingActivityMessage);
+            pendingActivityMessage = null;
+        }
     }
 
     // This is triggered from the CallModel.
@@ -149,8 +194,23 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         webRTC.createConnection(localVideoView, remoteVideoView, context, initiator, callType);
     }
 
+    public void onAuthStateChanged(FirebaseUser currentUser) {
+        if (currentUser != null) {
+            writeUserDataToFirebase(currentUser);
+            getThisUserCallUserObject(currentUser);
+            // If the app is started via the notification, the activityMessenger will be null.
+            if (activityMessenger != null) {
+                activityMessenger.messageFromCallManager(InternalMessage.Login, null);
+            }
+        } else {
+            if (activityMessenger != null) {
+                activityMessenger.messageFromCallManager(InternalMessage.Logout, null);
+            }
+        }
+    }
+
     // See my description on the firebase signaling.
-    private void setFirebaseAuthStateListener() {
+/*    private void setFirebaseAuthStateListener() {
         FirebaseAuth.getInstance().addAuthStateListener(new FirebaseAuth.AuthStateListener() {
             @Override
             public void onAuthStateChanged(@NonNull FirebaseAuth firebaseAuth) {
@@ -158,13 +218,18 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
                 if (currentUser != null) {
                     writeUserDataToFirebase(currentUser);
                     getThisUserCallUserObject(firebaseAuth);
-                    activityMessenger.messageFromCallManager(InternalMessage.Login, null);
+                    // If the app is started via the notification, the activityMessenger will be null.
+                    if (activityMessenger != null) {
+                        activityMessenger.messageFromCallManager(InternalMessage.Login, null);
+                    }
                 } else {
-                    activityMessenger.messageFromCallManager(InternalMessage.Logout, null);
+                    if (activityMessenger != null) {
+                        activityMessenger.messageFromCallManager(InternalMessage.Logout, null);
+                    }
                 }
             }
         });
-    }
+    }*/
 
     public void signOut(Context context) {
         // [START auth_fui_signout]
@@ -188,8 +253,8 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         }
     }
 
-    protected void getThisUserCallUserObject(FirebaseAuth mAuth) {
-        String thisUserUid = mAuth.getUid();
+    protected void getThisUserCallUserObject(FirebaseUser currentUser) {
+        String thisUserUid = currentUser.getUid();
         if (thisUserUid != null) {
             FirebaseDatabase.getInstance().getReference().child(Keys.FIRESTREAM_PROD_USERS).child(thisUserUid).addListenerForSingleValueEvent(new ValueEventListener() {
                 @Override
@@ -278,11 +343,23 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
 
     @Override
     public void onStartCallMessageReceived(String otherUserId, Integer callType) {
+        if (currentlyOnCall) {
+            sipMessageSender.declineCallBecauseBusy(otherUserId);
+            // send message that you are currently lon call.
+            return;
+        }
         Map<String, Object> map = new HashMap<>();
         map.put(Keys.OTHER_USER, otherUserId);
         map.put(Keys.CALL_TYPE, callType);
         setOtherUserId(otherUserId);
-        activityMessenger.messageFromCallManager(InternalMessage.Start_Call, map);
+        if (activityMessenger != null && appIsInForeground) {
+            activityMessenger.messageFromCallManager(InternalMessage.Start_Call, map);
+        }
+        else {
+            map.put("InternalMessage", InternalMessage.Start_Call);
+            pendingActivityMessage = map;
+        }
+
     }
 
     @Override
@@ -322,6 +399,11 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         activityMessenger.messageFromCallManager(InternalMessage.Request_To_Video_Call_Cancelled, null);
     }
 
+    @Override
+    public void onDeclineCallUserBusyMessageReceived() {
+        activityMessenger.messageFromCallManager(InternalMessage.Call_Declined_User_Busy, null);
+    }
+
     // END Messages to Activity.
 
     // Call Ending methods.
@@ -337,7 +419,14 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         if (webRTC != null) {
             webRTC.remoteHangup();
         }
-        activityMessenger.messageFromCallManager(InternalMessage.Call_Cancelled, null);
+        if(activityMessenger != null) {
+            activityMessenger.messageFromCallManager(InternalMessage.Call_Cancelled, null);
+        }
+        else {
+            Map<String, Object> map = new HashMap<>();
+            map.put("InternalMessage", InternalMessage.Call_Cancelled);
+            pendingActivityMessage = map;
+        }
     }
 
     // END Call Ending methods.
@@ -413,5 +502,10 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         Map<String, Object> map = null;
         map.put("message", message);
         activityMessenger.messageFromCallManager(InternalMessage.Display_Toast, map);
+    }
+
+    public void startRingingAfterSendingNotification() {
+        Map<String, Object> map = null;
+        activityMessenger.messageFromCallManager(InternalMessage.Start_Ringing_After_Notification, map);
     }
 }

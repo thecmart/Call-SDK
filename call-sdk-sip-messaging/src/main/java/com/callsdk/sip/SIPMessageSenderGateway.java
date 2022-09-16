@@ -93,5 +93,12 @@ public class SIPMessageSenderGateway implements com.callsdk.SIPMessagingPack.SIP
         data.put(Keys.SIGNALING_TYPE, Keys.REQUEST_VIDEO_CALL_CANCELLED);
         firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
     }
+
+    public void declineCallBecauseBusy(String userId) {
+        Map<String, Object> data = new HashMap<>();
+        data.put(Keys.TYPE, Keys.MESSAGE);
+        data.put(Keys.SIGNALING_TYPE, Keys.DECLINE_CALL_USER_BUSY);
+        firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
+    }
 }
 

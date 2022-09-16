@@ -1,5 +1,7 @@
 package com.callsdk.ui;
 
+import android.app.NotificationManager;
+import android.app.Service;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
@@ -43,6 +45,20 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       // Check to see if I can do this without the call delegate.
       CallManager.getInstance().setCallDelegate(this);
 
+      NotificationManager mNotificationManager = (NotificationManager)
+              getSystemService(NOTIFICATION_SERVICE);
+      mNotificationManager.cancelAll();
+
+      Intent i = new Intent(this, Service.class);
+      i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
+/*      if(MyFirebaseMessagingService.activity != null) {
+         MyFirebaseMessagingService.activity.finish();
+      }*/
+      this.stopService(i);
+
+      // getApplicationContext().stopService(Intent(this, MyFireBaseMessagingService.class));
+
       ImageButton acceptRequestButton = findViewById(R.id.acceptRequestButton);
       ImageButton declineRequestButton = findViewById(R.id.decline_call_button);
       ImageButton cancelDialingButton = findViewById(R.id.cancel_call_button);
@@ -56,6 +72,12 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       timeoutTime = Config.getInstance().getRingTimeoutTime();
 
       // Here we take all of the data from the intent and from the Call Manager
+
+      // WHY THE FUCK IS THIS NOT WORKING!?!?!?!?!?
+/*      if (CallManager.getInstance().getOtherCallUser() == null) {
+         finish();
+      }*/
+
       this.otherUserId = CallManager.getInstance().getOtherCallUser().getUid();
       Intent intent = getIntent();
       Integer callType = Integer.valueOf(intent.getIntExtra(Keys.CALL_TYPE, 1));
@@ -185,6 +207,9 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          intent.putExtra(Keys.OTHER_USER, otherUserId);
          startActivity(intent);
          finish();
+      }
+      else if (internalMessageEnum == InternalMessage.Call_Declined_User_Busy) {
+         displayCallEndedMessage(getString(R.string.call_declined_user_busy));
       }
    }
 

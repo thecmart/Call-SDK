@@ -144,22 +144,22 @@
                     android:text="" />
 
                 <Button
-                    android:id="@+id/send_push_notification"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Send Push Notification" />
-
-                <Button
                     android:id="@+id/search"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Search" />
 
                 <Button
-                    android:id="@+id/reset_listener"
+                    android:id="@+id/send_push_notification_video"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="RESET FB LISTENER" />
+                    android:text="Push Notification Video Call" />
+
+                <Button
+                    android:id="@+id/send_push_notification_audio"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Push Notification Audio Call" />
 
             </LinearLayout>
         </LinearLayout>

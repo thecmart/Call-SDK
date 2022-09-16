@@ -5,7 +5,7 @@ import retrofit2.http.Body;
 import retrofit2.http.Headers;
 import retrofit2.http.POST;
 
-public interface APIService {
+public interface FirebaseMessagingRetrofitClient {
     @Headers(
             {
                     "Content-Type:application/json",
@@ -14,5 +14,5 @@ public interface APIService {
     )
 
     @POST("fcm/send")
-    Call<MyResponse> sendNotifcation(@Body NotificationSender body);
+    Call<MyResponse> sendNotifcation(@Body FirebaseCloudMessage body);
 }

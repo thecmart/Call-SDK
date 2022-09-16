@@ -33,16 +33,15 @@ public class FirebaseMessageReceiver {
 
     // The listener is created immediately upon the user logging in to firebase.
     public FirebaseMessageReceiver() {
-        setSender();
+        setReceiver();
     }
 
-    public void setSender () {
-        if (senderExists()) {
+    public void setReceiver() {
+        if (receiverExists()) {
             receiver.dispose();
         }
         receiver = Fire.stream().getSendableEvents().getMessages().pastAndNewEvents().observeOn(RX.main()).subscribe(messageEvent -> {
             if (messageEvent.isAdded()) {
-//                messageEvent.get().getBodyString("signaling-type");
                 Map<String, Object> message = messageEvent.get().getBody().get();
                 Object textObject = message.get(Keys.SIGNALING_TYPE);
                 if (textObject instanceof String) {
@@ -58,7 +57,7 @@ public class FirebaseMessageReceiver {
         Fire.stream().manage(receiver);
     }
 
-    public boolean senderExists() {
+    public boolean receiverExists() {
         if (receiver == null) {
             return false;
         } else {
@@ -130,6 +129,10 @@ public class FirebaseMessageReceiver {
         else if (signalingType.equals(Keys.REQUEST_VIDEO_CALL_CANCELLED) && messageReceiver != null) {
             Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.request_switch_video_cancelled));
             messageReceiver.requestToVideoCallCancelled(message);
+        }
+        else if (signalingType.equals(Keys.DECLINE_CALL_USER_BUSY) && messageReceiver != null) {
+            Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.other_user_busy_call_declined));
+            messageReceiver.declineCallUserBusyMessageReceived(message);
         }
         else {
             Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.unknown_signalling_type) + signalingType );
