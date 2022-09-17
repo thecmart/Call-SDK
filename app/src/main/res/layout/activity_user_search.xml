@@ -31,10 +31,16 @@
             android:minHeight="48dp" />
 
         <Button
-            android:id="@+id/search_button"
+            android:id="@+id/search_button_email"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Search" />
+            android:text="Search by Email" />
+
+        <Button
+            android:id="@+id/search_button_username"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Search by Username" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recycler_view"

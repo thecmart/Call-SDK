@@ -1,42 +1,12 @@
 package com.callsdk.call_sdk_notifications;
 
-import android.app.KeyguardManager;
-import android.app.Notification;
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
-import android.app.PendingIntent;
 import android.content.Context;
-import android.content.Intent;
-import android.database.Cursor;
-import android.graphics.BitmapFactory;
-import android.media.AudioAttributes;
-import android.media.AudioManager;
-import android.media.Ringtone;
-import android.media.RingtoneManager;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Debug;
-import android.os.PowerManager;
-import android.os.Vibrator;
-import android.provider.Settings;
 
-import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 
-import com.callsdk.actualCore.CallManager;
-import com.callsdk.actualCore.CallUser;
-import com.callsdk.actualCore.Config;
 import com.callsdk.actualCore.Keys;
-import com.callsdk.ui.RingingActivity;
-import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
 
 public class MyFireBaseMessagingService extends FirebaseMessagingService {
 

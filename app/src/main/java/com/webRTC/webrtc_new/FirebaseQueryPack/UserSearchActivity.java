@@ -25,7 +25,8 @@ import java.util.List;
 public class UserSearchActivity extends AppCompatActivity implements Query {
 
     protected EditText editText;
-    protected Button button;
+    protected Button emailSearchButton;
+    protected Button usernameSearchButton;
 
     protected RecyclerView recyclerView;
     protected UserListAdapter userListAdapter;
@@ -41,7 +42,8 @@ public class UserSearchActivity extends AppCompatActivity implements Query {
         setContentView(R.layout.activity_user_search);
 
         editText = findViewById(R.id.search_user_edit_text);
-        button = findViewById(R.id.search_button);
+        emailSearchButton = findViewById(R.id.search_button_email);
+        usernameSearchButton = findViewById(R.id.search_button_username);
         recyclerView = findViewById(R.id.recycler_view);
         callUsers = new ArrayList<>();
         userListAdapter = new UserListAdapter(this, callUsers);
@@ -49,10 +51,17 @@ public class UserSearchActivity extends AppCompatActivity implements Query {
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(userListAdapter);
 
-        button.setOnClickListener(view -> {
+        emailSearchButton.setOnClickListener(view -> {
             String searchString = editText.getText().toString().trim();
             DatabaseReference databaseReference = FirebaseDatabase.getInstance().getReference(Keys.FIRESTREAM_PROD_USERS);
             com.google.firebase.database.Query query = databaseReference.orderByChild(Keys.EMAIL).equalTo(searchString);
+            query.addListenerForSingleValueEvent(valueEventListener);
+        });
+
+        usernameSearchButton.setOnClickListener(view -> {
+            String searchString = editText.getText().toString().trim();
+            DatabaseReference databaseReference = FirebaseDatabase.getInstance().getReference(Keys.FIRESTREAM_PROD_USERS);
+            com.google.firebase.database.Query query = databaseReference.orderByChild(Keys.USERNAME).equalTo(searchString);
             query.addListenerForSingleValueEvent(valueEventListener);
         });
     }
@@ -75,4 +84,6 @@ public class UserSearchActivity extends AppCompatActivity implements Query {
 
         }
     };
+
+
 }
