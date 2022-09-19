@@ -1,5 +1,7 @@
 package com.callsdk.SIPMessagingPack;
 
+import java.util.HashMap;
+
 public interface SIPMessageReceiverGateway {
 
     // This interface transfers all of the messages from the SIPMessageReceiverGateway to the
@@ -27,4 +29,6 @@ public interface SIPMessageReceiverGateway {
     void onRequestToSwitchToVideoCallCancelled();
 
     void onDeclineCallUserBusyMessageReceived();
+
+    void onReportOtherUserOnlineMessageReceived(HashMap<String, Object> reportOtherUserOnlineMessage);
 }

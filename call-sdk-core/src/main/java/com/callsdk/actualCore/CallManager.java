@@ -3,6 +3,7 @@ package com.callsdk.actualCore;
 import static com.callsdk.actualCore.Keys.TAG;
 
 import android.content.Context;
+import android.os.CountDownTimer;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -25,7 +26,6 @@ import com.callsdk.actualUI.SurfaceViewWrapper;
 import com.callsdk.call_sdk_core.R;
 import com.callsdk.queryInterface.Query;
 import com.firebase.ui.auth.AuthUI;
-import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -60,6 +60,8 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     protected Map<String, Object> pendingActivityMessage = null;
     protected Boolean currentlyOnCall = false;
     protected Boolean appIsInForeground = false;
+    protected CountDownTimer onlineReportTimer;
+    protected CountDownTimer callTimeoutTimer;
 
     public Boolean getCurrentlyOnCall() {
         return currentlyOnCall;
@@ -67,6 +69,48 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
 
     public void setCurrentlyOnCall(Boolean currentlyOnCall) {
         this.currentlyOnCall = currentlyOnCall;
+        if (currentlyOnCall) {
+            runOnlineReportingAndChecking();
+        } else {
+            if (onlineReportTimer != null) {
+                onlineReportTimer.cancel();
+            }
+            if (callTimeoutTimer != null) {
+                callTimeoutTimer.cancel();
+            }
+        }
+    }
+
+    private void runOnlineReportingAndChecking() {
+        onlineReportTimer = new CountDownTimer(Config.getOnlineReportInterval(), 500) {
+            @Override
+            public void onTick(long millisUntilFinished) {
+
+            }
+
+            @Override
+            public void onFinish() {
+                if (currentlyOnCall) {
+                    reportBeingOnline();
+                    onlineReportTimer.start();
+                }
+            }
+        };
+
+        onlineReportTimer.start();
+
+        callTimeoutTimer = new CountDownTimer(Config.getOnlineCheckTimeoutTime(), 500) {
+            @Override
+            public void onTick(long millisUntilFinished) {
+
+            }
+
+            @Override
+            public void onFinish() {
+                activityMessenger.messageFromCallManager(InternalMessage.Connection_Failure, null);
+                hangup();
+            }
+        };
     }
 
     // This Call Manager is a singleton.
@@ -303,6 +347,11 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     // This is triggered from the Connect Activity when the user wants to start a call.
     public void sendMessageToStartCall(Integer callType) {
         sipMessageSender.sendMessageToStartCall(callType);
+        setCurrentlyOnCall(true);
+    }
+
+    public void reportBeingOnline() {
+        sipMessageSender.reportBeingOnline();
     }
 
     public void acceptCall() {
@@ -404,6 +453,17 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         activityMessenger.messageFromCallManager(InternalMessage.Call_Declined_User_Busy, null);
     }
 
+    @Override
+    public void onReportOtherUserOnlineMessageReceived(HashMap<String, Object> reportOtherUserOnlineMessage) {
+        String otherUserId = (String) reportOtherUserOnlineMessage.get(Keys.MY_USER_ID_KEY);
+        if (otherUserId != null && getOtherUserId() != null && callTimeoutTimer != null) {
+            if (otherUserId.equals(getOtherUserId())) {
+                callTimeoutTimer.cancel();
+                callTimeoutTimer.start();
+            }
+        }
+    }
+
     // END Messages to Activity.
 
     // Call Ending methods.
@@ -456,6 +516,7 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     // Triggered if you end the call.
     public void localHangupTriggered() {
         webRTC.localHangup();
+        hangup();
         activityMessenger.messageFromCallManager(InternalMessage.Local_Hangup, null);
     }
 

@@ -18,6 +18,7 @@ public enum InternalMessage {
     Request_To_Video_Call_Cancelled,
     Start_Ringing_After_Notification,
     Display_Toast,
+    Connection_Failure,
     Login,
     Logout
 }

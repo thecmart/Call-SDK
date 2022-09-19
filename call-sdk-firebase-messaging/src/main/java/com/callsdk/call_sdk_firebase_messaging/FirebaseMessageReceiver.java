@@ -82,13 +82,17 @@ public class FirebaseMessageReceiver {
             Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.ice_candidate_received));
             webRTCMessageReceiver.iceCandidateReceived(message);
         }
-        else if (signalingType.equals(Keys.OFFER_SDP) && webRTCMessageReceiver != null) {
-            Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.offer_sdp_received));
+        else if (signalingType.equals(Keys.ONLINE_REPORT) && webRTCMessageReceiver != null) {
+            Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.report_online_received));
             webRTCMessageReceiver.offerSDPReceived(message);
         }
         else if (signalingType.equals(Keys.ANSWER_SDP) && webRTCMessageReceiver != null) {
             Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.answer_sdp_received));
             webRTCMessageReceiver.answerSDPReceived(message);
+        }
+        else if (signalingType.equals(Keys.OFFER_SDP) && webRTCMessageReceiver != null) {
+            Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.offer_sdp_received));
+            messageReceiver.reportOtherUserOnlineReceived(message);
         }
         else if (signalingType.equals(Keys.START_CALL) && messageReceiver != null) {
             Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.start_call_message_received));

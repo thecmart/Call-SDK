@@ -14,6 +14,26 @@ public class Config {
     protected static String stunServer;
     protected static String connectActivity;
 
+    public static long getOnlineCheckTimeoutTime() {
+        return ONLINE_CHECK_TIMEOUT_TIME;
+    }
+
+    public static void setOnlineCheckTimeoutTime(long onlineCheckTimeoutTime) {
+        ONLINE_CHECK_TIMEOUT_TIME = onlineCheckTimeoutTime;
+    }
+
+    public static long getOnlineReportInterval() {
+        return ONLINE_REPORT_INTERVAL;
+    }
+
+    public static void setOnlineReportInterval(long onlineReportInterval) {
+        ONLINE_REPORT_INTERVAL = onlineReportInterval;
+    }
+
+    protected static long ONLINE_CHECK_TIMEOUT_TIME;
+    protected static long ONLINE_REPORT_INTERVAL;
+
+
     public static String getConnectActivity() {
         return connectActivity;
     }
@@ -74,6 +94,8 @@ public class Config {
     public static void setRingTimeoutTime(long TIMEOUT_TIME) {
         Config.RING_TIMEOUT_TIME = TIMEOUT_TIME;
     }
+
+
 
 
 }

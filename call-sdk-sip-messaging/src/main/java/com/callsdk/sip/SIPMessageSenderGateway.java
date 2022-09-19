@@ -29,6 +29,15 @@ public class SIPMessageSenderGateway implements com.callsdk.SIPMessagingPack.SIP
         firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
     }
 
+    @Override
+    public void reportBeingOnline() {
+        Map<String, Object> data = new HashMap<>();
+        data.put(Keys.TYPE, Keys.MESSAGE);
+        data.put(Keys.SIGNALING_TYPE, Keys.ONLINE_REPORT);
+        data.put(Keys.MY_USER_ID_KEY, Fire.stream().currentUserId());
+        firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
+    }
+
     public void notifyOtherUserReady() {
         Map<String, Object> data = new HashMap<>();
         data.put(Keys.SIGNALING_TYPE, Keys.NOTIFY_OTHER_USER_READY);

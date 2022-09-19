@@ -31,4 +31,6 @@ public interface SIPMessageReceiver {
     void requestToVideoCallCancelled(HashMap<String, Object> requestForVideoCallCancelled);
 
     void declineCallUserBusyMessageReceived(HashMap<String, Object> declineCallBusyMessage);
+
+    void reportOtherUserOnlineReceived(HashMap<String, Object> reportOtherUserOnline);
 }

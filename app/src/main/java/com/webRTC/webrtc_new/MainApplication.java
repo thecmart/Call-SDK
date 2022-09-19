@@ -7,7 +7,6 @@ import android.app.NotificationManager;
 import android.content.Context;
 import android.media.AudioAttributes;
 import android.net.Uri;
-import android.os.Debug;
 
 import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.Config;
@@ -15,7 +14,6 @@ import com.callsdk.actualCore.Keys;
 import com.callsdk.call_sdk_firebase_authentication.FirebaseAuthState;
 import com.callsdk.call_sdk_firebase_messaging.FirebaseMessageSender;
 import com.callsdk.call_sdk_notifications.CallNotificationHandler;
-import com.callsdk.call_sdk_notifications.MyFireBaseMessagingService;
 import com.callsdk.call_sdk_notifications.WebRTCNotificationManager;
 import com.callsdk.sip.SIPMessageReceiverGateway;
 import com.callsdk.sip.SIPMessageSenderGateway;
@@ -62,6 +60,10 @@ public class MainApplication extends Application {
         Config.setDefaultProfilePlaceholder(R.drawable.icn_100_profile);
         // This is the STUN Server that is used to generate the ICE candidates.
         Config.setStunServer("stun:stun.l.google.com:19302");
+        // This is the number of milliseconds it will take the app to declare the user offline if it does not receive any online report from the other user.
+        Config.setOnlineCheckTimeoutTime(15000);
+        // This is the number of milliseconds it will take the phone to send another online report to the other phone it is making a call to.
+        Config.setOnlineReportInterval(5000);
 
         CallManager.getInstance().setSIPMessageReceiverGateway(new SIPMessageReceiverGateway());
         CallManager.getInstance().setSIPMessageSenderGatewayInterface(new SIPMessageSenderGateway());

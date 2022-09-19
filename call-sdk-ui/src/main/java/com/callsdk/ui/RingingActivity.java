@@ -71,13 +71,6 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       timeTextView = findViewById(R.id.time_Text_View);
       timeoutTime = Config.getInstance().getRingTimeoutTime();
 
-      // Here we take all of the data from the intent and from the Call Manager
-
-      // WHY THE FUCK IS THIS NOT WORKING!?!?!?!?!?
-/*      if (CallManager.getInstance().getOtherCallUser() == null) {
-         finish();
-      }*/
-
       this.otherUserId = CallManager.getInstance().getOtherCallUser().getUid();
       Intent intent = getIntent();
       Integer callType = Integer.valueOf(intent.getIntExtra(Keys.CALL_TYPE, 1));
@@ -210,6 +203,10 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       }
       else if (internalMessageEnum == InternalMessage.Call_Declined_User_Busy) {
          displayCallEndedMessage(getString(R.string.call_declined_user_busy));
+      }
+      else if (internalMessageEnum == InternalMessage.Connection_Failure) {
+         timer.cancel();
+         displayCallEndedMessage(getString(R.string.connection_failure));
       }
    }
 

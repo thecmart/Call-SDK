@@ -120,4 +120,9 @@ public class SIPMessageReceiverGateway implements SIPMessageReceiver {
     public void declineCallUserBusyMessageReceived(HashMap<String, Object> declineCallBusyMessage) {
         SIPMessageReceiverGateway.onDeclineCallUserBusyMessageReceived();
     }
+
+    @Override
+    public void reportOtherUserOnlineReceived(HashMap<String, Object> reportOtherUserOnlineMessage) {
+        SIPMessageReceiverGateway.onReportOtherUserOnlineMessageReceived(reportOtherUserOnlineMessage);
+    }
 }

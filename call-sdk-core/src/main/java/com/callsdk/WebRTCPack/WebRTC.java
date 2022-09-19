@@ -262,7 +262,6 @@ public class WebRTC {
 
     // Triggered if you end the call.
     public void localHangup() {
-        CallManager.getInstance().hangup();
         if (peerConnection != null) {
             peerConnection.close();
         }

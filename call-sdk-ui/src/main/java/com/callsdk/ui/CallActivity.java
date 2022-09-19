@@ -144,10 +144,6 @@ public class CallActivity extends FragmentActivity implements ActivityMessageRec
         else if (internalMessageEnum == InternalMessage.Local_Hangup) {
             cancelTimer();
             displayCallEndedMessage(getString(R.string.call_locally_ended));
-/*            Intent intent = new Intent(CallActivity.this, Config.getConnectActivity());
-            intent.putExtra(Keys.HANGUP, Keys.LOCAL_HANGUP);
-            cancelTimer();
-            startActivity(intent);*/
         }
         else if (internalMessageEnum == InternalMessage.Request_To_Switch_To_Video_Call) {
             AudioCallFragment audioCallFragment = (AudioCallFragment) callFragment;
@@ -169,6 +165,9 @@ public class CallActivity extends FragmentActivity implements ActivityMessageRec
             videoCallFragment.setOtherUserId(otherUserId);
             callFragment = videoCallFragment;
             transaction.commit();
+        }
+        else if (internalMessageEnum == InternalMessage.Connection_Failure) {
+            displayCallEndedMessage(getString(R.string.connection_failure));
         }
     }
 
