@@ -529,7 +529,9 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     // The SDP is the session description protocol. These have to be exchanged before the call can happen.
     @Override
     public void onOfferSDPReceived(String sdp) {
-        webRTC.offerReceived(sdp);
+        if (sdp != null) {
+            webRTC.offerReceived(sdp);
+        }
     }
 
     @Override

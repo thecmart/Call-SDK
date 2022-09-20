@@ -193,6 +193,9 @@ public class CallActivity extends FragmentActivity implements ActivityMessageRec
                         new DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(DialogInterface dialog, int id) {
+                                if (callType == 1) {
+                                    videoCallFragment.releasePipRenderer();
+                                }
                                 finish();
                             }
                         })

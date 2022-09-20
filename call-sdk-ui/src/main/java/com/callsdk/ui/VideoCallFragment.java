@@ -289,4 +289,8 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
     protected void cancelTimer() {
         timer.cancel();
     }
+
+    protected void releasePipRenderer() {
+        pipRenderer.release();
+    }
 }
