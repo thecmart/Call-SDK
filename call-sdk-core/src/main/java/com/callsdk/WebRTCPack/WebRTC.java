@@ -44,6 +44,8 @@ public class WebRTC {
     public VideoCapturer videoCapturer;
     public AudioTrack localAudioTrack;
     private Integer callType;
+    public VideoTrack localVideoTrack;
+    public SurfaceViewWrapper localVideoView;
 
     // IDKWTF the EglBase is, but we apparently need it. The view objects in the VideoCallFragment need it in order to work.
 
@@ -56,6 +58,7 @@ public class WebRTC {
 
         this.context = context;
         this.callType = callType;
+        this.localVideoView = localVideoView;
         // The local video track only gets added if the callType = 1, I.E. If this is a video call.
         // That is why this variable is created here.
         VideoTrack localVideoTrack = null;
@@ -98,6 +101,7 @@ public class WebRTC {
 
             localVideoTrack = factory.createVideoTrack(Fire.stream().currentUserId() + Keys.VIDEO, videoSource);
             localVideoTrack.addSink(localVideoView);
+            this.localVideoTrack = localVideoTrack;
         }
 
         // Create peer connection.
@@ -256,6 +260,7 @@ public class WebRTC {
     public void remoteHangup() {
         if (peerConnection != null) {
             peerConnection.close();
+            endVideoCapture();
         }
         // Must remove the active call here once that is set up.
     }
@@ -264,6 +269,7 @@ public class WebRTC {
     public void localHangup() {
         if (peerConnection != null) {
             peerConnection.close();
+            endVideoCapture();
         }
         // Must remove the active call here once that is set up.
     }
@@ -271,6 +277,7 @@ public class WebRTC {
     public void clear() {
         if (peerConnection != null) {
             peerConnection.close();
+            endVideoCapture();
         }
     }
 
@@ -287,6 +294,13 @@ public class WebRTC {
         CallManager.getInstance().disconnectWithError();
         if (peerConnection != null) {
             peerConnection.close();
+            endVideoCapture();
+        }
+    }
+
+    private void endVideoCapture() {
+        if (localVideoTrack != null) {
+            localVideoTrack.removeSink(localVideoView);
         }
     }
 }
