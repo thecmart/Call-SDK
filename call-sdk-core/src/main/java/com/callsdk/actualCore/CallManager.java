@@ -42,7 +42,6 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
 
     protected CallDelegate callDelegate;
     private static final CallManager instance = new CallManager();
-    private String otherUserId;
     private CallUser otherCallUser;
     private CallUser myCallUserObject;
     // These two variables are used to receive messages from Firebase. I don't know why they are listed as being unused here.
@@ -208,7 +207,6 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     // This is triggered from the CallModel.
     public void initiateCall(String otherUserId, Boolean initiator, Integer callType, Context context, CallDelegate callDelegate) {
         webRTC.clear();
-        this.otherUserId = otherUserId;
         // Call type 1 is a video call. Call type 2 is an audio call. For the video call we need to add the views to the createConnection method.
         if (callType == 1) {
             SurfaceViewWrapper largeSurfaceViewWrapper = callDelegate.getSmallVideoView();
@@ -319,15 +317,6 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         }
     }
 
-    // Presently there is only one other user and the ID of him is stored here.
-    public void setOtherUserId(String otherUserId) {
-        this.otherUserId = otherUserId;
-    }
-
-    public String getOtherUserId() {
-        return otherUserId;
-    }
-
     public void setOtherCallUser(CallUser callUser) {
         this.otherCallUser = callUser;
     }
@@ -391,16 +380,16 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     // Messages to Activity:
 
     @Override
-    public void onStartCallMessageReceived(String otherUserId, Integer callType) {
+    public void onStartCallMessageReceived(Integer callType) {
         if (currentlyOnCall) {
+            String otherUserId = CallManager.getInstance().getOtherCallUser().getUid();
             sipMessageSender.declineCallBecauseBusy(otherUserId);
             // send message that you are currently lon call.
             return;
         }
         Map<String, Object> map = new HashMap<>();
-        map.put(Keys.OTHER_USER, otherUserId);
+        map.put(Keys.OTHER_USER, getOtherCallUser().getUid());
         map.put(Keys.CALL_TYPE, callType);
-        setOtherUserId(otherUserId);
         if (activityMessenger != null && appIsInForeground) {
             activityMessenger.messageFromCallManager(InternalMessage.Start_Call, map);
         }
@@ -456,8 +445,8 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     @Override
     public void onReportOtherUserOnlineMessageReceived(HashMap<String, Object> reportOtherUserOnlineMessage) {
         String otherUserId = (String) reportOtherUserOnlineMessage.get(Keys.MY_USER_ID_KEY);
-        if (otherUserId != null && getOtherUserId() != null && callTimeoutTimer != null) {
-            if (otherUserId.equals(getOtherUserId())) {
+        if (otherUserId != null && CallManager.getInstance().otherCallUser != null && callTimeoutTimer != null) {
+            if (otherUserId.equals(CallManager.getInstance().getOtherCallUser().getUid())) {
                 callTimeoutTimer.cancel();
                 callTimeoutTimer.start();
             }

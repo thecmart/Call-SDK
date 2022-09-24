@@ -8,7 +8,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
-import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -55,22 +54,15 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-
 public class ConnectActivity extends AppCompatActivity implements ActivityMessageReceiver {
 
     protected static final String TAG = "ConnectActivity";
     protected Boolean initiator;
     protected FirebaseAuth mAuth;
     protected TextView otherUserNameEditText;
-    protected TextView textViewModel;
-    protected TextView myUserId;
     protected TextView myUserName;
     protected String myUserIdString;
-    protected EditText callUserEditText;
     protected Integer callType = 1;
-    protected EditText title;
-    protected EditText message;
-    protected EditText userId;
     protected boolean usernameExists;
     protected Button loginButton;
     protected Button logoutButton;
@@ -134,18 +126,10 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_connect);
 
-        callUserEditText = findViewById(R.id.user_to_be_called);
         otherUserNameEditText = findViewById(R.id.other_user_name);
-        textViewModel = findViewById(R.id.model);
-        myUserId = findViewById(R.id.your_user_id);
         myUserName = findViewById(R.id.your_user_name);
         loginButton = findViewById(R.id.loginButton);
         logoutButton = findViewById(R.id.logoutButton);
-        Button startVideoCallButton = findViewById(R.id.start_video_call);
-        Button startAudioCallButton = findViewById(R.id.start_audio_call);
-        title = findViewById(R.id.titleId);
-        message = findViewById(R.id.messageId);
-        userId = findViewById(R.id.userId);
         Button sendPushNotificationVideo = findViewById(R.id.send_push_notification_video);
         Button search = findViewById(R.id.search);
         Button sendPushNotificationAudio = findViewById(R.id.send_push_notification_audio);
@@ -157,7 +141,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
         this.firebaseMessageSender = CallManager.getInstance().getFirebaseMessageSenderInterface();
 
-        sendPushNotificationAudio.setOnClickListener(view -> FirebaseDatabase.getInstance().getReference().child(Keys.TOKENS).child(userId.getText().toString().trim()).addListenerForSingleValueEvent(new ValueEventListener() {
+        sendPushNotificationAudio.setOnClickListener(view -> FirebaseDatabase.getInstance().getReference().child(Keys.TOKENS).child(CallManager.getInstance().getOtherCallUser().getUid()).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 String usertoken = dataSnapshot.getValue(String.class);
@@ -166,10 +150,10 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                 // callNotificationHandler.sendNotifications(usertoken, otherUserNameEditText.getText().toString(), userId.getText().toString(), "1");
                 callNotificationHandler.sendNotifications(usertoken, myUserName.getText().toString(), mAuth.getCurrentUser().getUid(), "2");
 
-                if (!callUserEditText.getText().toString().isEmpty()) {
+                if (!CallManager.getInstance().getOtherCallUser().getUid().isEmpty()) {
                     callType = 2;
 
-                    CallManager.getInstance().setOtherUserId(callUserEditText.getText().toString());
+                    // CallManager.getInstance().setOtherUserId(callUserEditText.getText().toString());
                     CallManager.getInstance().sendMessageToStartCall(callType);
 
                     initiator = true;
@@ -179,7 +163,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                     intent.putExtra(Keys.CALL_TYPE, callType);
                     intent.putExtra(Keys.INITIATOR, initiator);
                     intent.putExtra(Keys.MY_USER_ID, myUserIdString);
-                    intent.putExtra(Keys.OTHER_USER, callUserEditText.getText().toString());
+                    intent.putExtra(Keys.OTHER_USER, CallManager.getInstance().getOtherCallUser().getUid());
                     Log.d(TAG, getString(R.string.start_call_receiver));
                     startActivity(intent);
                 } else {
@@ -205,7 +189,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
         // https://fcm.googleapis.com/
         // https://fcm.googleapis.com/fcm/send/
-        sendPushNotificationVideo.setOnClickListener(view -> FirebaseDatabase.getInstance().getReference().child(Keys.TOKENS).child(userId.getText().toString().trim()).addListenerForSingleValueEvent(new ValueEventListener() {
+        sendPushNotificationVideo.setOnClickListener(view -> FirebaseDatabase.getInstance().getReference().child(Keys.TOKENS).child(CallManager.getInstance().getOtherCallUser().getUid()).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 String usertoken = dataSnapshot.getValue(String.class);
@@ -214,10 +198,9 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                 // callNotificationHandler.sendNotifications(usertoken, otherUserNameEditText.getText().toString(), userId.getText().toString(), "1");
                 callNotificationHandler.sendNotifications(usertoken, myUserName.getText().toString(), mAuth.getCurrentUser().getUid(), "1");
 
-                if (!callUserEditText.getText().toString().isEmpty()) {
+                if (!CallManager.getInstance().getOtherCallUser().getUid().isEmpty()) {
                     callType = 1;
 
-                    CallManager.getInstance().setOtherUserId(callUserEditText.getText().toString());
                     CallManager.getInstance().sendMessageToStartCall(callType);
 
                     initiator = true;
@@ -227,7 +210,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
                     intent.putExtra(Keys.CALL_TYPE, callType);
                     intent.putExtra(Keys.INITIATOR, initiator);
                     intent.putExtra(Keys.MY_USER_ID, myUserIdString);
-                    intent.putExtra(Keys.OTHER_USER, callUserEditText.getText().toString());
+                    intent.putExtra(Keys.OTHER_USER, CallManager.getInstance().getOtherCallUser().getUid());
                     Log.d(TAG, getString(R.string.start_call_receiver));
                     startActivity(intent);
                 } else {
@@ -249,25 +232,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
         mAuth = FirebaseAuth.getInstance();
 
-        String otherUserSelected = getIntent().getStringExtra(Keys.USER_SELECTED);
-        if (otherUserSelected != null) {
-
-            String userToBeCalled = CallManager.getInstance().getOtherCallUser().getUid();
-            String nameToBeCalled = CallManager.getInstance().getOtherCallUser().getUsername();
-            callUserEditText.setText(userToBeCalled);
-            otherUserNameEditText.setText(nameToBeCalled);
-            CallManager.getInstance().setOtherUserId(userToBeCalled);
-            // This is a test to send the push notification.
-            userId.setText(userToBeCalled);
-        }
-
         getAndPresentMessage();
-
-        textViewModel.setText(Build.MODEL);
-
-        // Buttons are set.
-        startAudioCallButton.setOnClickListener(connectListenerAudioCall);
-        startVideoCallButton.setOnClickListener(connectListenerVideoCall);
 
         loginButton.setOnClickListener(v -> createSignInIntent());
 
@@ -277,6 +242,8 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
 
         // The CallManager must be instantiated.
         CallManager.getInstance();
+
+        // Now we can tell the Call Manager that this is the currently running activity.
         CallManager.getInstance().setCurrentActivity(this);
 
         this.callNotificationHandler = CallManager.getInstance().getCallNotificationHandlerInterface();
@@ -287,8 +254,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         String hangup = getIntent().getStringExtra(Keys.HANGUP);
         if (hangup != null) {
 
-            callUserEditText.setText(CallManager.getInstance().getOtherUserId());
-            getUserNameForUID(CallManager.getInstance().getOtherUserId());
+            getUserNameForUID(CallManager.getInstance().getOtherCallUser().getUsername());
             checkIfUserHasUsername();
 
             if (hangup.equals(Keys.REMOTE_HANGUP))
@@ -363,63 +329,9 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         otherUserNameEditText.setText(userName);
     }
 
-    // The otherUserId is derived from the actual edit text, so that you can manually enter who you
-    // would like to call if you know their ID.
-    private final OnClickListener connectListenerVideoCall = new OnClickListener() {
-        @Override
-        public void onClick(View view) {
-
-            if (!callUserEditText.getText().toString().isEmpty()) {
-                callType = 1;
-
-                CallManager.getInstance().setOtherUserId(callUserEditText.getText().toString());
-                CallManager.getInstance().sendMessageToStartCall(callType);
-
-                initiator = true;
-
-                Intent intent = new Intent(ConnectActivity.this, RingingActivity.class);
-                // Call Type 1 means it is a video call, 2 would mean an audio call.
-                intent.putExtra(Keys.CALL_TYPE, callType);
-                intent.putExtra(Keys.INITIATOR, initiator);
-                intent.putExtra(Keys.MY_USER_ID, myUserIdString);
-                intent.putExtra(Keys.OTHER_USER, callUserEditText.getText().toString());
-                Log.d(TAG, getString(R.string.start_call_receiver));
-                startActivity(intent);
-            } else {
-                showToast(getString(R.string.must_select_user_to_call));
-            }
-        }
-    };
-
     private void showToast(String message) {
         Toast.makeText(this, message, Toast.LENGTH_LONG).show();
     }
-
-    private final OnClickListener connectListenerAudioCall = new OnClickListener() {
-        @Override
-        public void onClick(View view) {
-
-            if (!callUserEditText.getText().toString().isEmpty()) {
-                callType = 2;
-
-                CallManager.getInstance().setOtherUserId(callUserEditText.getText().toString());
-                CallManager.getInstance().sendMessageToStartCall(callType);
-
-                initiator = true;
-
-                Intent intent = new Intent(ConnectActivity.this, RingingActivity.class);
-                // Call Type 1 means it is a video call, 2 would mean an audio call.
-                intent.putExtra(Keys.CALL_TYPE, callType);
-                intent.putExtra(Keys.INITIATOR, initiator);
-                intent.putExtra(Keys.MY_USER_ID, myUserIdString);
-                intent.putExtra(Keys.OTHER_USER, callUserEditText.getText().toString());
-                Log.d(TAG, getString(R.string.start_call_receiver));
-                startActivity(intent);
-            } else {
-                showToast(getString(R.string.must_select_user_to_call));
-            }
-        }
-    };
 
     protected void signOut() {
         CallManager.getInstance().signOut(this.getApplicationContext());
@@ -478,12 +390,10 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     protected void updateUI(@Nullable FirebaseUser user, @Nullable String username) {
         if (user != null) {
             myUserIdString = user.getUid();
-            myUserId.setText(myUserIdString);
             myUserName.setText(username);
             toggleLoginButtons(true);
         } else {
             myUserIdString = null;
-            myUserId.setText("");
             myUserName.setText("");
             toggleLoginButtons(false);
         }
@@ -712,13 +622,12 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         } else if (internalMessageEnum == InternalMessage.Logout) {
             updateUI(null, null);
         } else if (internalMessageEnum == InternalMessage.Start_Ringing_After_Notification) {
-            CallManager.getInstance().setOtherUserId(callUserEditText.getText().toString());
             Intent intent = new Intent(ConnectActivity.this, RingingActivity.class);
             Integer callType = (Integer) map.get(Keys.CALL_TYPE);
             intent.putExtra(Keys.CALL_TYPE, callType);
             intent.putExtra(Keys.INITIATOR, initiator);
             intent.putExtra(Keys.MY_USER_ID, myUserIdString);
-            intent.putExtra(Keys.OTHER_USER, userId.getText().toString());
+            intent.putExtra(Keys.OTHER_USER, CallManager.getInstance().getOtherCallUser().getUid());
             Log.d(TAG, getString(R.string.offer_received) );
             // Shouldn't this be false?
             initiator = true;

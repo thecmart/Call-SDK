@@ -8,7 +8,7 @@ public interface SIPMessageReceiverGateway {
     // Call Manager. SIP means Session Information Protocol. These are all of the
     // messages that involve the call being set up and managed.
 
-    void onStartCallMessageReceived(String otherUserId, Integer callType);
+    void onStartCallMessageReceived(Integer callType);
 
     void onOtherUserReadyMessageReceived();
 

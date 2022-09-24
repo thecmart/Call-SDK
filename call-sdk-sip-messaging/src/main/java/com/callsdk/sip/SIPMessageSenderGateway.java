@@ -14,7 +14,7 @@ public class SIPMessageSenderGateway implements com.callsdk.SIPMessagingPack.SIP
     FirebaseMessageSender firebaseMessageSender = new FirebaseMessageSender();
 
     protected String otherUserId() {
-        return CallManager.getInstance().getOtherUserId();
+        return CallManager.getInstance().getOtherCallUser().getUid();
     }
 
     // Here the data that is to be sent to the other user is packaged for the firebase sending method.

@@ -54,7 +54,7 @@ public class SIPMessageReceiverGateway implements SIPMessageReceiver {
             CallManager.getInstance();
             CallManager.getInstance().setOtherCallUser(otherUser);
         }
-        SIPMessageReceiverGateway.onStartCallMessageReceived(otherUserId, callType);
+        SIPMessageReceiverGateway.onStartCallMessageReceived(callType);
     }
 
     @Override

@@ -84,6 +84,4 @@ public class UserSearchActivity extends AppCompatActivity implements Query {
 
         }
     };
-
-
 }

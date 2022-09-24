@@ -14,7 +14,7 @@ public class WebRTCMessageSenderGateway implements com.callsdk.WebRTCMessagingPa
     protected FirebaseMessageSender firebaseMessageSender = new FirebaseMessageSender();
 
     public String otherUserId() {
-        return CallManager.getInstance().getOtherUserId();
+        return CallManager.getInstance().getOtherCallUser().getUid();
     }
 
     // Here the WebRTC data that is to be sent to the other user is packaged for the firebase sender method.
