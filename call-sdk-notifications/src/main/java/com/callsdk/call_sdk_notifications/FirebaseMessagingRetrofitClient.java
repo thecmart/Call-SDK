@@ -14,6 +14,6 @@ public interface FirebaseMessagingRetrofitClient {
     )
 
     @POST("fcm/send")
-    Call<MyResponse> sendNotifcation(@Body FirebaseCloudMessage body);
+    Call<MyResponse> sendNotification(@Body FirebaseCloudMessage body);
 
 }

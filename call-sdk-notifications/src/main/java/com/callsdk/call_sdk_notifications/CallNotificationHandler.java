@@ -24,7 +24,7 @@ public class CallNotificationHandler implements com.callsdk.NotificationPack.Cal
         pushNotificationPayloadHashmap.put("email", email);
 
         FirebaseCloudMessage firebaseCloudMessage = new FirebaseCloudMessage(usertoken);
-        firebaseMessagingRetrofitClient.sendNotifcation(firebaseCloudMessage).enqueue(new Callback<MyResponse>() {
+        firebaseMessagingRetrofitClient.sendNotification(firebaseCloudMessage).enqueue(new Callback<MyResponse>() {
             @Override
             public void onResponse(Call<MyResponse> call, Response<MyResponse> response) {
                 if (response.code() == 200) {
