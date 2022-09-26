@@ -15,6 +15,7 @@ import androidx.lifecycle.ProcessLifecycleOwner;
 import com.callsdk.FirebaseAuthenticationPack.FirebaseAuthentication;
 import com.callsdk.FirebaseMessagingSenderPack.FirebaseMessageSender;
 import com.callsdk.NotificationPack.CallNotificationHandler;
+import com.callsdk.NotificationPack.FirebaseTokenProcessor;
 import com.callsdk.SIPMessagingPack.SIPMessageReceiver;
 import com.callsdk.SIPMessagingPack.SIPMessageReceiverGateway;
 import com.callsdk.SIPMessagingPack.SIPMessageSenderGateway;
@@ -44,7 +45,6 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     private static final CallManager instance = new CallManager();
     private CallUser otherCallUser;
     private CallUser myCallUserObject;
-    // These two variables are used to receive messages from Firebase. I don't know why they are listed as being unused here.
     protected SIPMessageReceiver sipMessageReceiver;
     protected WebRTCMessageReceiver webRTCMessageReceiver;
     protected SIPMessageSenderGateway sipMessageSender;
@@ -53,9 +53,9 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     private ActivityMessageReceiver activityMessenger;
     protected FirebaseMessageSender firebaseMessageSender;
     protected CallNotificationHandler callNotificationHandler;
-    protected static CallSetupData callSetupData = new CallSetupData();
     protected Query query;
     protected FirebaseAuthentication firebaseAuthentication;
+    protected FirebaseTokenProcessor firebaseTokenProcessor;
     protected Map<String, Object> pendingActivityMessage = null;
     protected Boolean currentlyOnCall = false;
     protected Boolean appIsInForeground = false;
@@ -80,6 +80,19 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         }
     }
 
+    public FirebaseTokenProcessor getFirebaseTokenProcessor() {
+        return firebaseTokenProcessor;
+    }
+
+    public void setFirebaseTokenProcessor(FirebaseTokenProcessor firebaseTokenProcessor) {
+        this.firebaseTokenProcessor = firebaseTokenProcessor;
+    }
+
+    public void updateToken() {
+        firebaseTokenProcessor.updateToken();
+    }
+
+    // If a call is currently active, this method will report to the other user that it is online continuously until the call ends.
     private void runOnlineReportingAndChecking() {
         onlineReportTimer = new CountDownTimer(Config.getOnlineReportInterval(), 500) {
             @Override
@@ -98,6 +111,7 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
 
         onlineReportTimer.start();
 
+        // If during the call the app gets no response from the other user, it will assume that user if offline after a ser amount of time.
         callTimeoutTimer = new CountDownTimer(Config.getOnlineCheckTimeoutTime(), 500) {
             @Override
             public void onTick(long millisUntilFinished) {
@@ -115,10 +129,6 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     // This Call Manager is a singleton.
     public static CallManager getInstance() {
         return instance;
-    }
-
-    public static CallSetupData getCallSetupData() {
-        return callSetupData;
     }
 
     public void setFirebaseMessageSenderInterface(FirebaseMessageSender firebaseMessageSender) {
@@ -181,6 +191,7 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         appIsInForeground = false;
     }
 
+    // If the app switches from background to foreground, the app must pull the last message it has received.
     @OnLifecycleEvent(Lifecycle.Event.ON_START)
     public void onAppForegrounded() {
         Log.i(TAG, "APP IS IN FOREGROUND");
@@ -251,50 +262,30 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         }
     }
 
-    // See my description on the firebase signaling.
-/*    private void setFirebaseAuthStateListener() {
-        FirebaseAuth.getInstance().addAuthStateListener(new FirebaseAuth.AuthStateListener() {
-            @Override
-            public void onAuthStateChanged(@NonNull FirebaseAuth firebaseAuth) {
-                FirebaseUser currentUser = firebaseAuth.getCurrentUser();
-                if (currentUser != null) {
-                    writeUserDataToFirebase(currentUser);
-                    getThisUserCallUserObject(firebaseAuth);
-                    // If the app is started via the notification, the activityMessenger will be null.
-                    if (activityMessenger != null) {
-                        activityMessenger.messageFromCallManager(InternalMessage.Login, null);
-                    }
-                } else {
-                    if (activityMessenger != null) {
-                        activityMessenger.messageFromCallManager(InternalMessage.Logout, null);
-                    }
-                }
-            }
-        });
-    }*/
-
     public void signOut(Context context) {
         // [START auth_fui_signout]
         AuthUI.getInstance().signOut(context);
         // [END auth_fui_signout]
     }
 
+    // You can add a response to the error if you want.
     private void writeUserDataToFirebase(FirebaseUser currentUser) {
         if(currentUser.getEmail() != null) {
             firebaseMessageSender.setEmailInFirebase(currentUser.getEmail());
         } else {
-            // TODO: Send Error Message!
+            // TODO: Send Error Message to activity if needed.
             // Toast.makeText(this, getString(R.string.email_is_null), Toast.LENGTH_LONG).show();
         }
 
         if(currentUser.getUid() != null) {
             firebaseMessageSender.setUidInFirebase(currentUser.getUid());
         } else {
-            // TODO: Send Error Message!
+            // TODO: Send Error Message to activity if needed.
             // Toast.makeText(this, getString(R.string.email_is_null), Toast.LENGTH_LONG).show();
         }
     }
 
+    // You can add a response to the error if you want.
     protected void getThisUserCallUserObject(FirebaseUser currentUser) {
         String thisUserUid = currentUser.getUid();
         if (thisUserUid != null) {
@@ -307,13 +298,12 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
 
                 @Override
                 public void onCancelled(@NonNull DatabaseError databaseError) {
-                    // TODO: Send Error Message!
-                    // Log.d(TAG, getString(R.string.call_user_is_null));
+                    // Send Error Message to activity if needed.
                 }
             });
         }
         else {
-            //TODO: Null Check
+            // Here you can respond to the event that the current user is null if you want.
         }
     }
 
@@ -407,7 +397,6 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
 
     @Override
     public void onHangupMessageReceived() {
-        // "Remote hangup triggered"
         Log.d(TAG, Config.getContext().getString(R.string.remote_hangup_triggered));
         remoteHangupTriggered();
     }
@@ -556,8 +545,10 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
         activityMessenger.messageFromCallManager(InternalMessage.Display_Toast, map);
     }
 
-    public void startRingingAfterSendingNotification() {
-        Map<String, Object> map = null;
-        activityMessenger.messageFromCallManager(InternalMessage.Start_Ringing_After_Notification, map);
+    public void startRingingAfterSendingNotification(String callType) {
+        Map<String, Object> map = new HashMap<>();
+        map.put(Keys.OTHER_USER, getOtherCallUser().getUid());
+        map.put(Keys.CALL_TYPE, callType);
+        activityMessenger.messageFromCallManager(InternalMessage.Start_Ringing_After_Sending_Notification, map);
     }
 }

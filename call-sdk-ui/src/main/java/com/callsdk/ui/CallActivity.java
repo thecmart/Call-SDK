@@ -121,25 +121,14 @@ public class CallActivity extends FragmentActivity implements ActivityMessageRec
         if (internalMessageEnum == InternalMessage.Disconnect_With_Remote_Error) {
             cancelTimer();
             displayCallEndedMessage(getString(R.string.call_ended_by_other_user_because_of_error));
-/*            Intent intent = new Intent(CallActivity.this, Config.getConnectActivity());
-            intent.putExtra(Keys.HANGUP, Keys.DISCONNECT_WITH_REMOTE_ERROR);
-            cancelTimer();
-            startActivity(intent);*/
         }
         else if (internalMessageEnum == InternalMessage.Disconnect_With_Local_Error) {
             cancelTimer();
             displayCallEndedMessage(getString(R.string.call_ended_because_of_error));
-/*            Intent intent = new Intent(CallActivity.this, Config.getConnectActivity());
-            intent.putExtra(Keys.HANGUP, Keys.DISCONNECT_WITH_LOCAL_ERROR);
-            cancelTimer();
-            startActivity(intent);*/
         }
         else if (internalMessageEnum == InternalMessage.Remote_Hangup) {
             cancelTimer();
             displayCallEndedMessage(getString(R.string.call_remotely_ended));
-/*            Intent intent = new Intent(CallActivity.this, Config.getConnectActivity());
-            intent.putExtra(Keys.HANGUP, Keys.REMOTE_HANGUP);
-            startActivity(intent);*/
         }
         else if (internalMessageEnum == InternalMessage.Local_Hangup) {
             cancelTimer();

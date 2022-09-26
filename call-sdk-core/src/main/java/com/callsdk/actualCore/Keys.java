@@ -6,7 +6,6 @@ public class Keys {
     public static final String TAG = "CallRTCClient";
     public static final String MESSAGE_RECEIVED_TAG = "MESSAGE RECEIVED:";
     public static final String OTHER_USER = "OTHER_USER";
-    public static final String OTHER_USER_NAME = "OTHER_USER_NAME";
     public static final String MY_USER_ID = "MY_USER_ID";
     public static final String INITIATOR = "INITIATOR";
     public static final String ACCEPT_CALL = "accept call";
@@ -46,16 +45,12 @@ public class Keys {
     public static final String ERROR = "ERROR";
     public static final String GOOGLE_APIS = "https://fcm.googleapis.com/";
     public static final String TOKENS = "Tokens";
-    public static final String TOKEN = "token";
     public static final String FIRESTREAM_PROD_USERS = "firestream/prod/users";
     public static final String USERNAME = "username";
 
     public static final String SIGNALING_TYPE = "signaling-type";
     public static final String EMAIL = "email";
     public static final String UID = "uid";
-    public static final String CHANNEL_ID = "CHANNEL_ID";
-    public static final String YOUR_CHANNEL_ID = "Your_channel_id";
-    public static final String CHANNEL_READABLE_TITLE = "Channel human readable title";
     public static final String USER_TO_BE_CALLED = "user_to_be_called";
     public static final String NAME_TO_BE_CALLED = "name_to_be_called";
 
@@ -66,13 +61,6 @@ public class Keys {
     public static final String VOIP_CHANNEL_ID = "VoipChannel";
     public static final String VOIP_CHANNEL_NAME = "Voip Channel";
 
-    public static final String USER_UID = "userUid";
-    public static final String USER_NAME = "userName";
-    public static final String CALL_TYPE_KEY = "callType";
-    public static final String RECEIVE_CALL = "RECEIVE_CALL";
-    public static final String CANCEL_CALL = "CANCEL_CALL";
-    public static final String RECEIVE_2_CALL = "RECEIVE_2_CALL";
-    public static final String CANCEL_2_CALL = "CANCEL_2_CALL";
     public static final String CALL_NOTIFICATIONS = "Call Notifications";
 
     public static final String MY_USER_ID_KEY = "myUserId";

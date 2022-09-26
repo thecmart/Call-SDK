@@ -32,7 +32,7 @@ public class MyFirebaseIdService extends FirebaseMessagingService {
                 // Get new FCM registration token.
                 String token = task.getResult();
 
-                // NEED TO REWRITE THIS AT SOME POINT!!!
+                // Store your token on Firebase in the appropriate location.
                 if (FirebaseAuth.getInstance().getCurrentUser() != null) {
                     FirebaseMessageSender firebaseMessageSender = CallManager.getInstance().getFirebaseMessageSenderInterface();
                     firebaseMessageSender.setTokenOnFirebase(token);

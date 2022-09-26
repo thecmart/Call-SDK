@@ -33,7 +33,7 @@ public class WebRTCMessageReceiverGateway implements WebRTCMessageReceiver {
             webRTCMessageReceiverGateway.onIceCandidateReceived(currentIceCandidate);
         }
         else {
-            // TODO: What to do if this is not the case?
+            // Here you can respond if there is an error in the data transmission and the ice is not an instance of a hashmap.
         }
     }
 

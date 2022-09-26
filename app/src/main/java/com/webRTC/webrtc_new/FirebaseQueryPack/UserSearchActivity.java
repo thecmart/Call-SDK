@@ -51,6 +51,7 @@ public class UserSearchActivity extends AppCompatActivity implements Query {
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(userListAdapter);
 
+        // The user can search for other users by either the other user's name or email address.
         emailSearchButton.setOnClickListener(view -> {
             String searchString = editText.getText().toString().trim();
             DatabaseReference databaseReference = FirebaseDatabase.getInstance().getReference(Keys.FIRESTREAM_PROD_USERS);
@@ -66,6 +67,7 @@ public class UserSearchActivity extends AppCompatActivity implements Query {
         });
     }
 
+    // When data is returned from the Firebase Database, it is displayed in the recycler view.
     ValueEventListener valueEventListener = new ValueEventListener() {
         @Override
         public void onDataChange(@NonNull DataSnapshot snapshot) {

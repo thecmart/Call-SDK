@@ -35,7 +35,6 @@ public class SIPMessageReceiverGateway implements SIPMessageReceiver {
     @Override
     public void startCallFromOtherUserMessageReceived(Map<String, Object> startCallMessage) {
         Integer callType;
-        String otherUserId = (String) startCallMessage.get(Keys.MY_USER_ID_KEY);
         Object callTypeObject = startCallMessage.get(Keys.CALL_DASH_TYPE);
         if (callTypeObject instanceof Long) {
             Long f = (Long) callTypeObject;
@@ -69,20 +68,6 @@ public class SIPMessageReceiverGateway implements SIPMessageReceiver {
 
     @Override
     public void acceptCallMessageReceived(HashMap<String, Object> acceptCallMessage) {
-
-
-/*        Integer callType;
-        String otherUserId = (String) acceptCallMessage.get("myUserId");
-        Object callTypeObject = acceptCallMessage.get("call-type");
-        if (callTypeObject instanceof Long) {
-            Long f = (Long) callTypeObject;
-            callType = f.intValue();
-        }
-        else
-        {
-            callType = (Integer) acceptCallMessage.get("call-type");
-        }*/
-
         SIPMessageReceiverGateway.onAcceptCallMessageReceived();
     }
 

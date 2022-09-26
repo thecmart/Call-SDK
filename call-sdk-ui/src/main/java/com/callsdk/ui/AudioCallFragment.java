@@ -107,14 +107,6 @@ public class AudioCallFragment extends Fragment {
         activity.get().executeCreateCallModel(context, null);
 
         // Here the other user's username are avatar are displayed on the screen.
-/*        if (otherUserId != null) {
-            FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface = Config.getFirebaseUserDataRetrievalInterface();
-            String otherUserName = firebaseUserDataRetrievalInterface.getUserName(otherUserId);
-            usernameTextView.setText(otherUserName);
-            String otherUserImageUri = firebaseUserDataRetrievalInterface.getUserAvatarURL(otherUserId);
-            setUserImage(otherUserImageUri);
-        }*/
-
         usernameTextView.setText(CallManager.getInstance().getOtherCallUser().getUsername());
 
         // This is the timer that is displayed on screen.

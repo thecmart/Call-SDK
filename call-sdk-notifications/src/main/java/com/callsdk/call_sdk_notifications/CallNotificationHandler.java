@@ -12,10 +12,10 @@ import retrofit2.Response;
 
 public class CallNotificationHandler implements com.callsdk.NotificationPack.CallNotificationHandler {
 
+    // This sends the firebase push notifications so that if the other user is offline, they will still get the message that there is an incoming call.
     public void sendNotifications(String usertoken, String userName, String userUid, String callType) {
         FirebaseMessagingRetrofitClient firebaseMessagingRetrofitClient = Client.getClient(Keys.GOOGLE_APIS).create(FirebaseMessagingRetrofitClient.class);
         String email = CallManager.getInstance().getMyCallUserObject().getEmail();
-        PushNotificationPayload pushNotificationPayload = new PushNotificationPayload(userName, userUid, callType, email);
 
         HashMap pushNotificationPayloadHashmap = new HashMap();
         pushNotificationPayloadHashmap.put("userName", userName);
@@ -23,7 +23,7 @@ public class CallNotificationHandler implements com.callsdk.NotificationPack.Cal
         pushNotificationPayloadHashmap.put("callType", callType);
         pushNotificationPayloadHashmap.put("email", email);
 
-        FirebaseCloudMessage firebaseCloudMessage = new FirebaseCloudMessage(/*pushNotificationPayloadHashmap,*/ usertoken);
+        FirebaseCloudMessage firebaseCloudMessage = new FirebaseCloudMessage(usertoken);
         firebaseMessagingRetrofitClient.sendNotifcation(firebaseCloudMessage).enqueue(new Callback<MyResponse>() {
             @Override
             public void onResponse(Call<MyResponse> call, Response<MyResponse> response) {
@@ -32,7 +32,7 @@ public class CallNotificationHandler implements com.callsdk.NotificationPack.Cal
                         CallManager.getInstance().sendMessageToActivity(Config.getContext().getString(com.callsdk.call_sdk_core.R.string.failed_colon));
                     }
                     else {
-                        CallManager.getInstance().startRingingAfterSendingNotification();
+                        // CallManager.getInstance().startRingingAfterSendingNotification(callType);
                     }
                 }
             }

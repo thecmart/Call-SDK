@@ -18,7 +18,7 @@
             android:id="@+id/search_user_label"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Search for user by Email:" />
+            android:text="Search for user by Email or by Username:" />
 
         <EditText
             android:id="@+id/search_user_edit_text"

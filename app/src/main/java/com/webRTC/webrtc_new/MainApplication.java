@@ -14,6 +14,7 @@ import com.callsdk.actualCore.Keys;
 import com.callsdk.call_sdk_firebase_authentication.FirebaseAuthState;
 import com.callsdk.call_sdk_firebase_messaging.FirebaseMessageSender;
 import com.callsdk.call_sdk_notifications.CallNotificationHandler;
+import com.callsdk.call_sdk_notifications.FirebaseTokenProcessor;
 import com.callsdk.call_sdk_notifications.WebRTCNotificationManager;
 import com.callsdk.sip.SIPMessageReceiverGateway;
 import com.callsdk.sip.SIPMessageSenderGateway;
@@ -37,6 +38,7 @@ public class MainApplication extends Application {
 
         FirebaseMessaging.getInstance().isAutoInitEnabled();
 
+        // TODO: Get rid of this and see what happens.
         webRTCNotificationManager = WebRTCNotificationManager.getInstance(this);
         webRTCNotificationManager.registerNotificationChannelChannel(
                 "ultra", "mega", "description hier EYY!");
@@ -64,7 +66,10 @@ public class MainApplication extends Application {
         Config.setOnlineCheckTimeoutTime(15000);
         // This is the number of milliseconds it will take the phone to send another online report to the other phone it is making a call to.
         Config.setOnlineReportInterval(5000);
+        // This is the firebase server key that is needed for the firebase push messaging to work.
+        Config.setFirebaseMessagingServerKey("AAAA2vKXx28:APA91bFzEe1Se4Vz2Yg2mNTrqTPj8sAOuatIaqd38kCUhnKaZ99hvyXXAO8CVdGEDRMnfwXEsWhdjFAT8kG5_9eC8OKJcNZzyZAu0pYQBacZi29CDcJIid9r7I0yyQeCybn5WWfcSUya");
 
+        // These are all of the interfaces that communicate with firebase for various reasons.
         CallManager.getInstance().setSIPMessageReceiverGateway(new SIPMessageReceiverGateway());
         CallManager.getInstance().setSIPMessageSenderGatewayInterface(new SIPMessageSenderGateway());
 
@@ -72,13 +77,14 @@ public class MainApplication extends Application {
         CallManager.getInstance().setWebRTCMessageSenderGatewayInterface(new WebRTCMessageSenderGateway());
 
         CallManager.getInstance().setFirebaseMessageSenderInterface(new FirebaseMessageSender() {});
+        CallManager.getInstance().setFirebaseTokenProcessor(new FirebaseTokenProcessor() {});
 
         CallManager.getInstance().setCallNotificationInterface(new CallNotificationHandler());
         CallManager.getInstance().setQueryInterface(new UserSearchActivity());
 
         CallManager.getInstance().setFirebaseAuthenticator(new FirebaseAuthState());
 
-        // PUSH NOTIFICATION CHANNEL CODE
+        // FCM push notification setup.
 
         Uri soundUri = Uri.parse("android.resource://" + getApplicationContext().getPackageName() + "/" + R.raw.bell_phone);
 

@@ -1,14 +1,11 @@
 package com.callsdk.call_sdk_notifications;
 
-import android.os.Debug;
-
 import com.callsdk.actualCore.CallManager;
-import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.HashMap;
 
 public class FirebaseCloudMessage {
-    // public HashMap data;
+
     public String to;
     public HashMap android;
     public HashMap notification;

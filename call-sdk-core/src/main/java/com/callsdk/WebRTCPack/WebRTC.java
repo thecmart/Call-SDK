@@ -47,7 +47,7 @@ public class WebRTC {
     public VideoTrack localVideoTrack;
     public SurfaceViewWrapper localVideoView;
 
-    // IDKWTF the EglBase is, but we apparently need it. The view objects in the VideoCallFragment need it in order to work.
+    // We need to instantiate the EglBase here for the video transmission. The view objects in the VideoCallFragment need it in order to work.
 
     public WebRTC () {
         rootEglBase = EglBase.create();
@@ -298,6 +298,7 @@ public class WebRTC {
         }
     }
 
+    // One has to remove the sink or else the app will continuously emit a message that the surface is null.
     private void endVideoCapture() {
         if (localVideoTrack != null) {
             localVideoTrack.removeSink(localVideoView);

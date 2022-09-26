@@ -1,5 +1,6 @@
 package com.webRTC.webrtc_new.FirebaseQueryPack;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
 import android.view.LayoutInflater;
@@ -23,6 +24,7 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.UserVi
     private Context context;
     private List<CallUser> callUsers;
 
+    // This class is for the most part a standard list adapter.
     public UserListAdapter (Context context, List<CallUser> callUsers) {
         super();
         this.context = context;
@@ -36,8 +38,10 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.UserVi
         return new UserListAdapter.UserViewHolder(view);
     }
 
+    // The suppression of the lint is being suppressed here because this list is only refreshed when the user
+    // performs a search, so thje position will not change that often-
     @Override
-    public void onBindViewHolder (@NonNull UserListAdapter.UserViewHolder holder, int position) {
+    public void onBindViewHolder (@NonNull UserListAdapter.UserViewHolder holder, @SuppressLint("RecyclerView") int position) {
         CallUser callUser = callUsers.get(position);
         holder.textViewUserName.setText(callUser.getUsername());
         holder.textViewUserEmail.setText(callUser.getEmail());
@@ -66,6 +70,8 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.UserVi
             textViewUserEmail = itemView.findViewById(R.id.text_view_user_email);
             textViewUserUID = itemView.findViewById(R.id.text_view_user_UID);
 
+            // If the user clicks on another user, that user will be stored in the call manager as the other user,
+            // and we will switch back to the Connect Activity.
             view.setOnClickListener(view -> {
                 CallManager.getInstance().setOtherCallUser(callUsers.get(position));
                 Intent i = new Intent(context, ConnectActivity.class);

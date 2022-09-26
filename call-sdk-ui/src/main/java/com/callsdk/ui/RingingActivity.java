@@ -52,12 +52,7 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       Intent i = new Intent(this, Service.class);
       i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
       i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
-/*      if(MyFirebaseMessagingService.activity != null) {
-         MyFirebaseMessagingService.activity.finish();
-      }*/
       this.stopService(i);
-
-      // getApplicationContext().stopService(Intent(this, MyFireBaseMessagingService.class));
 
       ImageButton acceptRequestButton = findViewById(R.id.acceptRequestButton);
       ImageButton declineRequestButton = findViewById(R.id.decline_call_button);
@@ -88,13 +83,6 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          senderLayout.setVisibility(View.GONE);
       }
 
-      // The other user's data is added to the screen here
-/*      if (otherUserId != null) {
-         FirebaseUserDataRetrievalInterface firebaseUserDataRetrievalInterface = Config.getFirebaseUserDataRetrievalInterface();
-         String otherUserName = firebaseUserDataRetrievalInterface.getUserName(otherUserId);
-         usernameTextView.setText(otherUserName);
-      }*/
-
       // Now the buttons are added.
       acceptRequestButton.setOnClickListener(view -> {
          CallManager.getInstance().acceptCall();
@@ -109,24 +97,12 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          Log.d(Keys.TAG, getString(R.string.start_call_receiver_triggered));
          startActivity(intent1);
          finish();
-
-/*            CallSetupData.callSetupData.setCallType(callType);
-         CallSetupData.callSetupData.setInitiator(initiator);
-         CallSetupData.callSetupData.setMyUserUid(Fire.stream().currentUserId());
-         CallSetupData.callSetupData.setOtherUserUid(otherUserId);
-         // Should this be start call as receiver?
-         CallSetupData.callSetupData.setMessageKey(Keys.START_CALL);
-         */
       });
 
       declineRequestButton.setOnClickListener(view -> {
          CallManager.getInstance().declineCall();
          timer.cancel();
          displayCallEndedMessage(getString(R.string.call_locally_declined));
-/*            Intent intent = new Intent(RingingActivity.this, Config.getConnectActivity());
-         intent.putExtra(Keys.HANGUP, Keys.CALL_DECLINED_LOCALLY);
-         startActivity(intent);*/
-         // Todo: Need to add message of call fail!
       });
 
       // This button is visible if you are the one who has made the call. You can request for a call.
@@ -134,10 +110,6 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
          CallManager.getInstance().cancelCall();
          timer.cancel();
          displayCallEndedMessage(getString(R.string.call_cancelled_by_you));
-/*            Intent intent = new Intent(RingingActivity.this, Config.getConnectActivity());
-         intent.putExtra(Keys.HANGUP, Keys.CALL_CANCELLED_LOCALLY);
-         startActivity(intent);*/
-         // Todo: Need to add message of call fail!
       });
 
       // We start the timer for the ringing here.
@@ -151,10 +123,6 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
             CallManager.getInstance().localHangupTriggered();
             timer.cancel();
             displayCallEndedMessage(getString(R.string.call_timed_out));
-/*            Intent intent = new Intent(RingingActivity.this, Config.getConnectActivity());
-            intent.putExtra(Keys.HANGUP, Keys.CALL_TIMEOUT);
-            startActivity(intent);*/
-            // Todo: Need to add message of call fail!
          }
       };
 
@@ -171,22 +139,11 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       else if (internalMessageEnum == InternalMessage.Call_Declined) {
          timer.cancel();
          displayCallEndedMessage(getString(R.string.call_remotely_declined));
-/*         Intent intent = new Intent(RingingActivity.this, Config.getConnectActivity());
-         intent.putExtra(Keys.HANGUP, Keys.CALL_DECLINED_REMOTELY);
-         startActivity(intent);*/
-
-         // Todo: Need to add message of call fail!
          finish();
       }
       else if (internalMessageEnum == InternalMessage.Call_Cancelled) {
          timer.cancel();
          displayCallEndedMessage(getString(R.string.call_cancelled_by_other_user));
-/*         Intent intent = new Intent(RingingActivity.this, Config.getConnectActivity());
-         intent.putExtra(Keys.HANGUP, Keys.CALL_CANCELLED_REMOTELY);
-         timer.cancel();
-         startActivity(intent);*/
-
-         // Todo: Need to add message of call fail!
          finish();
       }
       else if (internalMessageEnum == InternalMessage.Other_User_Ready) {
@@ -213,7 +170,7 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
    // If there is some time delay between a call being accepted and the activity being switched to the
    // CallActivity, this method can be used to change the text to "Connecting....." if need be.
    protected void onCallRemotelyAccepted() {
-      // Write connecting... here.
+      // Write connecting... here if need be.
    }
 
    protected void displayCallEndedMessage(String message) {
@@ -233,7 +190,7 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
               .show();
    }
 
-   // Try to remove these and see if it still works.
+   //These two are null because the Call Manager will need these objects, regardless of whether there is a video screen or not.
    @Override
     public SurfaceViewWrapper getSmallVideoView() {
         return null;

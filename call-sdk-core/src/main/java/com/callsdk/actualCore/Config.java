@@ -14,6 +14,16 @@ public class Config {
     protected static String stunServer;
     protected static String connectActivity;
 
+    public static String getFirebaseMessagingServerKey() {
+        return firebaseMessagingServerKey;
+    }
+
+    public static void setFirebaseMessagingServerKey(String firebaseMessagingServerKey) {
+        Config.firebaseMessagingServerKey = firebaseMessagingServerKey;
+    }
+
+    protected static String firebaseMessagingServerKey;
+
     public static long getOnlineCheckTimeoutTime() {
         return ONLINE_CHECK_TIMEOUT_TIME;
     }
@@ -94,8 +104,4 @@ public class Config {
     public static void setRingTimeoutTime(long TIMEOUT_TIME) {
         Config.RING_TIMEOUT_TIME = TIMEOUT_TIME;
     }
-
-
-
-
 }
