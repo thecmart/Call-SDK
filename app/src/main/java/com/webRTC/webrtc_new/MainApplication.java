@@ -15,7 +15,6 @@ import com.callsdk.call_sdk_firebase_authentication.FirebaseAuthState;
 import com.callsdk.call_sdk_firebase_messaging.FirebaseMessageSender;
 import com.callsdk.call_sdk_notifications.CallNotificationHandler;
 import com.callsdk.call_sdk_notifications.FirebaseTokenProcessor;
-import com.callsdk.call_sdk_notifications.WebRTCNotificationManager;
 import com.callsdk.sip.SIPMessageReceiverGateway;
 import com.callsdk.sip.SIPMessageSenderGateway;
 import com.callsdk.webrtc.WebRTCMessageReceiverGateway;
@@ -30,18 +29,12 @@ import firestream.chat.realtime.RealtimeService;
 public class MainApplication extends Application {
 
     private static final String TAG = MainApplication.class.getSimpleName();
-    WebRTCNotificationManager webRTCNotificationManager;
 
     @Override
     public void onCreate() {
         super.onCreate();
 
         FirebaseMessaging.getInstance().isAutoInitEnabled();
-
-        // TODO: Get rid of this and see what happens.
-        webRTCNotificationManager = WebRTCNotificationManager.getInstance(this);
-        webRTCNotificationManager.registerNotificationChannelChannel(
-                "ultra", "mega", "description hier EYY!");
 
         // Debug.waitForDebugger();
 
