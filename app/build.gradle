@@ -50,7 +50,7 @@ dependencies {
     implementation project(path: ':call-sdk-firebase-messaging')
     implementation project(path: ':call-sdk-notifications')
     implementation project(path: ':call-sdk-firebase-authentication')
-    implementation 'androidx.lifecycle:lifecycle-process:2.3.1'
+    implementation 'androidx.lifecycle:lifecycle-process:2.5.1'
     testImplementation 'junit:junit:4.+'
     androidTestImplementation 'androidx.test.ext:junit:1.1.2'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.3.0'
