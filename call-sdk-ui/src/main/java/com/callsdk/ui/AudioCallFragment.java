@@ -43,6 +43,8 @@ public class AudioCallFragment extends Fragment {
         this.activity = new WeakReference<CallActivity>(activity);
     }
 
+    public AudioCallFragment () {}
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

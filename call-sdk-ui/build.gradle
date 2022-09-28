@@ -27,6 +27,7 @@ android {
     buildFeatures {
         viewBinding true
     }
+    namespace 'com.callsdk.call_sdk_ui'
 }
 
 dependencies {

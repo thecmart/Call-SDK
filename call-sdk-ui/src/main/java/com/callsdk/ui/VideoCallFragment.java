@@ -67,6 +67,8 @@ public class VideoCallFragment extends Fragment implements View.OnTouchListener,
         this.activity = activity;
     }
 
+    public VideoCallFragment () {}
+
     // These methods are from the interface.
     public SurfaceViewWrapper getSmallVideoView() {
         return smallSurfaceViewWrapper;
