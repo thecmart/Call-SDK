@@ -13,6 +13,8 @@ public class WebRTCMessageSenderGateway implements com.callsdk.WebRTCMessagingPa
 
     protected FirebaseMessageSender firebaseMessageSender = new FirebaseMessageSender();
 
+    // Every time a message is sent, the other user is checked by this class.
+
     public String otherUserId() {
         return CallManager.getInstance().getOtherCallUser().getUid();
     }
@@ -24,7 +26,7 @@ public class WebRTCMessageSenderGateway implements com.callsdk.WebRTCMessagingPa
         sdp.put(Keys.SIGNALING_TYPE, Keys.OFFER_SDP);
         sdp.put(Keys.DESC, sessionDescription.description);
         sdp.put(Keys.TYPE, Keys.MESSAGE);
-        firebaseMessageSender.sendMessageToFirebase(otherUserId(), sdp);
+        sendMessage(sdp);
     }
 
     public void sendAnswer(SessionDescription sessionDescription) {
@@ -32,7 +34,7 @@ public class WebRTCMessageSenderGateway implements com.callsdk.WebRTCMessagingPa
         sdp.put(Keys.SIGNALING_TYPE, Keys.ANSWER_SDP);
         sdp.put(Keys.DESC, sessionDescription.description);
         sdp.put(Keys.TYPE, Keys.MESSAGE);
-        firebaseMessageSender.sendMessageToFirebase(otherUserId(), sdp);
+        sendMessage(sdp);
     }
 
     public void sendIceCandidates(Map<String, Object> ice) {
@@ -40,6 +42,14 @@ public class WebRTCMessageSenderGateway implements com.callsdk.WebRTCMessagingPa
         currentIceCandidate.put(Keys.SIGNALING_TYPE, Keys.ICE);
         currentIceCandidate.put(Keys.ICE, ice);
         currentIceCandidate.put(Keys.TYPE, Keys.MESSAGE);
-        firebaseMessageSender.sendMessageToFirebase(otherUserId(), currentIceCandidate);
+        sendMessage(currentIceCandidate);
+    }
+
+    // This actually contacts the firebaseMessageSender and sends the message.
+
+    private void sendMessage(Map<String, Object> data) {
+        if (otherUserId() != null) {
+            firebaseMessageSender.sendMessageToFirebase(otherUserId(), data);
+        }
     }
 }
