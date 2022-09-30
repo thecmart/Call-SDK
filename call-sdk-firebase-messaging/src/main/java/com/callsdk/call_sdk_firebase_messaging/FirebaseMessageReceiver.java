@@ -20,7 +20,7 @@ public class FirebaseMessageReceiver {
 
     public Disposable receiver;
     private WebRTCMessageReceiver webRTCMessageReceiver;
-    private SIPMessageReceiver messageReceiver;
+    private SIPMessageReceiver sipMessageReceiver;
     private static FirebaseMessageReceiver instance;
 
     // We only need one instance of the listener.
@@ -71,7 +71,7 @@ public class FirebaseMessageReceiver {
     }
 
     public void connectSIPInterfaceEvents(SIPMessageReceiver messageReceiverGateway) {
-        this.messageReceiver = messageReceiverGateway;
+        this.sipMessageReceiver = messageReceiverGateway;
     }
 
 
@@ -90,53 +90,53 @@ public class FirebaseMessageReceiver {
             Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.answer_sdp_received));
             webRTCMessageReceiver.answerSDPReceived(message);
         }
-        else if (signalingType.equals(Keys.ONLINE_REPORT) && messageReceiver != null) {
+        else if (signalingType.equals(Keys.ONLINE_REPORT) && sipMessageReceiver != null) {
             Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.report_online_received));
-            messageReceiver.reportOtherUserOnlineReceived(message);
+            sipMessageReceiver.reportOtherUserOnlineReceived(message);
         }
-        else if (signalingType.equals(Keys.START_CALL) && messageReceiver != null) {
+        else if (signalingType.equals(Keys.START_CALL) && sipMessageReceiver != null) {
             Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.start_call_message_received));
-            messageReceiver.startCallFromOtherUserMessageReceived(message);
+            sipMessageReceiver.startCallFromOtherUserMessageReceived(message);
         }
-        else if (signalingType.equals(Keys.NOTIFY_OTHER_USER_READY) && messageReceiver != null) {
+        else if (signalingType.equals(Keys.NOTIFY_OTHER_USER_READY) && sipMessageReceiver != null) {
             Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.other_user_ready_message_received));
-            messageReceiver.otherUserReadyMessageReceived(message);
+            sipMessageReceiver.otherUserReadyMessageReceived(message);
         }
-        else if (signalingType.equals(Keys.HANGUP) && messageReceiver != null) {
+        else if (signalingType.equals(Keys.HANGUP) && sipMessageReceiver != null) {
             Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.remote_hangup));
-            messageReceiver.hangupMessageReceived(message);
+            sipMessageReceiver.hangupMessageReceived(message);
         }
-        else if (signalingType.equals(Keys.ACCEPT_CALL) && messageReceiver != null) {
+        else if (signalingType.equals(Keys.ACCEPT_CALL) && sipMessageReceiver != null) {
             Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.other_user_call_accepted));
-            messageReceiver.acceptCallMessageReceived(message);
+            sipMessageReceiver.acceptCallMessageReceived(message);
         }
-        else if (signalingType.equals(Keys.DECLINE_CALL) && messageReceiver != null) {
+        else if (signalingType.equals(Keys.DECLINE_CALL) && sipMessageReceiver != null) {
             Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.other_user_call_declined));
-            messageReceiver.declineCallMessageReceived(message);
+            sipMessageReceiver.declineCallMessageReceived(message);
         }
-        else if (signalingType.equals(Keys.DISCONNECT_WITH_ERROR) && messageReceiver != null) {
+        else if (signalingType.equals(Keys.DISCONNECT_WITH_ERROR) && sipMessageReceiver != null) {
             Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.error_other_user_disconnected));
-            messageReceiver.disconnectWithErrorMessageReceived(message);
+            sipMessageReceiver.disconnectWithErrorMessageReceived(message);
         }
-        else if (signalingType.equals(Keys.CALL_CANCELLED) && messageReceiver != null) {
+        else if (signalingType.equals(Keys.CALL_CANCELLED) && sipMessageReceiver != null) {
             Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.other_user_call_cancelled));
-            messageReceiver.callCancelled(message);
+            sipMessageReceiver.callCancelled(message);
         }
-        else if (signalingType.equals(Keys.REQUEST_SWITCH_TO_VIDEO_CALL) && messageReceiver != null) {
+        else if (signalingType.equals(Keys.REQUEST_SWITCH_TO_VIDEO_CALL) && sipMessageReceiver != null) {
             Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.request_switch_to_video));
-            messageReceiver.requestToSwitchToVideoCallReceived(message);
+            sipMessageReceiver.requestToSwitchToVideoCallReceived(message);
         }
-        else if (signalingType.equals(Keys.REQUEST_VIDEO_CALL_DENIED) && messageReceiver != null) {
+        else if (signalingType.equals(Keys.REQUEST_VIDEO_CALL_DENIED) && sipMessageReceiver != null) {
             Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.request_switch_video_denied));
-            messageReceiver.requestToVideoCallDenied(message);
+            sipMessageReceiver.requestToVideoCallDenied(message);
         }
-        else if (signalingType.equals(Keys.REQUEST_VIDEO_CALL_CANCELLED) && messageReceiver != null) {
+        else if (signalingType.equals(Keys.REQUEST_VIDEO_CALL_CANCELLED) && sipMessageReceiver != null) {
             Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.request_switch_video_cancelled));
-            messageReceiver.requestToVideoCallCancelled(message);
+            sipMessageReceiver.requestToVideoCallCancelled(message);
         }
-        else if (signalingType.equals(Keys.DECLINE_CALL_USER_BUSY) && messageReceiver != null) {
+        else if (signalingType.equals(Keys.DECLINE_CALL_USER_BUSY) && sipMessageReceiver != null) {
             Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.other_user_busy_call_declined));
-            messageReceiver.declineCallUserBusyMessageReceived(message);
+            sipMessageReceiver.declineCallUserBusyMessageReceived(message);
         }
         else {
             Log.d(VideoCallFragment.TAG, Config.getContext().getString(R.string.unknown_signalling_type) + signalingType );

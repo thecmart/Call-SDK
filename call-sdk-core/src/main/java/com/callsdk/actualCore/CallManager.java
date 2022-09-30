@@ -124,6 +124,8 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
                 hangup();
             }
         };
+
+        callTimeoutTimer.start();
     }
 
     // This Call Manager is a singleton.
