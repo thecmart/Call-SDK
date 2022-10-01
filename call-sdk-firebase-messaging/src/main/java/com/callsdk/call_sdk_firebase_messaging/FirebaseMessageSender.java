@@ -2,10 +2,11 @@ package com.callsdk.call_sdk_firebase_messaging;
 
 import android.util.Log;
 
+import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.Config;
 import com.callsdk.actualCore.Keys;
-import com.callsdk.ui.VideoCallFragment;
 import com.callsdk.call_sdk_ui.R;
+import com.callsdk.ui.VideoCallFragment;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.FirebaseDatabase;
 
@@ -28,17 +29,21 @@ public class FirebaseMessageSender implements com.callsdk.FirebaseMessagingSende
         } else {
             signalingType = Keys.NO_SIGNALING_TYPE;
         }
-        Fire.stream().sendMessageWithBody(otherUserId, new Body(data)).subscribe(new Action() {
-            @Override
-            public void run() throws Exception {
-                // TODO: exception
-            }
-        }, new Consumer<Throwable>() {
-            @Override
-            public void accept(Throwable throwable) throws Exception {
-                handleErrorFromSending(signalingType, throwable);
-            }
-        });
+        if (FirebaseAuth.getInstance().getCurrentUser() != null) {
+            Fire.stream().sendMessageWithBody(otherUserId, new Body(data)).subscribe(new Action() {
+                @Override
+                public void run() throws Exception {
+                    // TODO: exception
+                }
+            }, new Consumer<Throwable>() {
+                @Override
+                public void accept(Throwable throwable) throws Exception {
+                    handleErrorFromSending(signalingType, throwable);
+                }
+            });
+        } else {
+            CallManager.getInstance().sendMessageToActivity("You must be logged in to make calls.");
+        }
     }
 
     // Sometimes there is no error message, so there are two options here. One for when there is and one for when there is not.

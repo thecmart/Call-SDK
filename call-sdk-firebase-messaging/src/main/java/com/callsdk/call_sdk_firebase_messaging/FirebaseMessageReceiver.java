@@ -6,8 +6,8 @@ import com.callsdk.SIPMessagingPack.SIPMessageReceiver;
 import com.callsdk.WebRTCMessagingPack.WebRTCMessageReceiver;
 import com.callsdk.actualCore.Config;
 import com.callsdk.actualCore.Keys;
-import com.callsdk.ui.VideoCallFragment;
 import com.callsdk.call_sdk_ui.R;
+import com.callsdk.ui.VideoCallFragment;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -37,24 +37,24 @@ public class FirebaseMessageReceiver {
     }
 
     public void setReceiver() {
-        if (receiverExists()) {
-            receiver.dispose();
-        }
-        receiver = Fire.stream().getSendableEvents().getMessages().pastAndNewEvents().observeOn(RX.main()).subscribe(messageEvent -> {
-            if (messageEvent.isAdded()) {
-                Map<String, Object> message = messageEvent.get().getBody().get();
-                Object textObject = message.get(Keys.SIGNALING_TYPE);
-                if (textObject instanceof String) {
-                    String signalingType = (String) textObject;
-                    Log.d(Keys.MESSAGE_RECEIVED_TAG, signalingType);
-                    onMessageReceived((HashMap) message, signalingType);
-                } else {
-                    Log.d(Keys.MESSAGE_RECEIVED_TAG, Config.getContext().getString(R.string.no_signaling_type_present));
-                }
-            }
-        });
+        if (!receiverExists() || receiver.isDisposed()) {
 
-        Fire.stream().manage(receiver);
+            receiver = Fire.stream().getSendableEvents().getMessages().pastAndNewEvents().observeOn(RX.main()).subscribe(messageEvent -> {
+                if (messageEvent.isAdded()) {
+                    Map<String, Object> message = messageEvent.get().getBody().get();
+                    Object textObject = message.get(Keys.SIGNALING_TYPE);
+                    if (textObject instanceof String) {
+                        String signalingType = (String) textObject;
+                        Log.d(Keys.MESSAGE_RECEIVED_TAG, signalingType);
+                        onMessageReceived((HashMap) message, signalingType);
+                    } else {
+                        Log.d(Keys.MESSAGE_RECEIVED_TAG, Config.getContext().getString(R.string.no_signaling_type_present));
+                    }
+                }
+            });
+
+            Fire.stream().manage(receiver);
+        }
     }
 
     public boolean receiverExists() {

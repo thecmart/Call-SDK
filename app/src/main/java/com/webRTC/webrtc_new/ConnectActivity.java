@@ -29,6 +29,7 @@ import com.callsdk.actualCore.CallUser;
 import com.callsdk.actualCore.Config;
 import com.callsdk.actualCore.InternalMessage;
 import com.callsdk.actualCore.Keys;
+import com.callsdk.call_sdk_firebase_messaging.FirebaseMessageReceiver;
 import com.callsdk.call_sdk_ui.R;
 import com.callsdk.ui.RingingActivity;
 import com.firebase.ui.auth.AuthUI;
@@ -111,12 +112,11 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
         if (result.getResultCode() == RESULT_OK) {
             // Successfully signed in
             setAllFirebaseAndUIData();
-            // ...
         } else {
+            Toast.makeText(this, "Signing in failed for an unknown reason. Please try again.", Toast.LENGTH_LONG).show();
             // Sign in failed. If response is null the user canceled the
             // sign-in flow using the back button. Otherwise check
             // response.getError().getErrorCode() and handle the error.
-            // ...
         }
     }
     // [END auth_fui_result]
@@ -225,7 +225,7 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             startActivity(i);
         });
 
-        // Here the instance of the Auth object is instatiated.
+        // Here the instance of the Auth object is instantiated.
         mAuth = FirebaseAuth.getInstance();
         // If this Activity was stared with a message, it will be presented here.
         getAndPresentMessage();
@@ -357,6 +357,8 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
             myUserIdString = user.getUid();
             myUserName.setText(username);
             toggleLoginButtons(true);
+            FirebaseMessageReceiver.getInstance().setReceiver();
+
         } else {
             myUserIdString = null;
             myUserName.setText("");
