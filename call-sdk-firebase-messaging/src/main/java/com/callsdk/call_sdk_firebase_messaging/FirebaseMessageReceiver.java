@@ -52,8 +52,6 @@ public class FirebaseMessageReceiver {
                     }
                 }
             });
-
-            Fire.stream().manage(receiver);
         }
     }
 
