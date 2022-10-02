@@ -71,8 +71,10 @@ dependencies {
 
     implementation 'com.firebaseui:firebase-ui-auth:7.2.0'
     implementation platform('com.google.firebase:firebase-bom:28.4.1')
-
+    
     implementation 'com.google.firebase:firebase-messaging:23.0.8'
+    // This does not help the flag issue. I tried.
+    implementation "com.google.firebase:firebase-iid:21.1.0"
 
     // This is the ChatSDK firestream dependency section.
     // The version is hardcoded because the link that updates the version is broken.
