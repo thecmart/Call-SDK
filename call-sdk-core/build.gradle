@@ -59,9 +59,9 @@ dependencies {
 
     // This is the ChatSDK firestream dependency section.
     // The version is hardcoded because the link that updates the version is broken.
-    api 'sdk.chat:firestream:5.3.11'
+    api 'sdk.chat:firestream:5.4.2'
     // And
-    api 'sdk.chat:firestream-realtime:5.3.11'
+    api 'sdk.chat:firestream-realtime:5.4.2'
     // Or
     // implementation "sdk.chat:firestream-firestore:[version]"
     // IMPLEMENTATION VS. API
