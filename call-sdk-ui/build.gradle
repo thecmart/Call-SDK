@@ -43,13 +43,13 @@ dependencies {
 
     implementation 'org.webrtc:google-webrtc:1.0.30039'
 
-    implementation 'androidx.appcompat:appcompat:1.4.1'
+    implementation 'androidx.appcompat:appcompat:1.5.1'
 
     implementation 'io.reactivex.rxjava2:rxandroid:2.1.1'
     implementation 'io.reactivex.rxjava2:rxjava:2.2.17'
     implementation 'androidx.multidex:multidex:2.0.1'
 
-    implementation 'com.github.bumptech.glide:glide:4.11.0'
+    implementation 'com.github.bumptech.glide:glide:4.14.1'
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
     annotationProcessor 'com.github.bumptech.glide:compiler:4.0.0'
 
@@ -57,7 +57,7 @@ dependencies {
     implementation platform('com.google.firebase:firebase-bom:28.4.1')
 
     implementation 'com.google.firebase:firebase-auth'
-    implementation 'com.firebaseui:firebase-ui-auth:7.2.0'
+    implementation 'com.firebaseui:firebase-ui-auth:8.0.2'
 
     implementation 'com.google.firebase:firebase-messaging:23.0.8'
     implementation 'com.squareup.retrofit2:retrofit:2.7.1'
