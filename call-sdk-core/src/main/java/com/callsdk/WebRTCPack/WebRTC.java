@@ -229,14 +229,16 @@ public class WebRTC {
         MediaConstraints mediaConstraints = new MediaConstraints();
         mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair(Keys.OFFER_RECEIVE_AUDIO, Keys.TRUE));
         mediaConstraints.mandatory.add(new MediaConstraints.KeyValuePair(Keys.OFFER_RECEIVE_VIDEO, Keys.TRUE));
-        peerConnection.setRemoteDescription(new SimpleSdpObserver(), new SessionDescription(SessionDescription.Type.OFFER, sdp));
-        peerConnection.createAnswer(new SimpleSdpObserver() {
-            @Override
-            public void onCreateSuccess(SessionDescription sessionDescription) {
-                peerConnection.setLocalDescription(new SimpleSdpObserver(), sessionDescription);
-                CallManager.getInstance().sendAnswerSDP(sessionDescription);
-            }
-        }, mediaConstraints);
+        if (peerConnection != null) {
+            peerConnection.setRemoteDescription(new SimpleSdpObserver(), new SessionDescription(SessionDescription.Type.OFFER, sdp));
+            peerConnection.createAnswer(new SimpleSdpObserver() {
+                @Override
+                public void onCreateSuccess(SessionDescription sessionDescription) {
+                    peerConnection.setLocalDescription(new SimpleSdpObserver(), sessionDescription);
+                    CallManager.getInstance().sendAnswerSDP(sessionDescription);
+                }
+            }, mediaConstraints);
+        }
     }
 
     // In response to receiving an answer SDP, the answer SDP is added to the session description.
