@@ -181,6 +181,7 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
               .setCancelable(false)
               .setNeutralButton(R.string.hangup,
                       new DialogInterface.OnClickListener() {
+
                          @Override
                          public void onClick(DialogInterface dialog, int id) {
                             finish();

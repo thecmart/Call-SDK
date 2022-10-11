@@ -32,7 +32,7 @@ public class CallNotificationHandler implements com.callsdk.NotificationPack.Cal
                         CallManager.getInstance().sendMessageToActivity(Config.getContext().getString(com.callsdk.call_sdk_core.R.string.failed_colon));
                     }
                     else {
-                        // CallManager.getInstance().startRingingAfterSendingNotification(callType);
+
                     }
                 }
             }

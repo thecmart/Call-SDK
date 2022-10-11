@@ -121,6 +121,7 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
             @Override
             public void onFinish() {
                 activityMessenger.messageFromCallManager(InternalMessage.Connection_Failure, null);
+                callTimeoutTimer.cancel();
                 hangup();
             }
         };
