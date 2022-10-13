@@ -336,9 +336,6 @@ public class ConnectActivity extends AppCompatActivity implements ActivityMessag
     @Override
     protected void onResume() {
         super.onResume();
-        CallManager.getInstance().setCurrentlyOnCall(false);
-        getAndPresentMessage();
-        CallManager.getInstance().setCurrentActivity(this);
     }
 
     // Here the token is updated and the system check to see if the current user has an actual username.

@@ -42,7 +42,7 @@ public class MainApplication extends Application {
         FirebaseApp.initializeApp(this);
         // Fire Stream is responsible for the packaging of data and direct communicating with Firebase.
         Fire.stream().initialize(this, new RealtimeService());
-        // Do we need this set to false? Why would we need the messages saved?
+        // These two settings are needed for the app to be able to receive the latest messages, even if the phone was asleep.
         Fire.stream().getConfig().deleteMessagesOnReceipt = false;
         Fire.stream().getConfig().emitEventForLastMessage = true;
         // Must instantiate the config instance here before we do anything else with it.
@@ -59,27 +59,30 @@ public class MainApplication extends Application {
         Config.setOnlineCheckTimeoutTime(15000);
         // This is the number of milliseconds it will take the phone to send another online report to the other phone it is making a call to.
         Config.setOnlineReportInterval(5000);
-        // This is the firebase server key that is needed for the firebase push messaging to work.
-        // TODO: This doesn't work yet, I have to figure out how to get it into the header of the FirebaseMessagingRetrofitClient.
-        Config.setFirebaseMessagingServerKey("AAAA2vKXx28:APA91bFzEe1Se4Vz2Yg2mNTrqTPj8sAOuatIaqd38kCUhnKaZ99hvyXXAO8CVdGEDRMnfwXEsWhdjFAT8kG5_9eC8OKJcNZzyZAu0pYQBacZi29CDcJIid9r7I0yyQeCybn5WWfcSUya");
 
         // These are all of the interfaces that communicate with firebase for various reasons.
+
+        // These are the classes that connect the CallManager to the messengers that send and receive non-WebRTC messages from firebase.
         CallManager.getInstance().setSIPMessageReceiverGateway(new SIPMessageReceiverGateway());
         CallManager.getInstance().setSIPMessageSenderGatewayInterface(new SIPMessageSenderGateway());
 
+        // These are the classes that connect the CallManager to the messengers that send and receive WebRTC messages from firebase.
         CallManager.getInstance().setWebRTCMessageReceiverGateway(new WebRTCMessageReceiverGateway());
         CallManager.getInstance().setWebRTCMessageSenderGatewayInterface(new WebRTCMessageSenderGateway());
 
+        // This is the class that directly sends all messages to firebase
         CallManager.getInstance().setFirebaseMessageSenderInterface(new FirebaseMessageSender() {});
+        // This is the class that sets this user's individual firebase token, which is needed for sending Firebase Cloud Messages (FCM) to each other.
         CallManager.getInstance().setFirebaseTokenProcessor(new FirebaseTokenProcessor() {});
 
+        // This is the Class that sends the Firebase Cloud messages.
         CallManager.getInstance().setCallNotificationInterface(new CallNotificationHandler());
         CallManager.getInstance().setQueryInterface(new UserSearchActivity());
 
+        // This is the Class that handles the firebase authentication.
         CallManager.getInstance().setFirebaseAuthenticator(new FirebaseAuthState());
 
         // FCM push notification setup.
-
         Uri soundUri = Uri.parse("android.resource://" + getApplicationContext().getPackageName() + "/" + R.raw.bell_phone);
 
         // Creating an Audio Attribute
@@ -88,6 +91,7 @@ public class MainApplication extends Application {
                 .setUsage(AudioAttributes.USAGE_ALARM)
                 .build();
 
+        // FCM incoming push notification response.
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
             NotificationManager notificationManager = (NotificationManager) getSystemService(NotificationManager.class);
             NotificationChannel channel = new NotificationChannel("news", "news", NotificationManager.IMPORTANCE_HIGH);
@@ -103,6 +107,7 @@ public class MainApplication extends Application {
             notificationManager.createNotificationChannel(channel);
         }
 
+        // This is the context of the entire package.
         Context context = this;
         Config.setContext(context);
     }
