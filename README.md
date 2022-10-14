@@ -1,0 +1,190 @@
+# WebRTC-New
+
+## Basic Information: ##
+
+WebRTC-New **(Maybe rename the app? What name should I give it? Any ideas?)** is an open source video and audio calling framework for android. The demo version is available **HERE (Will write link of demo here)**.  You can integrate this project into your own application in order to be able to make audio and video calls between users of your app.
+
+## Integration: ##
+
+These are the steps you have to perform in order to integrate WebRTC-New into your application:
+
+Requirements in project:
+**Do I need jcenter()? Should I add mavenCentral() to buildscript?**
+You will need to add
+`classpath 'com.android.tools.build:gradle:7.2.2'` and
+`classpath 'com.google.gms:google-services:4.3.10'`
+to your dependencies in the project level build gradle file.
+
+## Dependencies: ##
+
+(Need to add the dependencies for my project here)
+
+## Firebase Setup: ##
+1.	Go to the Firebase website and sign up or log in.
+2.	Go to the Firebase Console and make a new project.
+3.	Click Add project.
+4.	Choose a name and a location.
+5.	Click Settings (the gear icon). On the General tab, click Add App -> Add Firebase to your Android app.
+6.	Enter your package name - found in your app's build.gradle file, app name and SHA-1 key (required for phone sign-in).
+7.	Download the google-services.json file and add it to your app project. It should be added inside the app folder.
+8.	In the Firebase Console click Database, scroll down and create a new Realtime Database -> Start in test mode.
+9.	In the Firebase dashboard click Authentication -> Sign-in method and enable all the appropriate methods.
+
+## Push Notifications: ##
+
+In order to be able to send firebase cloud notifications, you will need to use your firebase server key. In order to retrieve your firebase server key, go to your firebase console. Go into your project. Go to Project Overview -> Project Settings. Click on Cloud Messaging. Copy the server key.
+The current setup is to place the server key into the FirebaseMessagingRetrofitClient interface where it says “Authorization:key=” after the = sign. This setup is however not entirely secure, as any user who decompiles the code will be able to retrieve the key. You can change this by setting up your own FCM system within the project.
+
+## Firebase Rules: ##
+
+Make sure your firebase database rules are set up so as to prevent any tampering. At its most basic, what you need to do is make sure that only people who are logged in to your app are able to read or write to your firebase database. On top of that, the rules for the tokens are written such that each user can write his or her own token into the list, but everyone can read all of the tokens.
+
+`
+{
+  "rules": {
+    "firestream": {
+      "prod": {
+        "users": {
+          ".indexOn": ["email", "username"],
+          "$user_id": {
+            "messages": {
+              ".indexOn": [
+                "from",
+                "date"
+              ]
+            }
+          },
+              ".write": "auth != null",
+              ".read": "auth != null"
+        }
+      }
+    },
+      "Tokens": {
+        "$user_id": {
+        ".read": "auth != null",
+        ".write": "auth != null && $user_id === auth.uid"
+        }
+      }
+  }
+}
+`
+
+You can however modify the rules if you want in order to further restrict the writing and reading privileges. Any user has to be able to write to another user’s “messages” branch, and any user has to be able to read all the data in another user’s $user_id branch except for the message branch. Each user also has to be able to write and read all of their own data. Other than that, all writing and reading can be restricted if need be.
+
+## Interaction with the project / Module designation: ##
+
+**In the** `MainApplication` **Class, the various modules that perform specific functions are loaded into the app. These can be exchanged or modified as needed:**
+
+The Firebase app is responsible for the background connection with firebase.
+`FirebaseApp.initializeApp(this);`
+
+Fire Stream is responsible for the packaging of data and direct communicating with Firebase.
+`Fire.stream().initialize(this, new RealtimeService());`
+
+These two settings are needed for the app to be able to receive the latest messages, even if the phone was asleep.
+`Fire.stream().getConfig().deleteMessagesOnReceipt = false;`
+
+Same as above.
+`Fire.stream().getConfig().emitEventForLastMessage = true;`
+
+Must instantiate the config instance here before we do anything else with it.
+`Config.getInstance();`
+
+This is the number of milliseconds before a call that rings is cancelled due to the other user not responding.
+`Config.setRingTimeoutTime(120000);`
+
+The number of milliseconds a call will go on for before it times out.
+`Config.setCallTimeoutTime(3600000);`
+
+This is the default avatar image placeholder.
+`Config.setDefaultProfilePlaceholder(R.drawable.icn_100_profile);`
+
+This is the STUN Server that is used to generate the ICE candidates.
+`Config.setStunServer("stun:stun.l.google.com:19302");`
+
+This is the number of milliseconds it will take the app to declare the user offline if it does not receive any online report from the other user.
+`Config.setOnlineCheckTimeoutTime(15000);`
+
+This is the number of milliseconds it will take the phone to send another online report to the other phone it is making a call to.
+`Config.setOnlineReportInterval(5000);`
+
+
+**These are all of the interfaces that communicate with firebase for various reasons:**
+
+These are the classes that connect the CallManager to the messengers that send and receive non-WebRTC messages from firebase.
+`CallManager.getInstance().setSIPMessageReceiverGateway(new SIPMessageReceiverGateway());`
+`CallManager.getInstance().setSIPMessageSenderGatewayInterface(new SIPMessageSenderGateway());`
+
+These are the classes that connect the CallManager to the messengers that send and receive WebRTC messages from firebase.
+`CallManager.getInstance().setWebRTCMessageReceiverGateway(new WebRTCMessageReceiverGateway());`
+`CallManager.getInstance().setWebRTCMessageSenderGatewayInterface(new WebRTCMessageSenderGateway());`
+
+This is the class that directly sends all messages to firebase.
+`CallManager.getInstance().setFirebaseMessageSenderInterface(new FirebaseMessageSender() {});`
+
+This is the class that sets this user's individual firebase token, which is needed for sending Firebase Cloud Messages (FCM) to each other.
+`CallManager.getInstance().setFirebaseTokenProcessor(new FirebaseTokenProcessor() {});`
+
+This is the class that sends the Firebase Cloud messages.
+`CallManager.getInstance().setCallNotificationInterface(new CallNotificationHandler());`
+
+This is the class that carries out the search for a user to call.
+`CallManager.getInstance().setQueryInterface(new UserSearchActivity());`
+
+This is the Class that handles the firebase authentication.
+`CallManager.getInstance().setFirebaseAuthenticator(new FirebaseAuthState());`
+
+## Staging Activity (Connect Activity): ##
+
+The primary means of interacting with the app is with the `ConnectActivity`. This is where another user whom you want to call can be selected via the search activity, and a call can be made.  You can either use the Activity as it appears in the demo version, or you can subclass it and use it as you will. In order to subclass it you can extend it by writing `Extends ConnectActivity`.
+
+**The method setup of the activity is as follows:**
+
+`createSignInIntent()` is the method that performs the sign in into Firebase.
+
+`getAndPresentMessage()` is the method that presets messages to the user that are sent from the `CallManager`.
+
+`updateToken()` contacts Firebase and re-sets the token on the Firebase database which is required for the Firebase Cloud Messaging (FCM) to work.
+
+`getUserNameForUID()` is the method retrieves the username of another user from Firebase and loads it into the `ConnectActivity`.
+
+`setOtherUserName()` this writes the name of the other user into the appropriate space in the `ConnectActivity`.
+
+`showToast()` places messages on the screen.
+
+`setAllFirebaseAndUIData()` this method is triggered when a user logs in or when the activity is resumed. It triggers `updateToken()` and `checkIfUserHasUsername()`.
+
+`updateUI()` changes what is on the screen based on if a user is logged in or not.
+
+`toggleLoginButtons()` is controlled by updateUI.
+
+`checkIfUserHasUsername()` checks if the account that the user that has just logged in on actually has an official user name in the firebase database.
+
+`makeUserGetAUsername()` If the user has no username, this method is triggered.
+
+`writeUsernameToFirebase()` when a username is selected, it will check to see that no one else has that name in firebase, and then writes it to the user’s account if no one else has it yet.
+
+`signInAnonymously()` you can use this method if you want to set up anonymous login.
+
+`onRequestPermissionResult()` this method responds to what the user inputs for the permissions. There are several permissions that are required for the app to function. If the user inputs no to any one of them the app will inform the user that it is requires and then turn itself off.
+
+`messageFromCallManager()` this method handles the messages that are sent to it from the `CallManager`.
+
+## Search Activity: ##
+
+The `SearchActivity` is located in the `FirebaseQueryPack`. It’s methods are as follows:
+
+`onCreate()` is what sets the search by email and search by username buttons. These have the effect of accessing firebase and searching for a given username or email address. Your firebase database will have to be configured to allow indexing for each of these data points. See the FirebaseSetup section for more information. When the data returns from firebase, the valueEventListener responds and the user is presented in the recycler view below the buttons, called userListView in this case. Clicking on one of the users will result in that user being designated as the other call user in the `CallManager`, and the current activity is re-set to the `ConnectActivity`. 
+
+## Firebase Cloud Messaging (FCM): ##
+
+In order for the app to work, it has to be able to send Firebase Cloud Messages (FCM) from one phone to another. This is because the phone you are calling will probably have this app in the background, or the phone itself will be asleep. The FCM message wakes the phone up and/or pulls the app into the foreground.
+
+The current way this is set up is as follows:
+
+The FCM messaging is done in the call-sdk-notifications module. The FCM messages are sent via the `CallNotificationHandler` Class. Retrofit is used via the Client class and the `FirebaseMessagingRetrofitClient `interface is used to set up the actual header of the message.
+
+In it you will find the authorization key hardcoded into the “Headers” section. In order for this app to work for you, you will need to retrieve you own authorization key from your firebase console and paste it here. This system is not as secure as it could be, and you may want to configure your FCM sending mechanism in a more secure manner depending on what kinds of clientele will have access to your app.
+
+The FCM messages are constructed in the `FirebaseCloudMessage` Class. The `FirebaseTokenProcessor` loads the token of the individual user into firebase so that other users can retrieve that token in order to be able to contact you as a user directly using FCM messages in order to start calls. The `MyResponse` class is where the integers are located that allow you to process the response from firebase in `CallNotificationHandler` when you get a response back from firebase as to the sending of an FCM. The class `MyFireBaseMessagingService` handles the incoming FCM message. At the moment the appropriate method is empty, but it can be modified to suit your specific needs.
+The messages as of right now only serve to wake the other phone up and/or pull the app into the foreground so that it can respond to the incoming call. The messages are triggered in two places in the `ConnectActivity`. Once for triggering a video call, and once for an audio call. When the respective buttons for these are clicked, the `CallNotificationHandler` interface in the `ConnectActivity` is given the command to start either a video call or an audio call depending on which button was pressed. The `CallNotificationHandler` interface connecting the `CallNotificationHandler` to the `ConnectActivity` is set in the `MainApplication`. You can configure this setup to send and receive notifications in any way you like.
