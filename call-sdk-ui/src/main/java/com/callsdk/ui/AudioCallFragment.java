@@ -114,7 +114,6 @@ public class AudioCallFragment extends Fragment {
         // This is the timer that is displayed on screen.
         startTimer();
 
-        // TODO: This is done here only to test whether the rendering of the user profile image works.
         setUserImage(null);
         // Now we actually return the view as this method has to do.
         return view;
@@ -122,7 +121,7 @@ public class AudioCallFragment extends Fragment {
 
     protected void setUserImage(@Nullable String otherUserImageUri) {
         if (otherUserImageUri != null) {
-            // TODO: Must implement way for system to retrieve information.
+
             Glide.with(activity.get()).load(otherUserImageUri).dontAnimate().into(otherUserAvatarView);
         }
         else {

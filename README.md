@@ -19,6 +19,21 @@ to your dependencies in the project level build gradle file.
 
 (Need to add the dependencies for my project here)
 
+In your `Manifest.xml` file, you have to add the following:
+
+``<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+<uses-permission android:name="android.permission.RECORD_AUDIO" />
+<uses-permission android:name="android.permission.CAMERA" />
+<uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+<uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+<uses-permission android:name="android.permission.VIBRATE" />
+<uses-permission android:name="android.permission.WAKE_LOCK" />
+<uses-permission android:name="android.permission.DISABLE_KEYGUARD" />``
+
 ## Firebase Setup: ##
 1.	Go to the Firebase website and sign up or log in.
 2.	Go to the Firebase Console and make a new project.
@@ -160,7 +175,7 @@ The primary means of interacting with the app is with the `ConnectActivity`. Thi
 
 `checkIfUserHasUsername()` checks if the account that the user that has just logged in on actually has an official user name in the firebase database.
 
-`makeUserGetAUsername()` If the user has no username, this method is triggered.
+`makeUserGetAUsername()` if the user has no username, this method is triggered.
 
 `writeUsernameToFirebase()` when a username is selected, it will check to see that no one else has that name in firebase, and then writes it to the user’s account if no one else has it yet.
 
@@ -172,9 +187,73 @@ The primary means of interacting with the app is with the `ConnectActivity`. Thi
 
 ## Search Activity: ##
 
+The `SearchActivity` is used to find a user on firebase that you can then make a call to.
+
 The `SearchActivity` is located in the `FirebaseQueryPack`. It’s methods are as follows:
 
 `onCreate()` is what sets the search by email and search by username buttons. These have the effect of accessing firebase and searching for a given username or email address. Your firebase database will have to be configured to allow indexing for each of these data points. See the FirebaseSetup section for more information. When the data returns from firebase, the valueEventListener responds and the user is presented in the recycler view below the buttons, called userListView in this case. Clicking on one of the users will result in that user being designated as the other call user in the `CallManager`, and the current activity is re-set to the `ConnectActivity`. 
+
+## Ringing Activity: ##
+
+The `RingingActivity` is what the user sees while making a call, or receiving a call. Once a call is answered it then switches to the `CallActivity`.
+
+`oncreate()` creates the views, which change depending on whether the pending call is going to be a video call or an audio call.
+
+`messageFromCallManager()` is the method which is called when the `CallManager` sends a message to the activity. If the call is accepted or declined, or an error occurs, the message is sent to this method.
+
+`displayCallEndedMessage()` displays a dialog box to the user in the event that the call in declined by the other user or if there is an internet connection problem.
+
+## Call Activity: ##
+
+This is where the call actually happens. There are two fragments the activity employs; the `VideoCallFragment` and `AudioCallFragment`, depending on whether the call is a video call or an audio call.
+
+`onCreate()` is where the appropriate fragment is selected based on what kind of call it is.
+
+`executeCreateCallModel()` is how the call model is instantiated and loaded with the data of the current call.
+
+`messageFromCallManager()` is the method which is called when the `CallManager` sends a message to the activity. If the call is ended, if the internet connection fails, or an error occurs, the message is sent to this method.
+
+`cancelTimer()` when the call is ended, the relevant fragment is told to end its call timer that is displayed on screen.
+
+`displayCallEndedMessage()` is used to show a dialog box when the call is ended, either by the user ending the call, or the other user ending it, or by an internet connection failure.
+
+## Audio Call Fragment ##
+
+The `AudioCallFragment` receives a weak reference to the CallActivity when it is instantiated.
+
+`onCreateView()` is used to set up all if the views and buttons. In this case there are no video screen to worry about.
+
+`setUserImage()` can be used if you want to post an avatar image of the user you are calling on the screen. You will need give the method the URL of the image.
+
+`startTimer()` creates the timer that you see at the top of the screen.
+
+`onRequestVideoCallReceived()` is triggered when the other user requests to switch to a video call.
+
+`onRequestVideoCallDenied()` is triggered when you request the other user to switch to a video call and the other user denies it.
+
+`onRequestForVideoCallCancelled()` is triggered if the other user requests to switch to a video call and then retracts the request.
+
+`setOtherUserId()` writes the UID of the other user to the fragment.
+
+`cancelTimer()` this ends the call timer on the screen.
+
+## Video Call Fragment ##
+
+The `VideoCallFragment` receives a weak reference to the CallActivity when it is instantiated.
+
+`onCreateView()` is used to set up all if the views and buttons. The video surfaces are configured using objects from the `CallManager`.
+
+`startTimer()` creates the timer that you see at the top of the screen.
+
+`onTouch()` configures how the video surfaces respond to being touched. You can move the little screen around the larger one, and it will snap into place in the closest of the four corners.
+
+`setSwappedFeeds()` when triggered switches the views of the large and small video surfaces. It is triggered by clicking on the small video surface.
+
+`setOtherUserId()` writes the UID of the other user to the fragment.
+
+`cancelTimer()` this ends the call timer on the screen.
+
+`releasePipRenderer()` this is triggered when the call ends. It deactivates the rendering engine since the screens no longer exist.
 
 ## Firebase Cloud Messaging (FCM): ##
 
