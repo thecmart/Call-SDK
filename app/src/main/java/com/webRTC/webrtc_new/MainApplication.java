@@ -91,10 +91,10 @@ public class MainApplication extends Application {
                 .setUsage(AudioAttributes.USAGE_ALARM)
                 .build();
 
-        // FCM incoming push notification response.
+        // FCM incoming push notification channel setup.
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
             NotificationManager notificationManager = (NotificationManager) getSystemService(NotificationManager.class);
-            NotificationChannel channel = new NotificationChannel("news", "news", NotificationManager.IMPORTANCE_HIGH);
+            NotificationChannel channel = new NotificationChannel("message", "message", NotificationManager.IMPORTANCE_HIGH);
             channel.setImportance(NotificationManager.IMPORTANCE_HIGH);
             channel.enableVibration(true);
             channel.setVibrationPattern(new long[] { 1000, 2000, 3000, 4000, 5000 });

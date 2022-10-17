@@ -15,10 +15,10 @@ public class FirebaseCloudMessage {
 
         android = new HashMap();
         android.put("priority", "HIGH");
-        android.put("channel_id", "news");
+        android.put("channel_id", "message");
 
         HashMap<String, Object> androidNotification = new HashMap<>();
-        androidNotification.put("channel_id", "news");
+        androidNotification.put("channel_id", "message");
 
         android.put("notification", androidNotification);
 
@@ -32,6 +32,3 @@ public class FirebaseCloudMessage {
     public FirebaseCloudMessage() {
     }
 }
-
-// HashMap pushNotificationPayloadHashmap
-//         this.data = pushNotificationPayloadHashmap;

@@ -187,11 +187,21 @@ The primary means of interacting with the app is with the `ConnectActivity`. Thi
 
 ## Search Activity: ##
 
-The `SearchActivity` is used to find a user on firebase that you can then make a call to.
+The `UserSearchActivity` is used to find a user on firebase that you can then make a call to.
 
-The `SearchActivity` is located in the `FirebaseQueryPack`. It’s methods are as follows:
+The `UserSearchActivity` is located in the `FirebaseQueryPack`. It’s methods are as follows:
 
-`onCreate()` is what sets the search by email and search by username buttons. These have the effect of accessing firebase and searching for a given username or email address. Your firebase database will have to be configured to allow indexing for each of these data points. See the FirebaseSetup section for more information. When the data returns from firebase, the valueEventListener responds and the user is presented in the recycler view below the buttons, called userListView in this case. Clicking on one of the users will result in that user being designated as the other call user in the `CallManager`, and the current activity is re-set to the `ConnectActivity`. 
+`onCreate()` is what sets the search by email and search by username buttons. These have the effect of accessing firebase and searching for a given username or email address. Your firebase database will have to be configured to allow indexing for each of these data points. See the FirebaseSetup section for more information. When the data returns from firebase, the valueEventListener responds and the user is presented in the recycler view below the buttons, called userListView in this case. Clicking on one of the users will result in that user being designated as the other call user in the `CallManager`, and the current activity is re-set to the `ConnectActivity`.
+
+Using your own Search Activity:
+
+If you want to subclass the `UserSearchActivity` or use your own Search Activity, the interfacing points are as follows:
+
+The `UserSearchActivity` is triggered from the `ConnectActivity` with the search button.
+
+It uses the `userListAdapter` object to list the users, and then when a particular user is clicked, an intent is created to start the `ConnectActivity` again. Before the intent is sent, the line `CallManager.getInstance().setOtherCallUser(callUsers.get(position));` is used to set the selected user as the party to be called.
+
+The intent is then triggered and the `ConnectActivity` uses the data to designate the selected user as the user to be called in the `CallManager`. 
 
 ## Ringing Activity: ##
 
@@ -259,11 +269,16 @@ The `VideoCallFragment` receives a weak reference to the CallActivity when it is
 
 In order for the app to work, it has to be able to send Firebase Cloud Messages (FCM) from one phone to another. This is because the phone you are calling will probably have this app in the background, or the phone itself will be asleep. The FCM message wakes the phone up and/or pulls the app into the foreground.
 
-The current way this is set up is as follows:
+**The current way this is set up is as follows:**
 
-The FCM messaging is done in the call-sdk-notifications module. The FCM messages are sent via the `CallNotificationHandler` Class. Retrofit is used via the Client class and the `FirebaseMessagingRetrofitClient `interface is used to set up the actual header of the message.
+The FCM messaging is done in the call-sdk-notifications module. The FCM messages are sent via the `CallNotificationHandler` Class. Retrofit is used via the Client class and the `FirebaseMessagingRetrofitClient` interface is used to set up the actual header of the message.
 
 In it you will find the authorization key hardcoded into the “Headers” section. In order for this app to work for you, you will need to retrieve you own authorization key from your firebase console and paste it here. This system is not as secure as it could be, and you may want to configure your FCM sending mechanism in a more secure manner depending on what kinds of clientele will have access to your app.
 
 The FCM messages are constructed in the `FirebaseCloudMessage` Class. The `FirebaseTokenProcessor` loads the token of the individual user into firebase so that other users can retrieve that token in order to be able to contact you as a user directly using FCM messages in order to start calls. The `MyResponse` class is where the integers are located that allow you to process the response from firebase in `CallNotificationHandler` when you get a response back from firebase as to the sending of an FCM. The class `MyFireBaseMessagingService` handles the incoming FCM message. At the moment the appropriate method is empty, but it can be modified to suit your specific needs.
-The messages as of right now only serve to wake the other phone up and/or pull the app into the foreground so that it can respond to the incoming call. The messages are triggered in two places in the `ConnectActivity`. Once for triggering a video call, and once for an audio call. When the respective buttons for these are clicked, the `CallNotificationHandler` interface in the `ConnectActivity` is given the command to start either a video call or an audio call depending on which button was pressed. The `CallNotificationHandler` interface connecting the `CallNotificationHandler` to the `ConnectActivity` is set in the `MainApplication`. You can configure this setup to send and receive notifications in any way you like.
+The messages as of right now only serve to wake the other phone up and/or pull the app into the foreground so that it can respond to the incoming call. The messages are triggered in two places in the `ConnectActivity`. Once for triggering a video call, and once for an audio call. Look for the two `callNotificationHandler.sendNotifications` lines. When the respective buttons for these are clicked, the `CallNotificationHandler` interface in the `ConnectActivity` is given the command to start either a video call or an audio call depending on which button was pressed. The `CallNotificationHandler` interface connecting the `CallNotificationHandler` to the `ConnectActivity` is set in the `MainApplication`. You can configure this setup to send and receive notifications in any way you like.
+
+**Adding your own FCM messaging setup:**
+
+If you would like to add your own FCM messaging setup, there are several interfacing points that are important. You can modify the `FirebaseCloudMessage` Class to change the way the FCM messages are created. The only critical parts of them are the string `to`, which is the token code used to identify the user the message will be sent to, and the `channel_id` strings, which in this case have to be called "message", so that the receiving app will be able to the receive the message. If you are going to change this then you will also have to change the `message` strings in the `MainApplication` Class in the `FCM incoming push notification channel setup` section. This creates the channel for the incoming FCM messages. Beyond this, the strings `body` and `title` are what control what the receiver sees on the incoming message.
+You can alter how the message is received in `MyFirebaseMessagingService` if you so choose. Please consult the following [https://miro.medium.com/max/4800/1*MmFVYxlyWlZ7PGEWX30dug.png](https://miro.medium.com/max/4800/1*MmFVYxlyWlZ7PGEWX30dug.png "image") if you want to learn how android handles incoming push messages.
