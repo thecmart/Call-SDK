@@ -76,13 +76,13 @@
                     android:id="@+id/send_push_notification_video"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Push Notification Video Call" />
+                    android:text="Video Call" />
 
                 <Button
                     android:id="@+id/send_push_notification_audio"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Push Notification Audio Call" />
+                    android:text="Audio Call" />
 
             </LinearLayout>
         </LinearLayout>

@@ -70,6 +70,9 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.UserVi
             textViewUserEmail = itemView.findViewById(R.id.text_view_user_email);
             textViewUserUID = itemView.findViewById(R.id.text_view_user_UID);
 
+            // The user does not need to see the user UID, but it can be made visivle for diagnostic purposes.
+            textViewUserUID.setVisibility(View.GONE);
+
             // If the user clicks on another user, that user will be stored in the call manager as the other user,
             // and we will switch back to the Connect Activity.
             view.setOnClickListener(view -> {
