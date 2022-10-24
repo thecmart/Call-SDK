@@ -1,4 +1,4 @@
-package com.webRTC.webrtc_new.FirebaseQueryPack;
+package com.call_sdk.callsdk_app.FirebaseQueryPack;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -15,7 +15,7 @@ import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.CallUser;
 import com.callsdk.actualCore.Keys;
 import com.callsdk.call_sdk_ui.R;
-import com.webRTC.webrtc_new.ConnectActivity;
+import com.call_sdk.callsdk_app.ConnectActivity;
 
 import java.util.List;
 
@@ -39,7 +39,7 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.UserVi
     }
 
     // The suppression of the lint is being suppressed here because this list is only refreshed when the user
-    // performs a search, so thje position will not change that often-
+    // performs a search, so thhe position will not change that often.
     @Override
     public void onBindViewHolder (@NonNull UserListAdapter.UserViewHolder holder, @SuppressLint("RecyclerView") int position) {
         CallUser callUser = callUsers.get(position);

@@ -1,4 +1,4 @@
-package com.webRTC.webrtc_new;
+package com.call_sdk.callsdk_app;
 
 import android.app.Application;
 import android.app.Notification;
@@ -8,6 +8,7 @@ import android.content.Context;
 import android.media.AudioAttributes;
 import android.net.Uri;
 
+import com.call_sdk.callsdk_app.FirebaseQueryPack.UserSearchActivity;
 import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.Config;
 import com.callsdk.actualCore.Keys;
@@ -21,7 +22,7 @@ import com.callsdk.webrtc.WebRTCMessageReceiverGateway;
 import com.callsdk.webrtc.WebRTCMessageSenderGateway;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.messaging.FirebaseMessaging;
-import com.webRTC.webrtc_new.FirebaseQueryPack.UserSearchActivity;
+import com.webRTC.webrtc_new.R;
 
 import firestream.chat.namespace.Fire;
 import firestream.chat.realtime.RealtimeService;
