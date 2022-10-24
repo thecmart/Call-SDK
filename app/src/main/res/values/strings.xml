@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">WebRTC-New</string>
+    <string name="app_name">Call-SDK</string>
     <string name="main_screen_enter_room_number_text">Enter the room number:</string>
     <string name="room_number">Room Number</string>
     <string name="video_call">Video Call</string>
