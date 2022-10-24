@@ -1,4 +1,4 @@
-package com.call_sdk.callsdk_app.FirebaseQueryPack;
+package com.webRTC.webrtc_new.FirebaseQueryPack;
 
 import android.os.Bundle;
 import android.widget.Button;
@@ -18,10 +18,9 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 import com.webRTC.webrtc_new.R;
+
 import java.util.ArrayList;
 import java.util.List;
-
-;
 
 public class UserSearchActivity extends AppCompatActivity implements Query {
 
