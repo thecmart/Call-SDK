@@ -1,4 +1,4 @@
-package com.webRTC.webrtc_new;
+package com.webRTC.call_sdk;
 
 import android.app.Application;
 import android.app.Notification;
@@ -21,7 +21,7 @@ import com.callsdk.webrtc.WebRTCMessageReceiverGateway;
 import com.callsdk.webrtc.WebRTCMessageSenderGateway;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.messaging.FirebaseMessaging;
-import com.webRTC.webrtc_new.FirebaseQueryPack.UserSearchActivity;
+import com.webRTC.call_sdk.FirebaseQueryPack.UserSearchActivity;
 
 import firestream.chat.namespace.Fire;
 import firestream.chat.realtime.RealtimeService;

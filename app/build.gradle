@@ -7,7 +7,7 @@ android {
     compileSdkVersion 32
 
     defaultConfig {
-        applicationId "com.webRTC.webrtc_new"
+        applicationId "com.webRTC.call_sdk"
         minSdkVersion 21
         targetSdkVersion 32
         versionCode 1
@@ -35,7 +35,7 @@ android {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
-    namespace 'com.webRTC.webrtc_new'
+    namespace 'com.webRTC.call_sdk'
 }
 
 dependencies {
