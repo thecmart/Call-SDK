@@ -88,7 +88,7 @@ You can however modify the rules if you want in order to further restrict the wr
 
 ## Interaction with the project / Module designation: ##
 
-**In the** `MainApplication` **Class, the various modules that perform specific functions are loaded into the app. These can be exchanged or modified as needed:**
+**In the `MainApplication` class, the various modules that perform specific functions are loaded into the app. These can be exchanged or modified as needed:**
 
 The Firebase app is responsible for the background connection with firebase.
 `FirebaseApp.initializeApp(this);`
@@ -146,7 +146,7 @@ This is the class that sends the Firebase Cloud messages.
 This is the class that carries out the search for a user to call.
 `CallManager.getInstance().setQueryInterface(new UserSearchActivity());`
 
-This is the Class that handles the firebase authentication.
+This is the class that handles the firebase authentication.
 `CallManager.getInstance().setFirebaseAuthenticator(new FirebaseAuthState());`
 
 ## Staging Activity (Connect Activity): ##
@@ -271,16 +271,18 @@ In order for the app to work, it has to be able to send Firebase Cloud Messages 
 
 **The current way this is set up is as follows:**
 
-The FCM messaging is done in the call-sdk-notifications module. The FCM messages are sent via the `CallNotificationHandler` Class. Retrofit is used via the Client class and the `FirebaseMessagingRetrofitClient` interface is used to set up the actual header of the message.
+The FCM messaging is done in the call-sdk-notifications module. The FCM messages are sent via the `CallNotificationHandler` class. Volley is used via the client class and the `FCMSenderSingleton` interface is used to set up the actual message.
 
-In it you will find the authorization key hardcoded into the “Headers” section. In order for this app to work for you, you will need to retrieve you own authorization key from your firebase console and paste it here. This system is not as secure as it could be, and you may want to configure your FCM sending mechanism in a more secure manner depending on what kinds of clientele will have access to your app.
+**IMPORTANT! THIS CONCERNS YOUR SERVER KEY!**
 
-The FCM messages are constructed in the `FirebaseCloudMessage` Class. The `FirebaseTokenProcessor` loads the token of the individual user into firebase so that other users can retrieve that token in order to be able to contact you as a user directly using FCM messages in order to start calls. The `MyResponse` class is where the integers are located that allow you to process the response from firebase in `CallNotificationHandler` when you get a response back from firebase as to the sending of an FCM. The class `MyFireBaseMessagingService` handles the incoming FCM message. At the moment the appropriate method is empty, but it can be modified to suit your specific needs.
+In the `CallNotificationHandler` you will find the firebase server key authorization key, which is taken from the `Config` file. In order for this app to work for you, you will need to retrieve your own authorization key from your firebase console and store it in the `Config` file via `Config.setServerKey()` in the `MainApplication` class. This system is not as secure as it could be, and you may want to configure your FCM sending mechanism in a more secure manner depending on what kinds of clientele will have access to your app.
+
+The FCM messages are constructed in the `FirebaseCloudMessageJSONGenerator` class. The `FirebaseTokenProcessor` loads the token of the individual user into firebase so that other users can retrieve that token in order to be able to contact you as a user directly using FCM messages in order to start calls. The `MyResponse` class is where the integers are located that allow you to process the response from firebase in `CallNotificationHandler` when you get a response back from firebase as to the sending of an FCM. The class `MyFireBaseMessagingService` handles the incoming FCM message. At the moment the appropriate method is empty, but it can be modified to suit your specific needs.
 The messages as of right now only serve to wake the other phone up and/or pull the app into the foreground so that it can respond to the incoming call. The messages are triggered in two places in the `ConnectActivity`. Once for triggering a video call, and once for an audio call. Look for the two `callNotificationHandler.sendNotifications` lines. When the respective buttons for these are clicked, the `CallNotificationHandler` interface in the `ConnectActivity` is given the command to start either a video call or an audio call depending on which button was pressed. The `CallNotificationHandler` interface connecting the `CallNotificationHandler` to the `ConnectActivity` is set in the `MainApplication`. You can configure this setup to send and receive notifications in any way you like.
 
 Currently, if one is called while either the phone is asleep or the app is in the background, one will receive a notification. If one clicks on the notification, one is taken through the start up process of the app. As there will be a start call message pending, the `ConnectActivity` will be started, and it will immediately switch to the `RingingActivity`, as the `messageFromCallManager` method will be triggered in `ConnectActivity` with the `InternalMessage.Start_Call` tag. When you integrate this project into your own you will have to make your initially launched activity a subclass of the `ConnectActivity` so that the `RingingActivity` can be launched from it.
 
 **Adding your own FCM messaging setup:**
 
-If you would like to add your own FCM messaging setup, there are several interfacing points that are important. You can modify the `FirebaseCloudMessage` Class to change the way the FCM messages are created. The only critical parts of them are the string `to`, which is the token code used to identify the user the message will be sent to, and the `channel_id` strings, which in this case have to be called "message", so that the receiving app will be able to the receive the message. If you are going to change this then you will also have to change the `message` strings in the `MainApplication` Class in the `FCM incoming push notification channel setup` section. This creates the channel for the incoming FCM messages. Beyond this, the strings `body` and `title` are what control what the receiver sees on the incoming message.
+If you would like to add your own FCM messaging setup, there are several interfacing points that are important. You can modify the `FirebaseCloudMessage` class to change the way the FCM messages are created. The only critical parts of them are the string `to`, which is the token code used to identify the user the message will be sent to, and the `channel_id` strings, which in this case have to be called "message", so that the receiving app will be able to the receive the message. If you are going to change this then you will also have to change the `message` strings in the `MainApplication` class in the `FCM incoming push notification channel setup` section. This creates the channel for the incoming FCM messages. Beyond this, the strings `body` and `title` are what control what the receiver sees on the incoming message.
 You can alter how the message is received in `MyFirebaseMessagingService` if you so choose. Please consult the following [https://miro.medium.com/max/4800/1*MmFVYxlyWlZ7PGEWX30dug.png](https://miro.medium.com/max/4800/1*MmFVYxlyWlZ7PGEWX30dug.png "image") if you want to learn how android handles incoming push messages.
