@@ -51,29 +51,5 @@ public class CallNotificationHandler implements com.callsdk.NotificationPack.Cal
 
         FCMSenderSingleton.getInstance(Config.getContext()).addToRequestQueue(jsonObjectRequest);
 
-        /*FirebaseMessagingRetrofitClient firebaseMessagingRetrofitClient = Client.getClient(Keys.GOOGLE_APIS).create(FirebaseMessagingRetrofitClient.class);
-
-        FirebaseCloudMessage firebaseCloudMessage = new FirebaseCloudMessage(usertoken);
-
-        firebaseMessagingRetrofitClient.sendNotification(firebaseCloudMessage).enqueue(new Callback<MyResponse>() {
-            @Override
-            public void onResponse(Call<MyResponse> call, Response<MyResponse> response) {
-                if (response.code() == 200) {
-                    if (response.body().success != 1) {
-                        CallManager.getInstance().sendMessageToActivity(Config.getContext().getString(com.callsdk.call_sdk_core.R.string.failed_colon));
-                    }
-                    else {
-
-                    }
-                }
-            }
-
-            @Override
-            public void onFailure(Call<MyResponse> call, Throwable t) {
-                String string = t.toString();
-                CallManager.getInstance().sendMessageToActivity(Config.getContext().getString(com.callsdk.call_sdk_core.R.string.failed_colon) + string);
-            }
-        });*/
-
     }
 }

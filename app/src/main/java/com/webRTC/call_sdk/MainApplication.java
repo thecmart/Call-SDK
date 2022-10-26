@@ -56,7 +56,7 @@ public class MainApplication extends Application {
         // This is the STUN Server that is used to generate the ICE candidates.
         Config.setStunServer("stun:stun.l.google.com:19302");
         // This is the number of milliseconds it will take the app to declare the user offline if it does not receive any online report from the other user.
-        Config.setOnlineCheckTimeoutTime(15000);
+        Config.setOnlineCheckTimeoutTime(30000);
         // This is the number of milliseconds it will take the phone to send another online report to the other phone it is making a call to.
         Config.setOnlineReportInterval(5000);
         // This is the Firebase server key needed for sending firebase push notifications from one phone to another.
