@@ -9,6 +9,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -164,6 +165,10 @@ public class RingingActivity extends AppCompatActivity implements ActivityMessag
       else if (internalMessageEnum == InternalMessage.Connection_Failure) {
          timer.cancel();
          displayCallEndedMessage(getString(R.string.connection_failure));
+      }
+      else if (internalMessageEnum == InternalMessage.Display_Toast) {
+         String messageString = (String) map.get("message");
+         Toast.makeText(this, messageString, Toast.LENGTH_LONG).show();
       }
    }
 

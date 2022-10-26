@@ -13,6 +13,15 @@ public class Config {
     protected static int defaultProfilePlaceholder = R.drawable.icn_100_profile;
     protected static String stunServer;
     protected static String connectActivity;
+    protected static String serverKey;
+
+    public static String getServerKey() {
+        return serverKey;
+    }
+
+    public static void setServerKey(String serverKey) {
+        Config.serverKey = serverKey;
+    }
 
     public static String getFirebaseMessagingServerKey() {
         return firebaseMessagingServerKey;

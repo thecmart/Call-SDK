@@ -28,7 +28,4 @@ public class FirebaseCloudMessage {
         notification.put("sound", "bell_phone");
 
     }
-
-    public FirebaseCloudMessage() {
-    }
 }
