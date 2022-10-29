@@ -1,4 +1,4 @@
-package com.webRTC.call_sdk;
+package com.callsdk.call_sdk;
 
 import android.Manifest;
 import android.content.DialogInterface;
@@ -47,7 +47,7 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.Query;
 import com.google.firebase.database.ValueEventListener;
-import com.webRTC.call_sdk.FirebaseQueryPack.UserSearchActivity;
+import com.callsdk.call_sdk.FirebaseQueryPack.UserSearchActivity;
 
 import java.util.ArrayList;
 import java.util.Arrays;
