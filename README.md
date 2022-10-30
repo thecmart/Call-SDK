@@ -18,6 +18,17 @@ You will need to add
 `classpath 'com.google.gms:google-services:4.3.10'`
 to your dependencies in the project level build gradle file.
 
+``buildscript {
+repositories {
+google()
+jcenter()
+}
+dependencies {
+classpath 'com.android.tools.build:gradle:7.2.2'
+classpath 'com.google.gms:google-services:4.3.10'
+    }
+}``
+
 ## Dependencies: ##
 
 (Need to add the dependencies for my project here)
