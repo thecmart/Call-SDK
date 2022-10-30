@@ -69,7 +69,7 @@ implementation 'com.google.android.material:material:1.7.0'
 implementation 'sdk.chat:firestream:5.4.2'
 implementation 'sdk.chat:firestream-realtime:5.4.2'
 implementation 'org.webrtc:google-webrtc:1.0.30039'
-implementation 'com.github.thecmart:Call-SDK:-SNAPSHOT'``
+implementation 'com.github.thecmart:Call-SDK:1.0.0'``
 
 **Once you have successfully imported the project:**
 
