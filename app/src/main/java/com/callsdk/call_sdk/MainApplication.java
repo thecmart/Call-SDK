@@ -60,7 +60,7 @@ public class MainApplication extends Application {
         // This is the number of milliseconds it will take the phone to send another online report to the other phone it is making a call to.
         Config.setOnlineReportInterval(5000);
         // This is the Firebase server key needed for sending firebase push notifications from one phone to another.
-        Config.setServerKey("AAAA2vKXx28:APA91bHZ4TFEf5bLZV-vc6VoJ_B62DFkcLBwAKaZDDuFWW-RW6JCyijtKVV4F0NCreO1QIEFvttLkvmt9rpjaW952T5MrcBP7NPALLAEiw6qBJ1UpOKJq04_LVmiYBYjxrCD92XURofJ");
+        Config.setServerKey("");
 
         // These are all of the interfaces that communicate with firebase for various reasons.
 
