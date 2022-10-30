@@ -1,8 +1,12 @@
-# WebRTC-New
+# Call-SDK
 
 ## Basic Information: ##
 
 Call-SDK is an open source video and audio calling framework for android. You can test it by cloning it from the master branch and running it on your firebase account.  You can integrate this project into your own application in order to be able to make audio and video calls between users of your app.
+
+## Licence ##
+
+Call-SDK uses the [Apache 2.0 license](https://www.apache.org/licenses/LICENSE-2.0)
 
 ## Integration: ##
 
