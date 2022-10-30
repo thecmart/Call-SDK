@@ -4,7 +4,7 @@ import com.callsdk.SIPMessagingPack.SIPMessageReceiver;
 import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.CallUser;
 import com.callsdk.actualCore.Keys;
-import com.callsdk.call_sdk_firebase_messaging.FirebaseMessageReceiver;
+import com.callsdk.actualCore.FirebaseMessageReceiverPack.FirebaseMessageReceiver;
 
 import java.util.HashMap;
 import java.util.Map;

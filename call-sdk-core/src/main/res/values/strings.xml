@@ -95,6 +95,8 @@
     <string name="no_signaling_type_present">No signaling-type present in message!</string>
 
     <string name="ice_candidate_received">Ice candidate message received</string>
+    <string name="report_online_received">Other user report online received</string>
+    <string name="other_user_busy_call_declined">Other user busy, call declined</string>
     <string name="offer_sdp_received">Offer sdp message received</string>
     <string name="answer_sdp_received">Answer sdp message received</string>
     <string name="start_call_message_received">Start call from other user message received</string>

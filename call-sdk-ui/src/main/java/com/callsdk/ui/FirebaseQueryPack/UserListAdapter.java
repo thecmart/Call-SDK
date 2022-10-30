@@ -1,4 +1,4 @@
-package com.callsdk.call_sdk.FirebaseQueryPack;
+package com.callsdk.ui.FirebaseQueryPack;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -15,7 +15,7 @@ import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.CallUser;
 import com.callsdk.actualCore.Keys;
 import com.callsdk.call_sdk_ui.R;
-import com.callsdk.call_sdk.ConnectActivity;
+import com.callsdk.ui.ConnectActivity;
 
 import java.util.List;
 

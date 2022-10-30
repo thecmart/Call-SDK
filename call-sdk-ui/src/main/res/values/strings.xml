@@ -107,7 +107,7 @@
     <string name="remote_hangup">Remote hangup triggered</string>
     <string name="other_user_call_accepted">Call accepted by other user</string>
     <string name="other_user_call_declined">Call declined by other user</string>
-    <string name="other_user_busy_call_declined">Other userbusy, call declined</string>
+    <string name="other_user_busy_call_declined">Other user busy, call declined</string>
     <string name="error_other_user_disconnected">Other user disconnected with error</string>
     <string name="other_user_call_cancelled">Call cancelled by other user</string>
     <string name="request_switch_to_video">Request to switch to video call received</string>

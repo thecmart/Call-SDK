@@ -17,11 +17,11 @@ import com.callsdk.call_sdk_notifications.CallNotificationHandler;
 import com.callsdk.call_sdk_notifications.FirebaseTokenProcessor;
 import com.callsdk.sip.SIPMessageReceiverGateway;
 import com.callsdk.sip.SIPMessageSenderGateway;
+import com.callsdk.ui.FirebaseQueryPack.UserSearchActivity;
 import com.callsdk.webrtc.WebRTCMessageReceiverGateway;
 import com.callsdk.webrtc.WebRTCMessageSenderGateway;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.messaging.FirebaseMessaging;
-import com.callsdk.call_sdk.FirebaseQueryPack.UserSearchActivity;
 
 import firestream.chat.namespace.Fire;
 import firestream.chat.realtime.RealtimeService;
@@ -60,7 +60,7 @@ public class MainApplication extends Application {
         // This is the number of milliseconds it will take the phone to send another online report to the other phone it is making a call to.
         Config.setOnlineReportInterval(5000);
         // This is the Firebase server key needed for sending firebase push notifications from one phone to another.
-        Config.setServerKey("");
+        Config.setServerKey("AAAA2vKXx28:APA91bHZ4TFEf5bLZV-vc6VoJ_B62DFkcLBwAKaZDDuFWW-RW6JCyijtKVV4F0NCreO1QIEFvttLkvmt9rpjaW952T5MrcBP7NPALLAEiw6qBJ1UpOKJq04_LVmiYBYjxrCD92XURofJ");
 
         // These are all of the interfaces that communicate with firebase for various reasons.
 
@@ -74,6 +74,7 @@ public class MainApplication extends Application {
 
         // This is the class that directly sends all messages to firebase
         CallManager.getInstance().setFirebaseMessageSenderInterface(new FirebaseMessageSender() {});
+
         // This is the class that sets this user's individual firebase token, which is needed for sending Firebase Cloud Messages (FCM) to each other.
         CallManager.getInstance().setFirebaseTokenProcessor(new FirebaseTokenProcessor() {});
 

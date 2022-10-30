@@ -10,7 +10,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:940372903791:android:acbcf32e7705912322ca9a",
         "android_client_info": {
-          "package_name": "com.webRTC.call_sdk"
+          "package_name": "com.callsdk.call_sdk"
         }
       },
       "oauth_client": [

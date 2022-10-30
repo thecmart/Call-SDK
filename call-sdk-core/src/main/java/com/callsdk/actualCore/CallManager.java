@@ -23,6 +23,7 @@ import com.callsdk.WebRTCMessagingPack.WebRTCMessageReceiver;
 import com.callsdk.WebRTCMessagingPack.WebRTCMessageReceiverGateway;
 import com.callsdk.WebRTCMessagingPack.WebRTCMessageSenderGateway;
 import com.callsdk.WebRTCPack.WebRTC;
+import com.callsdk.actualCore.FirebaseMessageReceiverPack.FirebaseMessageReceiver;
 import com.callsdk.actualUI.SurfaceViewWrapper;
 import com.callsdk.call_sdk_core.R;
 import com.callsdk.queryInterface.Query;
@@ -52,6 +53,7 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
     private WebRTC webRTC;
     private ActivityMessageReceiver activityMessenger;
     protected FirebaseMessageSender firebaseMessageSender;
+    protected FirebaseMessageReceiver firebaseMessageReceiver;
     protected CallNotificationHandler callNotificationHandler;
     protected Query query;
     protected FirebaseAuthentication firebaseAuthentication;
@@ -136,6 +138,10 @@ public class CallManager implements SIPMessageReceiverGateway, WebRTCMessageRece
 
     public void setFirebaseMessageSenderInterface(FirebaseMessageSender firebaseMessageSender) {
         this.firebaseMessageSender = firebaseMessageSender;
+    }
+
+    public void setFirebaseMessageReceiverInterface(FirebaseMessageReceiver firebaseMessageReceiver) {
+        this.firebaseMessageReceiver = firebaseMessageReceiver;
     }
 
     public FirebaseMessageSender getFirebaseMessageSenderInterface () {

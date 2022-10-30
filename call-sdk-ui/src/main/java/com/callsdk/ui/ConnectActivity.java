@@ -1,4 +1,4 @@
-package com.callsdk.call_sdk;
+package com.callsdk.ui;
 
 import android.Manifest;
 import android.content.DialogInterface;
@@ -27,11 +27,11 @@ import com.callsdk.actualCore.ActivityMessageReceiver;
 import com.callsdk.actualCore.CallManager;
 import com.callsdk.actualCore.CallUser;
 import com.callsdk.actualCore.Config;
+import com.callsdk.actualCore.FirebaseMessageReceiverPack.FirebaseMessageReceiver;
 import com.callsdk.actualCore.InternalMessage;
 import com.callsdk.actualCore.Keys;
-import com.callsdk.call_sdk_firebase_messaging.FirebaseMessageReceiver;
 import com.callsdk.call_sdk_ui.R;
-import com.callsdk.ui.RingingActivity;
+import com.callsdk.ui.FirebaseQueryPack.UserSearchActivity;
 import com.firebase.ui.auth.AuthUI;
 import com.firebase.ui.auth.FirebaseAuthUIActivityResultContract;
 import com.firebase.ui.auth.IdpResponse;
@@ -47,7 +47,6 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.Query;
 import com.google.firebase.database.ValueEventListener;
-import com.callsdk.call_sdk.FirebaseQueryPack.UserSearchActivity;
 
 import java.util.ArrayList;
 import java.util.Arrays;

@@ -1,6 +1,6 @@
 package com.callsdk.webrtc;
 
-import com.callsdk.call_sdk_firebase_messaging.FirebaseMessageReceiver;
+import com.callsdk.actualCore.FirebaseMessageReceiverPack.FirebaseMessageReceiver;
 import com.callsdk.WebRTCMessagingPack.WebRTCMessageReceiver;
 import com.callsdk.actualCore.Keys;
 
