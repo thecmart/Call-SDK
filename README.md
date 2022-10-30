@@ -13,19 +13,25 @@ Call-SDK uses the [Apache 2.0 license](https://www.apache.org/licenses/LICENSE-2
 These are the steps you have to perform in order to integrate WebRTC-New into your application:
 
 Requirements in project:
+
 You will need to add
-`classpath 'com.android.tools.build:gradle:7.2.2'` and
+
+`classpath 'com.android.tools.build:gradle:7.2.2'`
+
+and
+
 `classpath 'com.google.gms:google-services:4.3.10'`
+
 to your dependencies in the project level build gradle file.
 
 ``buildscript {
-repositories {
-google()
-jcenter()
+    repositories {
+        google()
+        jcenter()
 }
-dependencies {
-classpath 'com.android.tools.build:gradle:7.2.2'
-classpath 'com.google.gms:google-services:4.3.10'
+    dependencies {
+        classpath 'com.android.tools.build:gradle:7.2.2'
+        classpath 'com.google.gms:google-services:4.3.10'
     }
 }``
 
@@ -102,7 +108,7 @@ Register this class in your `AndroidManifest.xml`:
 
 In the section where the Call SDK initialization goes; add this code:
 
-``        FirebaseMessaging.getInstance().isAutoInitEnabled();
+        FirebaseMessaging.getInstance().isAutoInitEnabled();
 
         // Debug.waitForDebugger();
 
