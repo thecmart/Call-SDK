@@ -9,7 +9,6 @@ Call-SDK is an open source video and audio calling framework for android. You ca
 These are the steps you have to perform in order to integrate WebRTC-New into your application:
 
 Requirements in project:
-**Do I need jcenter()? Should I add mavenCentral() to buildscript?**
 You will need to add
 `classpath 'com.android.tools.build:gradle:7.2.2'` and
 `classpath 'com.google.gms:google-services:4.3.10'`
@@ -73,15 +72,13 @@ implementation 'com.github.thecmart:Call-SDK:-SNAPSHOT'``
 The best place to initialize the Call SDK is in the onCreate method of your Application subclass.
 If you don't already have this class, create it:
 
-``public class MainApp extends Application {
-
+``
+public class MainApp extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-
         // Call SDK intialization goes here
-
-    }
+   }
 }``
 
 Register this class in your `AndroidManifest.xml`:
