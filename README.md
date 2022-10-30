@@ -2,7 +2,7 @@
 
 ## Basic Information: ##
 
-WebRTC-New **(Maybe rename the app? What name should I give it? Any ideas?)** is an open source video and audio calling framework for android. The demo version is available **HERE (Will write link of demo here)**.  You can integrate this project into your own application in order to be able to make audio and video calls between users of your app.
+Call-SDK is an open source video and audio calling framework for android. You can test it by cloning it from the master branch and running it on your firebase account.  You can integrate this project into your own application in order to be able to make audio and video calls between users of your app.
 
 ## Integration: ##
 
@@ -33,6 +33,144 @@ In your `Manifest.xml` file, you have to add the following:
 <uses-permission android:name="android.permission.VIBRATE" />
 <uses-permission android:name="android.permission.WAKE_LOCK" />
 <uses-permission android:name="android.permission.DISABLE_KEYGUARD" />``
+
+In your project level `build.gradle` file, in the section
+`allprojects {
+    repositories {`
+you will have to add:
+
+``google()
+jcenter()
+maven { url "https://chatsdk.jfrog.io/artifactory/release/chat-sdk-android" }
+maven { url "https://chatsdk.jfrog.io/artifactory/release/chatkit" }
+maven { url "https://chatsdk.jfrog.io/artifactory/release/matisse" }
+mavenCentral()``
+
+Make sure these elements are added in that order. I am aware that `jcenter()` is defunct, but Web-RTC still needs it.
+In your `settings.gradle` file, you may have to deactivate
+``dependencyResolutionManagement {
+repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+repositories {
+google()
+mavenCentral()
+maven { url 'https://jitpack.io' }
+jcenter()
+}
+}``
+depending on what targeted version of android you have.
+
+Import these elements into the `dependencies` section of your app level `build.gradle` file:
+
+``implementation 'androidx.appcompat:appcompat:1.5.1'
+implementation 'com.google.android.material:material:1.7.0'
+implementation 'sdk.chat:firestream:5.4.2'
+implementation 'sdk.chat:firestream-realtime:5.4.2'
+implementation 'org.webrtc:google-webrtc:1.0.30039'
+implementation 'com.github.thecmart:Call-SDK:-SNAPSHOT'``
+
+**Once you have successfully imported the project:**
+
+The best place to initialize the Call SDK is in the onCreate method of your Application subclass.
+If you don't already have this class, create it:
+
+``public class MainApp extends Application {
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+
+        // Call SDK intialization goes here
+
+    }
+}``
+
+Register this class in your `AndroidManifest.xml`:
+
+`<application android:name=".MainApp">`
+
+In the section where the Call SDK initialization goes; add this code:
+
+``        FirebaseMessaging.getInstance().isAutoInitEnabled();
+
+        // Debug.waitForDebugger();
+
+        // The Firebase app is responsible for the background connection with firebase.
+        FirebaseApp.initializeApp(this);
+        // Fire Stream is responsible for the packaging of data and direct communicating with Firebase.
+        Fire.stream().initialize(this, new RealtimeService());
+        // These two settings are needed for the app to be able to receive the latest messages, even if the phone was asleep.
+        Fire.stream().getConfig().deleteMessagesOnReceipt = false;
+        Fire.stream().getConfig().emitEventForLastMessage = true;
+        // Must instantiate the config instance here before we do anything else with it.
+        Config.getInstance();
+        // This is the number of milliseconds before a call that rings is cancelled due to the other user not responding.
+        Config.setRingTimeoutTime(120000);
+        // The number of milliseconds a call will go on for before it times out.
+        Config.setCallTimeoutTime(3600000);
+        // This is the default avatar image placeholder.
+        Config.setDefaultProfilePlaceholder(R.drawable.icn_100_profile);
+        // This is the STUN Server that is used to generate the ICE candidates.
+        Config.setStunServer("stun:stun.l.google.com:19302");
+        // This is the number of milliseconds it will take the app to declare the user offline if it does not receive any online report from the other user.
+        Config.setOnlineCheckTimeoutTime(30000);
+        // This is the number of milliseconds it will take the phone to send another online report to the other phone it is making a call to.
+        Config.setOnlineReportInterval(5000);
+        // This is the Firebase server key needed for sending firebase push notifications from one phone to another.
+        Config.setServerKey("");
+
+        // These are all of the interfaces that communicate with firebase for various reasons.
+
+        // These are the classes that connect the CallManager to the messengers that send and receive non-WebRTC messages from firebase.
+        CallManager.getInstance().setSIPMessageReceiverGateway(new SIPMessageReceiverGateway());
+        CallManager.getInstance().setSIPMessageSenderGatewayInterface(new SIPMessageSenderGateway());
+
+        // These are the classes that connect the CallManager to the messengers that send and receive WebRTC messages from firebase.
+        CallManager.getInstance().setWebRTCMessageReceiverGateway(new WebRTCMessageReceiverGateway());
+        CallManager.getInstance().setWebRTCMessageSenderGatewayInterface(new WebRTCMessageSenderGateway());
+
+        // This is the class that directly sends all messages to firebase
+        CallManager.getInstance().setFirebaseMessageSenderInterface(new FirebaseMessageSender() {});
+
+        // This is the class that sets this user's individual firebase token, which is needed for sending Firebase Cloud Messages (FCM) to each other.
+        CallManager.getInstance().setFirebaseTokenProcessor(new FirebaseTokenProcessor() {});
+
+        // This is the Class that sends the Firebase Cloud messages.
+        CallManager.getInstance().setCallNotificationInterface(new CallNotificationHandler());
+        CallManager.getInstance().setQueryInterface(new UserSearchActivity());
+
+        // This is the Class that handles the firebase authentication.
+        CallManager.getInstance().setFirebaseAuthenticator(new FirebaseAuthState());
+
+        // FCM push notification setup.
+        Uri soundUri = Uri.parse("android.resource://" + getApplicationContext().getPackageName() + "/" + R.raw.bell_phone);
+
+        // Creating an Audio Attribute
+        AudioAttributes audioAttributes = new AudioAttributes.Builder()
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .setUsage(AudioAttributes.USAGE_ALARM)
+                .build();
+
+        // FCM incoming push notification channel setup.
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            NotificationManager notificationManager = (NotificationManager) getSystemService(NotificationManager.class);
+            NotificationChannel channel = new NotificationChannel("message", "message", NotificationManager.IMPORTANCE_HIGH);
+            channel.setImportance(NotificationManager.IMPORTANCE_HIGH);
+            channel.enableVibration(true);
+            channel.setVibrationPattern(new long[] { 1000, 2000, 3000, 4000, 5000 });
+            channel.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
+            channel.setDescription(Keys.CALL_NOTIFICATIONS);
+            channel.setImportance(NotificationManager.IMPORTANCE_HIGH);
+            channel.setSound(soundUri,audioAttributes);
+            channel.enableLights(true);
+            channel.enableVibration(true);
+            notificationManager.createNotificationChannel(channel);
+        }
+
+        // This is the context of the entire package.
+        Context context = this;
+        Config.setContext(context);``
+
+You can now modify the initial settings as needed.
 
 ## Firebase Setup: ##
 1.	Go to the Firebase website and sign up or log in.
