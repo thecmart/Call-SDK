@@ -38,8 +38,6 @@ buildscript {
 
 ## Dependencies: ##
 
-(Need to add the dependencies for my project here)
-
 In your `Manifest.xml` file, you have to add the following:
 
 ``<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
