@@ -2,7 +2,7 @@
 buildscript {
     repositories {
         google()
-        jcenter()
+        mavenCentral()
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:7.2.2'
@@ -16,7 +16,12 @@ buildscript {
 allprojects {
     repositories {
         google()
-        jcenter()
+        jcenter() {
+            content {
+                includeModule("org.webrtc", "google-webrtc")
+                includeModule("com.getkeepsafe.relinker", "relinker")
+            }
+        }
         maven { url "https://jitpack.io" }
         maven { url "https://chatsdk.jfrog.io/artifactory/release/chat-sdk-android" }
         maven { url "https://chatsdk.jfrog.io/artifactory/release/chatkit" }
