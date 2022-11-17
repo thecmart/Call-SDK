@@ -8,3 +8,4 @@ rootProject.name = "Call-SDK"
 include ':call-sdk-firebase-messaging'
 include ':call-sdk-notifications'
 include ':call-sdk-firebase-authentication'
+
