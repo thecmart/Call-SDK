@@ -1,6 +1,8 @@
 plugins {
     id 'com.android.library'
     id 'com.google.gms.google-services'
+    id 'com.jfrog.artifactory' version "$jfrogVersion"
+    id 'maven-publish'
 }
 
 android {
@@ -72,4 +74,14 @@ dependencies {
     // Or
     // implementation "sdk.chat:firestream-firestore:[version]"
     // IMPLEMENTATION VS. API
+}
+
+ext {
+    libraryName = 'User Interface'
+    artifact = 'call_sdk_ui'
+    libraryDescription = 'User Interface'
+}
+
+if (project.hasProperty("mavenPublish") && mavenPublish) {
+    apply from: '../bintray.gradle'
 }

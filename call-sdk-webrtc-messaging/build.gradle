@@ -1,5 +1,7 @@
 plugins {
     id 'com.android.library'
+    id 'com.jfrog.artifactory' version "$jfrogVersion"
+    id 'maven-publish'
 }
 
 android {
@@ -37,4 +39,14 @@ dependencies {
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.3'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'
+}
+
+ext {
+    libraryName = 'Web RTC Messaging'
+    artifact = 'call_sdk_webrtc'
+    libraryDescription = 'Web RTC Messaging'
+}
+
+if (project.hasProperty("mavenPublish") && mavenPublish) {
+    apply from: '../bintray.gradle'
 }

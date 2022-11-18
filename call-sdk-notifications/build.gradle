@@ -1,5 +1,7 @@
 plugins {
     id 'com.android.library'
+    id 'com.jfrog.artifactory' version "$jfrogVersion"
+    id 'maven-publish'
 }
 
 android {
@@ -43,4 +45,14 @@ dependencies {
     implementation 'com.google.firebase:firebase-auth'
     implementation 'com.firebaseui:firebase-ui-auth:8.0.2'
     implementation 'com.google.firebase:firebase-messaging:23.0.8'
+}
+
+ext {
+    libraryName = 'Firebase Notifications'
+    artifact = 'call_sdk_notification'
+    libraryDescription = 'Firebase Notifications'
+}
+
+if (project.hasProperty("mavenPublish") && mavenPublish) {
+    apply from: '../bintray.gradle'
 }

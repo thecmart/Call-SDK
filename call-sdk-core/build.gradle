@@ -1,5 +1,7 @@
 plugins {
     id 'com.android.library'
+    id 'com.jfrog.artifactory' version "$jfrogVersion"
+    id 'maven-publish'
 }
         android {
     compileSdkVersion 32
@@ -64,4 +66,14 @@ dependencies {
     // Or
     // implementation "sdk.chat:firestream-firestore:[version]"
     // IMPLEMENTATION VS. API
+}
+
+ext {
+    libraryName = 'Core'
+    artifact = 'callsdk'
+    libraryDescription = 'Core'
+}
+
+if (project.hasProperty("mavenPublish") && mavenPublish) {
+    apply from: '../bintray.gradle'
 }
