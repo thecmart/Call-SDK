@@ -14,10 +14,10 @@ import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 
-import com.callsdk.actualCore.CallDelegate;
-import com.callsdk.actualCore.CallManager;
-import com.callsdk.actualCore.Config;
-import com.callsdk.actualUI.SurfaceViewWrapper;
+import com.callsdk.core.actualCore.CallDelegate;
+import com.callsdk.core.actualCore.CallManager;
+import com.callsdk.core.actualCore.Config;
+import com.callsdk.core.actualUI.SurfaceViewWrapper;
 import com.callsdk.call_sdk_ui.R;
 
 import org.webrtc.Logging;

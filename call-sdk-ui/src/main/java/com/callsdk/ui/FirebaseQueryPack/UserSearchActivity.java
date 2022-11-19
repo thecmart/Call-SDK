@@ -9,9 +9,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.callsdk.actualCore.CallUser;
-import com.callsdk.actualCore.Keys;
-import com.callsdk.queryInterface.Query;
+import com.callsdk.core.actualCore.CallUser;
+import com.callsdk.core.actualCore.Keys;
+import com.callsdk.core.queryInterface.Query;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;

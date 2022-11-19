@@ -17,8 +17,8 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
 import com.bumptech.glide.Glide;
-import com.callsdk.actualCore.CallManager;
-import com.callsdk.actualCore.Config;
+import com.callsdk.core.actualCore.CallManager;
+import com.callsdk.core.actualCore.Config;
 import com.callsdk.call_sdk_ui.R;
 
 import java.lang.ref.WeakReference;

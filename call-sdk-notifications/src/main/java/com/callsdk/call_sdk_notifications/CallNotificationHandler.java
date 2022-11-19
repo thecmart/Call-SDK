@@ -1,6 +1,6 @@
 package com.callsdk.call_sdk_notifications;
 
-import static com.callsdk.actualCore.Keys.TAG;
+import static com.callsdk.core.actualCore.Keys.TAG;
 
 import android.util.Log;
 
@@ -8,15 +8,15 @@ import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonObjectRequest;
-import com.callsdk.actualCore.CallManager;
-import com.callsdk.actualCore.Config;
+import com.callsdk.core.actualCore.CallManager;
+import com.callsdk.core.actualCore.Config;
 
 import org.json.JSONObject;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public class CallNotificationHandler implements com.callsdk.NotificationPack.CallNotificationHandler {
+public class CallNotificationHandler implements com.callsdk.core.NotificationPack.CallNotificationHandler {
 
     final private String FCM_API = "https://fcm.googleapis.com/fcm/send";
     final private String serverKey = "key=" + Config.getServerKey();

@@ -8,9 +8,9 @@ import android.content.Context;
 import android.media.AudioAttributes;
 import android.net.Uri;
 
-import com.callsdk.actualCore.CallManager;
-import com.callsdk.actualCore.Config;
-import com.callsdk.actualCore.Keys;
+import com.callsdk.core.actualCore.CallManager;
+import com.callsdk.core.actualCore.Config;
+import com.callsdk.core.actualCore.Keys;
 import com.callsdk.call_sdk_firebase_authentication.FirebaseAuthState;
 import com.callsdk.call_sdk_firebase_messaging.FirebaseMessageSender;
 import com.callsdk.call_sdk_notifications.CallNotificationHandler;

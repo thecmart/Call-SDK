@@ -2,8 +2,8 @@ package com.callsdk.call_sdk_firebase_authentication;
 
 import androidx.annotation.NonNull;
 
-import com.callsdk.FirebaseAuthenticationPack.FirebaseAuthentication;
-import com.callsdk.actualCore.CallManager;
+import com.callsdk.core.FirebaseAuthenticationPack.FirebaseAuthentication;
+import com.callsdk.core.actualCore.CallManager;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 

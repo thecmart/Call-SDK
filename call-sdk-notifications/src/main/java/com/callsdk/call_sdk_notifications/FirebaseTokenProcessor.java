@@ -4,15 +4,15 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
-import com.callsdk.FirebaseMessagingSenderPack.FirebaseMessageSender;
-import com.callsdk.actualCore.CallManager;
-import com.callsdk.actualCore.Config;
-import com.callsdk.actualCore.Keys;
+import com.callsdk.core.FirebaseMessagingSenderPack.FirebaseMessageSender;
+import com.callsdk.core.actualCore.CallManager;
+import com.callsdk.core.actualCore.Config;
+import com.callsdk.core.actualCore.Keys;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.messaging.FirebaseMessaging;
 
-public class FirebaseTokenProcessor implements com.callsdk.NotificationPack.FirebaseTokenProcessor {
+public class FirebaseTokenProcessor implements com.callsdk.core.NotificationPack.FirebaseTokenProcessor {
 
     protected FirebaseMessageSender firebaseMessageSender;
 

@@ -11,9 +11,9 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.callsdk.actualCore.CallManager;
-import com.callsdk.actualCore.CallUser;
-import com.callsdk.actualCore.Keys;
+import com.callsdk.core.actualCore.CallManager;
+import com.callsdk.core.actualCore.CallUser;
+import com.callsdk.core.actualCore.Keys;
 import com.callsdk.call_sdk_ui.R;
 import com.callsdk.ui.ConnectActivity;
 

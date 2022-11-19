@@ -13,12 +13,12 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
-import com.callsdk.actualCore.ActivityMessageReceiver;
-import com.callsdk.actualCore.CallDelegate;
-import com.callsdk.actualCore.CallManager;
-import com.callsdk.actualCore.CallModel;
-import com.callsdk.actualCore.InternalMessage;
-import com.callsdk.actualCore.Keys;
+import com.callsdk.core.actualCore.ActivityMessageReceiver;
+import com.callsdk.core.actualCore.CallDelegate;
+import com.callsdk.core.actualCore.CallManager;
+import com.callsdk.core.actualCore.CallModel;
+import com.callsdk.core.actualCore.InternalMessage;
+import com.callsdk.core.actualCore.Keys;
 import com.callsdk.call_sdk_ui.R;
 
 import java.util.Map;

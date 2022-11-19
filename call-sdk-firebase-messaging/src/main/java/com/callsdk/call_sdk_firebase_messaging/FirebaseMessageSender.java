@@ -2,9 +2,9 @@ package com.callsdk.call_sdk_firebase_messaging;
 
 import android.util.Log;
 
-import com.callsdk.actualCore.CallManager;
-import com.callsdk.actualCore.Config;
-import com.callsdk.actualCore.Keys;
+import com.callsdk.core.actualCore.CallManager;
+import com.callsdk.core.actualCore.Config;
+import com.callsdk.core.actualCore.Keys;
 import com.callsdk.call_sdk_ui.R;
 import com.callsdk.ui.VideoCallFragment;
 import com.google.firebase.auth.FirebaseAuth;
@@ -17,7 +17,7 @@ import firestream.chat.namespace.Fire;
 import io.reactivex.functions.Action;
 import io.reactivex.functions.Consumer;
 
-public class FirebaseMessageSender implements com.callsdk.FirebaseMessagingSenderPack.FirebaseMessageSender {
+public class FirebaseMessageSender implements com.callsdk.core.FirebaseMessagingSenderPack.FirebaseMessageSender {
 
     // This method sends any kind of message to the firebase account of the other user. The message
     // is in the form of a map which describes the message type and the actual message.

@@ -1,15 +1,15 @@
 package com.callsdk.webrtc;
 
-import com.callsdk.actualCore.FirebaseMessageReceiverPack.FirebaseMessageReceiver;
-import com.callsdk.WebRTCMessagingPack.WebRTCMessageReceiver;
-import com.callsdk.actualCore.Keys;
+import com.callsdk.core.actualCore.FirebaseMessageReceiverPack.FirebaseMessageReceiver;
+import com.callsdk.core.WebRTCMessagingPack.WebRTCMessageReceiver;
+import com.callsdk.core.actualCore.Keys;
 
 import java.util.HashMap;
 
 public class WebRTCMessageReceiverGateway implements WebRTCMessageReceiver {
 
     private FirebaseMessageReceiver firebaseMessageReceiver;
-    com.callsdk.WebRTCMessagingPack.WebRTCMessageReceiverGateway webRTCMessageReceiverGateway;
+    com.callsdk.core.WebRTCMessagingPack.WebRTCMessageReceiverGateway webRTCMessageReceiverGateway;
 
     // Here the messages that have to do with the internal WebRTC code
     public WebRTCMessageReceiverGateway () {
@@ -20,7 +20,7 @@ public class WebRTCMessageReceiverGateway implements WebRTCMessageReceiver {
     }
 
     @Override
-    public void setMessageReceiverGatewayListener(com.callsdk.WebRTCMessagingPack.WebRTCMessageReceiverGateway webRTCMessageReceiverGateway) {
+    public void setMessageReceiverGatewayListener(com.callsdk.core.WebRTCMessagingPack.WebRTCMessageReceiverGateway webRTCMessageReceiverGateway) {
         this.webRTCMessageReceiverGateway = webRTCMessageReceiverGateway;
     }
 

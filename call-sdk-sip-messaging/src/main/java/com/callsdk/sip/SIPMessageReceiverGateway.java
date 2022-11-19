@@ -1,10 +1,10 @@
 package com.callsdk.sip;
 
-import com.callsdk.SIPMessagingPack.SIPMessageReceiver;
-import com.callsdk.actualCore.CallManager;
-import com.callsdk.actualCore.CallUser;
-import com.callsdk.actualCore.Keys;
-import com.callsdk.actualCore.FirebaseMessageReceiverPack.FirebaseMessageReceiver;
+import com.callsdk.core.SIPMessagingPack.SIPMessageReceiver;
+import com.callsdk.core.actualCore.CallManager;
+import com.callsdk.core.actualCore.CallUser;
+import com.callsdk.core.actualCore.Keys;
+import com.callsdk.core.actualCore.FirebaseMessageReceiverPack.FirebaseMessageReceiver;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -13,7 +13,7 @@ public class SIPMessageReceiverGateway implements SIPMessageReceiver {
 
     protected FirebaseMessageReceiver firebaseMessageReceiver;
 
-    com.callsdk.SIPMessagingPack.SIPMessageReceiverGateway SIPMessageReceiverGateway;
+    com.callsdk.core.SIPMessagingPack.SIPMessageReceiverGateway SIPMessageReceiverGateway;
 
         // public SIPMessageReceiverGateway(SIPMessageReceiverGatewayInterface sipMessageReceiverGatewayInterface) {
     public SIPMessageReceiverGateway() {
@@ -24,7 +24,7 @@ public class SIPMessageReceiverGateway implements SIPMessageReceiver {
         firebaseMessageReceiver.connectSIPInterfaceEvents(this);
     }
 
-    public void setMessageReceiverGatewayListener(com.callsdk.SIPMessagingPack.SIPMessageReceiverGateway SIPMessageReceiverGateway) {
+    public void setMessageReceiverGatewayListener(com.callsdk.core.SIPMessagingPack.SIPMessageReceiverGateway SIPMessageReceiverGateway) {
         this.SIPMessageReceiverGateway = SIPMessageReceiverGateway;
     }
 
